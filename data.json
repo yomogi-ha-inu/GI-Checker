@@ -1,0 +1,2823 @@
+{
+ "updated": "2026-12-06 15:25",
+ "topics": [
+  "ESD/EMR",
+  "AI・診断支援",
+  "胆膵・ERCP",
+  "EUS",
+  "大腸",
+  "食道・胃",
+  "気管支鏡",
+  "カプセル・小腸",
+  "機器・承認"
+ ],
+ "items": [
+  {
+   "id": "pmid:43141875",
+   "kind": "paper",
+   "title": "Expanding the Scope of Endohepatology: A Single Center Experience of Endoscopic Ultrasound-guided Locoregional Therapies for Hepatocellular Carcinoma [With Video].",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43141875/",
+   "source": "Journal of clinical and experimental hepatology",
+   "authors": "De A, Shastri A, Balaraja S ほか",
+   "date": "2027-03-01",
+   "topics": [
+    "EUS"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43126112",
+   "kind": "paper",
+   "title": "Supporting general practitioners with colonoscopy referral: a decision-support tool (Refer4Scope) and educational module.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43126112/",
+   "source": "Australian journal of primary health",
+   "authors": "Feletto E, Kelly A, Jaques J ほか",
+   "date": "2026-12-17",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiX0FVX3lxTE1Yb29FS2JfQ0pZUW5NQjZMVFlJRmUtbUlxVEk5WlFoNzhkWURseC1USFRSMVZSNG1naFNzT1FfU29oOUtjM2JNZS1kU0VIVnM2MjY0dDRVSTQ4ZDRRd1RR?oc=5",
+   "kind": "news",
+   "title": "胃がん・食道がん・大腸がん…手術だけど痛くない「内視鏡のプロ」がいる「本当に実力ある病院」を一挙大公開",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1Yb29FS2JfQ0pZUW5NQjZMVFlJRmUtbUlxVEk5WlFoNzhkWURseC1USFRSMVZSNG1naFNzT1FfU29oOUtjM2JNZS1kU0VIVnM2MjY0dDRVSTQ4ZDRRd1RR?oc=5",
+   "source": "ライブドアニュース",
+   "authors": "",
+   "date": "2026-12-06",
+   "topics": [
+    "大腸",
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiS0FVX3lxTFBGNmp5SzQ5a0FGTXVHUlNZNW5qd2ZCTzhUaFM2TmRlX2FibVZobFM2THVlVi1YaGM2ZXVRMTkydmdQam5ybDYwbXE3NA?oc=5",
+   "kind": "news",
+   "title": "ＡＩ活用の最新ＭＲＩ・内視鏡導入、上越市に健診プラザ7日オープン 人間ドック受診者用にカフェテリアも",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBGNmp5SzQ5a0FGTXVHUlNZNW5qd2ZCTzhUaFM2TmRlX2FibVZobFM2THVlVi1YaGM2ZXVRMTkydmdQam5ybDYwbXE3NA?oc=5",
+   "source": "47NEWS",
+   "authors": "",
+   "date": "2026-12-06",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiXkFVX3lxTE96cTZwZjVnUVVJV0dJU0FBaE1zNnR2dlZCejNHY2ljQ2hyd2Rkbzk2MkVWYml0X2ZNTzF6UE5sTlJoaHctbzhNQkdsUC14dXhERmhZMUxZVTRLQ3FHWmc?oc=5",
+   "kind": "news",
+   "title": "ＡＩ活用の最新ＭＲＩ・内視鏡導入、上越市に健診プラザ7日オープン 人間ドック受診者用にカフェテリアも",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE96cTZwZjVnUVVJV0dJU0FBaE1zNnR2dlZCejNHY2ljQ2hyd2Rkbzk2MkVWYml0X2ZNTzF6UE5sTlJoaHctbzhNQkdsUC14dXhERmhZMUxZVTRLQ3FHWmc?oc=5",
+   "source": "新潟日報",
+   "authors": "",
+   "date": "2026-12-06",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43142216",
+   "kind": "paper",
+   "title": "Candida lusitaniae pneumonia complicating Staphylococcus aureus bacteraemia: A clue to occult immunodeficiency in an apparently healthy adult.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43142216/",
+   "source": "Tropical doctor",
+   "authors": "Sahu D, Nishant K, Jarande T ほか",
+   "date": "2026-12-05",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiT0FVX3lxTE5RRlhjY3NqOXZYVWRQNnJ1bnN2VXljaTBSQXZ5TlBKV0hBbzZGWEFXeWpJZVNzY0FlS3Zja29zQTZ0T3pBQklwRnNaSXFFWDg?oc=5",
+   "kind": "news",
+   "title": "手術だけど痛くない「内視鏡のプロ」がいる病院",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5RRlhjY3NqOXZYVWRQNnJ1bnN2VXljaTBSQXZ5TlBKV0hBbzZGWEFXeWpJZVNzY0FlS3Zja29zQTZ0T3pBQklwRnNaSXFFWDg?oc=5",
+   "source": "現代ビジネス",
+   "authors": "",
+   "date": "2026-12-05",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiT0FVX3lxTE1HVDdVeUZMdXNfU05tbk9DZm5nNWc5Y3lxSGswQXdreFJ2c3NxUDNPXzQxa2Y5UkVHcmtyQkhrdXU4cmwybHh6S2E5Y3BsbzQ?oc=5",
+   "kind": "news",
+   "title": "蛍光電子腹腔鏡システムの世界市場（2026年～2032年）、市場規模（シングルチャンネル蛍光、デュアルチャンネル同期蛍光）・分析レポートを発表",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1HVDdVeUZMdXNfU05tbk9DZm5nNWc5Y3lxSGswQXdreFJ2c3NxUDNPXzQxa2Y5UkVHcmtyQkhrdXU4cmwybHh6S2E5Y3BsbzQ?oc=5",
+   "source": "Newscast.jp",
+   "authors": "",
+   "date": "2026-12-05",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQ3hnUE1aN2V3UFpkdmR1Zkx4TkRQdzJONnEyRVBBMnl1WUZnLVl0a2dVanpENkZXSlA1RVFrbjF1M3puVzlOZV9QYW5qQkVFVnZsTGU2MzR2MHEwRFV6SERCWUZxam1lMGEtQVhjS1RkajJLQUhaZUx4YUFFSnc3Q2hlZmtCaXRKc3poZW9fUHVqQjNVSWxZaWlVSWxaX0Z5dkd1RDR1TEs?oc=5",
+   "kind": "news",
+   "title": "ベトティエップ友好病院は、軟骨再生技術に関する経験を共有した。",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQ3hnUE1aN2V3UFpkdmR1Zkx4TkRQdzJONnEyRVBBMnl1WUZnLVl0a2dVanpENkZXSlA1RVFrbjF1M3puVzlOZV9QYW5qQkVFVnZsTGU2MzR2MHEwRFV6SERCWUZxam1lMGEtQVhjS1RkajJLQUhaZUx4YUFFSnc3Q2hlZmtCaXRKc3poZW9fUHVqQjNVSWxZaWlVSWxaX0Z5dkd1RDR1TEs?oc=5",
+   "source": "Vietnam.vn",
+   "authors": "",
+   "date": "2026-12-05",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiXkFVX3lxTE1HOVV0RHdxRkp4YWNWeElQT2Q4ak1QU2lRc0tMOERpRTkxZjA0dkFmZGdtc3pYanhmOXdsVWhYd3k5eFZOektLNEtDZmdJZzBhWm1vZkp2UXo3YXBTZVE?oc=5",
+   "kind": "news",
+   "title": "「便潜血検査」に間違いや見落としはある？ 『内視鏡検査』を併用する効果を解説 (2026年12月5日掲載)",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1HOVV0RHdxRkp4YWNWeElQT2Q4ak1QU2lRc0tMOERpRTkxZjA0dkFmZGdtc3pYanhmOXdsVWhYd3k5eFZOektLNEtDZmdJZzBhWm1vZkp2UXo3YXBTZVE?oc=5",
+   "source": "ライブドアニュース",
+   "authors": "",
+   "date": "2026-12-05",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiygJBVV95cUxPN3V5dEZpRjFXRzlGZXk5b0RMWDRvRlBGc0t0MENlS2djSlc5c3czVG1YdE42Y01MaTd3dHd2cTdId184MW1NVWJhdmdDLXcxNy1VNXk3czhKcWZ0cFFtTTcwbzgwdFBqYnhqNTJnTExOMDdMSmFXRjRoMFpva2habjljbnJ0RTdVbmpjQlNtMF9xVVZPQ29Vci1HUUxRSFJQYnFoVVFjMnBzT1hoaFFZbnhtbzVwVmVIajZHVVFfdTZEeFF6eF9sZ3czR2phOTRKUmhKUks0ZWpJbERXb19WRk1Cd1V1dGhDanlnOHpkdnBUeGhPVTBWU1JKVm1mWFRMTFVJR0FGcmNzMmU4UV9UTUhwY0k5ai1VRVVwaEVOMGdiR2tSa09YdExHcWN5RVZHMzhkSHpmbmVpLWxQWldfUko2aEtJSUsxdEE?oc=5",
+   "kind": "news",
+   "title": "Biliary Cannulation Outcomes During Endoscopic Retrograde Cholangiopancreatography Assisted by a Clinical Engineer Versus a Board-Certified Endoscopist: A Single-Center Retrospective Study",
+   "url": "https://news.google.com/rss/articles/CBMiygJBVV95cUxPN3V5dEZpRjFXRzlGZXk5b0RMWDRvRlBGc0t0MENlS2djSlc5c3czVG1YdE42Y01MaTd3dHd2cTdId184MW1NVWJhdmdDLXcxNy1VNXk3czhKcWZ0cFFtTTcwbzgwdFBqYnhqNTJnTExOMDdMSmFXRjRoMFpva2habjljbnJ0RTdVbmpjQlNtMF9xVVZPQ29Vci1HUUxRSFJQYnFoVVFjMnBzT1hoaFFZbnhtbzVwVmVIajZHVVFfdTZEeFF6eF9sZ3czR2phOTRKUmhKUks0ZWpJbERXb19WRk1Cd1V1dGhDanlnOHpkdnBUeGhPVTBWU1JKVm1mWFRMTFVJR0FGcmNzMmU4UV9UTUhwY0k5ai1VRVVwaEVOMGdiR2tSa09YdExHcWN5RVZHMzhkSHpmbmVpLWxQWldfUko2aEtJSUsxdEE?oc=5",
+   "source": "Cureus",
+   "authors": "",
+   "date": "2026-12-05",
+   "topics": [
+    "胆膵・ERCP"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43140676",
+   "kind": "paper",
+   "title": "Delayed splenic artery hemorrhage after laparoscopic cystogastrostomy followed by refractory pancreatic fistula in necrotizing pancreatitis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43140676/",
+   "source": "Journal of surgical case reports",
+   "authors": "Ismayilov I, Jafarov A, Kerem M ほか",
+   "date": "2026-12-04",
+   "topics": [
+    "胆膵・ERCP"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43139348",
+   "kind": "paper",
+   "title": "Endoscopic Ultrasound-Based Surveillance After Endoscopic Ultrasound-Guided Therapy for Gastric Varices: Residual Disease, Reintervention, and Subsequent Outcomes.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43139348/",
+   "source": "Endoscopy",
+   "authors": "Lu C, Sun Y, He X ほか",
+   "date": "2026-12-04",
+   "topics": [
+    "EUS",
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43139341",
+   "kind": "paper",
+   "title": "A Multimodal Biosensing- and Imaging-Enabled Bronchoscope for Real-Time Assessment of Airway Epithelial Function.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43139341/",
+   "source": "Acta biomaterialia",
+   "authors": "Patel A, Manchukan Y, Mir M ほか",
+   "date": "2026-12-04",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43138388",
+   "kind": "paper",
+   "title": "AI-assisted classification of colorectal lesions in colonoscopy using attention enhanced CNN.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43138388/",
+   "source": "PloS one",
+   "authors": "Pae H, Han J, Park HJ ほか",
+   "date": "2026-12-04",
+   "topics": [
+    "AI・診断支援",
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43138197",
+   "kind": "paper",
+   "title": "World models in gastrointestinal endoscopy and abdominal surgery: A protocol of systematic review.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43138197/",
+   "source": "PloS one",
+   "authors": "Gong EJ, Bang CS",
+   "date": "2026-12-04",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43138091",
+   "kind": "paper",
+   "title": "Shape-sensing robotic-assisted bronchoscopy for lymph node sampling - the RABBIT study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43138091/",
+   "source": "Respiration; international review of thoracic diseases",
+   "authors": "Brock JM, Oeruem M, Keppler U ほか",
+   "date": "2026-12-04",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43137875",
+   "kind": "paper",
+   "title": "CT Colonography as a Triage Examination After a Positive Fecal Immunochemical Test: A Retrospective Cohort Study in a Chilean Screening Program.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43137875/",
+   "source": "Journal of gastrointestinal cancer",
+   "authors": "Navarro-Subiabre F, Alarcón-Elgueta R, Heyer-Salinas I ほか",
+   "date": "2026-12-04",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43137795",
+   "kind": "paper",
+   "title": "Clinical outcomes of underwater endoscopic submucosal dissection with adjunctive gel immersion endoscopy: a propensity score-matched analysis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43137795/",
+   "source": "Surgical endoscopy",
+   "authors": "Ishikawa T, Tashima T, Kawasaki T ほか",
+   "date": "2026-12-04",
+   "topics": [
+    "ESD/EMR"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43132983",
+   "kind": "paper",
+   "title": "Endoscopic treatment strategy for superficial esophageal squamous cell carcinoma located distal to a proximal stricture.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43132983/",
+   "source": "Esophagus : official journal of the Japan Esophageal Society",
+   "authors": "Hayashi Y, Ishiyama A, Fukuyama C ほか",
+   "date": "2026-12-04",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43132933",
+   "kind": "paper",
+   "title": "Transnasal rupture-site decompression with extraluminal drainage for oesophageal perforation: an 8-year consecutive case series.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43132933/",
+   "source": "Esophagus : official journal of the Japan Esophageal Society",
+   "authors": "Jing K, Luo Z",
+   "date": "2026-12-04",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMibEFVX3lxTFByRTJvc1NpdDFoZWZ4dlo3Wk91ZFhTQ3ZSdjdERTdmMS1oMUFITVZqVFBUdW5LMlN4cF9XYkpCVG9acW5kUWJXa1B2YkV6REVpQjRWdHhWdDdLTmNmX2U0RGRYRndOT2VlTkktdA?oc=5",
+   "kind": "news",
+   "title": "キヤノンとコニカミノルタ、産婦人科向けAI超音波診断装置発売",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFByRTJvc1NpdDFoZWZ4dlo3Wk91ZFhTQ3ZSdjdERTdmMS1oMUFITVZqVFBUdW5LMlN4cF9XYkpCVG9acW5kUWJXa1B2YkV6REVpQjRWdHhWdDdLTmNmX2U0RGRYRndOT2VlTkktdA?oc=5",
+   "source": "日本経済新聞",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [
+    "AI・診断支援",
+    "機器・承認"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiS0FVX3lxTFBoeFNIeW96SlZzMnZrSWFTVUNSVjY3V0RQLVhFRklfX182T0tTbURfaGdEV1hkNkh0R3NfNUFKMUlFUHpVWV9kV1pxMA?oc=5",
+   "kind": "news",
+   "title": "「2045年にAIが人間を超える」は本当か……AIが生み出す“巨大な投資チャンス”とは",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBoeFNIeW96SlZzMnZrSWFTVUNSVjY3V0RQLVhFRklfX182T0tTbURfaGdEV1hkNkh0R3NfNUFKMUlFUHpVWV9kV1pxMA?oc=5",
+   "source": "みんかぶ（マガジン）",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [
+    "AI・診断支援"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiUEFVX3lxTE84OEVydU5zdTdoZWtoVm1XdjV0bHdhdDdQS0diTnNURDBTdDNRTXFjN2xZNm14UDFUZ05ycmNvSzk0b3Iwd01SMEg5NkFjZEdv?oc=5",
+   "kind": "news",
+   "title": "秒単位の睡眠判定で睡眠時無呼吸・不眠症の識別性能が向上",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE84OEVydU5zdTdoZWtoVm1XdjV0bHdhdDdQS0diTnNURDBTdDNRTXFjN2xZNm14UDFUZ05ycmNvSzk0b3Iwd01SMEg5NkFjZEdv?oc=5",
+   "source": "The Medical AI Times",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiT0FVX3lxTE5BbktXNEdwQUNnMl9sbHRjWHlIWC1qWHVPLWd4MTVjVFNYOWZLWU8xNm1rMGJuWjVNN0tEa2F1SHMxNHA2RkFtbzliSV8yN2M?oc=5",
+   "kind": "news",
+   "title": "使い捨て内視鏡用薬剤送達チューブの世界市場（2026年～2032年）、市場規模（ミストタイプ、ストレートラインタイプ）・分析レポートを発表",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5BbktXNEdwQUNnMl9sbHRjWHlIWC1qWHVPLWd4MTVjVFNYOWZLWU8xNm1rMGJuWjVNN0tEa2F1SHMxNHA2RkFtbzliSV8yN2M?oc=5",
+   "source": "Newscast.jp",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiVkFVX3lxTE1KbG5ZNG1EOEhpYV9OckNZQUxxSHRadWxoNkM2bXA0OXRKZlhQSkxjMTdjZk9zTVktUFRTRVJKazZMMW9uVEoxWWNMWV9vTDIwZzRYMFZR?oc=5",
+   "kind": "news",
+   "title": "高額な手術ロボットに悩む日本の病院、年間200例で15万円加算の診療報酬改定は医療格差を広げるか",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1KbG5ZNG1EOEhpYV9OckNZQUxxSHRadWxoNkM2bXA0OXRKZlhQSkxjMTdjZk9zTVktUFRTRVJKazZMMW9uVEoxWWNMWV9vTDIwZzRYMFZR?oc=5",
+   "source": "JBpress",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMivgFBVV95cUxQdGFYRXdHWDcyRFBfcGdXX0lBSGlNVGRxbFFHRm1qRjFiSDJZY2ZGbHRFSXF4U0tNbFJHcXdqUDZEUXVuUFJhMUJMam1sUHFTb0FxUHpqdUhfLXZhdUp4Tm5ZR2JHUGtVRVhnZE84VDVrc3ozMThMSktHUURCcHdhcDVRREhqTjRqaE1qcmp3NlFYTW5wenRNazZXV0lEZWNucmJYc3hVbngyRGZIbi14WnpTNGhKUEpReWZqTHNR?oc=5",
+   "kind": "news",
+   "title": "定期健康診断のおかげで、35歳の女性は遺伝性癌の兆候を発見した。",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQdGFYRXdHWDcyRFBfcGdXX0lBSGlNVGRxbFFHRm1qRjFiSDJZY2ZGbHRFSXF4U0tNbFJHcXdqUDZEUXVuUFJhMUJMam1sUHFTb0FxUHpqdUhfLXZhdUp4Tm5ZR2JHUGtVRVhnZE84VDVrc3ozMThMSktHUURCcHdhcDVRREhqTjRqaE1qcmp3NlFYTW5wenRNazZXV0lEZWNucmJYc3hVbngyRGZIbi14WnpTNGhKUEpReWZqTHNR?oc=5",
+   "source": "Vietnam.vn",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiWkFVX3lxTE5manh2TkJEeXF2OUtfZVZhU0lnMDhILUlwOXBNZTE5U0NBLVVfV1dVdHg0cUtWZEJMMFIyYUhkaEQxUWtQaTFmUUYwSHdkQ0FNVlkzczllZ3NoZw?oc=5",
+   "kind": "news",
+   "title": "画像・写真 | SixTONES、6人そろって“6色の黒”メガネ姿披露 6人でいることの心強さも「新しい現場でも向かっていける」 9枚目",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5manh2TkJEeXF2OUtfZVZhU0lnMDhILUlwOXBNZTE5U0NBLVVfV1dVdHg0cUtWZEJMMFIyYUhkaEQxUWtQaTFmUUYwSHdkQ0FNVlkzczllZ3NoZw?oc=5",
+   "source": "オリコンニュース",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KbTg3YjNkcnlCX25SWThFZlR3VHFKcy0wSUFnUFVVSGxwb0ZFd1JwZldVdjFHYzJ5elpHbG5JRXc1a2owcU1CYW1rMDhnQVVTb3BmLWFDTDg4dw?oc=5",
+   "kind": "news",
+   "title": "画像・写真 | マツコ・デラックス、めったにやらなくなった街ブラロケ実現 場所は名古屋、石井亮次アナと 2枚目",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KbTg3YjNkcnlCX25SWThFZlR3VHFKcy0wSUFnUFVVSGxwb0ZFd1JwZldVdjFHYzJ5elpHbG5JRXc1a2owcU1CYW1rMDhnQVVTb3BmLWFDTDg4dw?oc=5",
+   "source": "オリコンニュース",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMidEFVX3lxTE4yRl9WbFhmSi1Ma3ZWNWRKNEIzZFRnWFBXTUhoQUFVMTZyVW1iRWNZR2NNTkwxcmdSYkZ6d0I0SHFZd0l3SURKbkYtc2FKZ2g0QkhZeWozdkI0VS1PUXhFRUZnS0RLdlRsQWJiaUJWR0dHWUQy?oc=5",
+   "kind": "news",
+   "title": "城福監督「成功体験を得ることが大事」 最下位のJ1福岡、5日にアウェー柏戦",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE4yRl9WbFhmSi1Ma3ZWNWRKNEIzZFRnWFBXTUhoQUFVMTZyVW1iRWNZR2NNTkwxcmdSYkZ6d0I0SHFZd0l3SURKbkYtc2FKZ2g0QkhZeWozdkI0VS1PUXhFRUZnS0RLdlRsQWJiaUJWR0dHWUQy?oc=5",
+   "source": "西スポWEB OTTO!",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiggFBVV95cUxOY3pGVHZocVpjQjhSR3FPTU5Gek1BSlpGNElDSTZZUHhqTVRSRzh4Y04wN2VOZlhjcTZsS3pvZXZPa2ZIc3BkSy1VWWVTNGlUeG5Vbkg5VFpERGtCMXdNUGU1ZVUtbndURzJkWXV3Vm1SekJTQmlfUzlaMXpydk1XMFdn?oc=5",
+   "kind": "news",
+   "title": "オリンパスの選択と集中M&A史カメラ・科学事業売却と医療内視鏡への純化",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOY3pGVHZocVpjQjhSR3FPTU5Gek1BSlpGNElDSTZZUHhqTVRSRzh4Y04wN2VOZlhjcTZsS3pvZXZPa2ZIc3BkSy1VWWVTNGlUeG5Vbkg5VFpERGtCMXdNUGU1ZVUtbndURzJkWXV3Vm1SekJTQmlfUzlaMXpydk1XMFdn?oc=5",
+   "source": "RAXUS INC.",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiT0FVX3lxTE5CTER0MzRzNUdDVk55YXdQNHZuSXJNWGtzX001cVJRdHVqUjV6MS10WnY1bDg3UGh6bnJ2Z0I1VXlQTU9nZ0IwSmtrMGV2M1k?oc=5",
+   "kind": "news",
+   "title": "爆笑問題&小池栄子MC『検索ちゃん』が進化して今年も放送決定 東京03、バイきんぐ、真空ジェシカら集結",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5CTER0MzRzNUdDVk55YXdQNHZuSXJNWGtzX001cVJRdHVqUjV6MS10WnY1bDg3UGh6bnJ2Z0I1VXlQTU9nZ0IwSmtrMGV2M1k?oc=5",
+   "source": "オリコンニュース",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rVlN2bFNWcC1jMTZ2dGNLaVdjTFZweGszZWkzN3pQTTlZWW1EOWxNUnNNai1vQXZvcHptbGc5Y2dvVTcwdlpDNXFOX21Od2N1ZkZUTFN1RFVJZw?oc=5",
+   "kind": "news",
+   "title": "画像・写真 | 滝音、『ダブルインパクト』優勝特典で大阪ロケ実現 場所は箕面…大物芸能人のとっておきグルメ 2枚目",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rVlN2bFNWcC1jMTZ2dGNLaVdjTFZweGszZWkzN3pQTTlZWW1EOWxNUnNNai1vQXZvcHptbGc5Y2dvVTcwdlpDNXFOX21Od2N1ZkZUTFN1RFVJZw?oc=5",
+   "source": "オリコンニュース",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiWkFVX3lxTFBkNjRYS2tNZFJRX3JYaEJEUWNHQnM3YnR6bDg4WWlROHVLdDctWDBWS3ZJX094N3hmYjJWYmV5QUxNSUpibVY2S19QMW9qeUdJbE1WOURkSmpoUQ?oc=5",
+   "kind": "news",
+   "title": "「あいのり」桃、タンクトップ姿でふっくらお腹を披露 第3子妊娠中「結構出てるなぁーーーー」",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBkNjRYS2tNZFJRX3JYaEJEUWNHQnM3YnR6bDg4WWlROHVLdDctWDBWS3ZJX094N3hmYjJWYmV5QUxNSUpibVY2S19QMW9qeUdJbE1WOURkSmpoUQ?oc=5",
+   "source": "オリコンニュース",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiWkFVX3lxTE5fN2FKRTdKdFRJVTZ4TVNjOVlYT2pvT1YyVzllWS01YmtkQUhrRXAtY0xqUGVlMlR5eHluaFBSMndBbVVpLTFjQjJsYjM0X2lwRnBTNTZURlh2UQ?oc=5",
+   "kind": "news",
+   "title": "画像・写真 | 船ヶ山哲×高良健吾×窪塚愛流、映画『捨てられた僕と猫』主演 3匹の猫が鍵を握るヒューマンドラマ 3枚目",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5fN2FKRTdKdFRJVTZ4TVNjOVlYT2pvT1YyVzllWS01YmtkQUhrRXAtY0xqUGVlMlR5eHluaFBSMndBbVVpLTFjQjJsYjM0X2lwRnBTNTZURlh2UQ?oc=5",
+   "source": "オリコンニュース",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMidEFVX3lxTFA5R3lzdUFKYUFlUEFVX2ZPNFk0cTluQW5KVWd5aGhsb2puMzFWS1k0RkFZSTFuMnI5dV9jeHg1RURpX3d6cjhYcnpvOVBFNEktRnZodmVpbTdtZXNjQVdiMGNEVUV1QjA0TDU2dGpHVndtNC1V?oc=5",
+   "kind": "news",
+   "title": "「すごい放送事故」「ねぇみんな酔っちゃうから」板野友美ライブ配信中のトラブルに「ヤバいマジで」「泣いた？」「目が疲れてるけど…大丈夫」",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA5R3lzdUFKYUFlUEFVX2ZPNFk0cTluQW5KVWd5aGhsb2puMzFWS1k0RkFZSTFuMnI5dV9jeHg1RURpX3d6cjhYcnpvOVBFNEktRnZodmVpbTdtZXNjQVdiMGNEVUV1QjA0TDU2dGpHVndtNC1V?oc=5",
+   "source": "西スポWEB OTTO!",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMibkFVX3lxTE1xcE1sUnNjUi1FMTRiTHRoR3QwWE1PWk9zeHhZcmFtbTVuZFYxeGRCTTJMVXNXNkE3Um52X3p3QlEyQmctUkFHSWNBSFcwQzZkbFktelpUNVlvYTZRNF8zUW5VaVZmaUlaMzA1OU1B?oc=5",
+   "kind": "news",
+   "title": "ジャガー横田さん（65）大腸の腫瘍手術 医師の夫「てっきり進行がんだと思った」 早期発見のワケは毎年の「PET検査」",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1xcE1sUnNjUi1FMTRiTHRoR3QwWE1PWk9zeHhZcmFtbTVuZFYxeGRCTTJMVXNXNkE3Um52X3p3QlEyQmctUkFHSWNBSFcwQzZkbFktelpUNVlvYTZRNF8zUW5VaVZmaUlaMzA1OU1B?oc=5",
+   "source": "au Webポータル",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMigAFBVV95cUxOaF9hb1BjZG5Xdy1LcG5kVXRPdGtWSU82NzltSEFoVEktSkJvZHFDR3RnZkVaMWhWNUNSSmJfMTJha2txOGU2M3RvYXhyWTJNSEc5RGlhdXc2WTFKT1B1TzU0V0YzSl9sRUcxcnJzaXdIOHJHUUF5TElkNGZYd3dkYtIBgAFBVV95cUxOaF9hb1BjZG5Xdy1LcG5kVXRPdGtWSU82NzltSEFoVEktSkJvZHFDR3RnZkVaMWhWNUNSSmJfMTJha2txOGU2M3RvYXhyWTJNSEc5RGlhdXc2WTFKT1B1TzU0V0YzSl9sRUcxcnJzaXdIOHJHUUF5TElkNGZYd3dkYg?oc=5",
+   "kind": "news",
+   "title": "ジャガー横田、大腸腫瘍の手術を報告 夫・木下博勝氏「進行がん間違いないと思った」",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOaF9hb1BjZG5Xdy1LcG5kVXRPdGtWSU82NzltSEFoVEktSkJvZHFDR3RnZkVaMWhWNUNSSmJfMTJha2txOGU2M3RvYXhyWTJNSEc5RGlhdXc2WTFKT1B1TzU0V0YzSl9sRUcxcnJzaXdIOHJHUUF5TElkNGZYd3dkYtIBgAFBVV95cUxOaF9hb1BjZG5Xdy1LcG5kVXRPdGtWSU82NzltSEFoVEktSkJvZHFDR3RnZkVaMWhWNUNSSmJfMTJha2txOGU2M3RvYXhyWTJNSEc5RGlhdXc2WTFKT1B1TzU0V0YzSl9sRUcxcnJzaXdIOHJHUUF5TElkNGZYd3dkYg?oc=5",
+   "source": "ｄメニューニュース",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiXkFVX3lxTE1USktYNThBcEQ2b0pKTG5MbFd5Y1o0RGsyQnVqdmpGNDlsekZUX1U2NlVNelBQMnJBLXBwS1BsdEhRRDI4aEVNYjJWWHhubjNNM1pKRVlWSXFBclRJX3c?oc=5",
+   "kind": "news",
+   "title": "家族にがんやポリープの人がいるなら早めに？ 内視鏡検査を受けたほうがいい人の特徴 (2026年12月4日掲載)",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1USktYNThBcEQ2b0pKTG5MbFd5Y1o0RGsyQnVqdmpGNDlsekZUX1U2NlVNelBQMnJBLXBwS1BsdEhRRDI4aEVNYjJWWHhubjNNM1pKRVlWSXFBclRJX3c?oc=5",
+   "source": "ライブドアニュース",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMixAFBVV95cUxONTI3TEJWQlFWSm81M05vVGxSQ0R0ZnBVVi1mNTJ4ZVdOM1ItVGxWTUg0VnE4NnJSSndQZER4QXpRNHFzNEp5VlpvUmZfUHB0MDJFM3RVaGlzaGFjLUVDZElRVzVFQWp0aVBPRmlSZVF6ZTgzN1hXQ0ZaNEVlRERHR09CRl9QVFhGdXNkNkxoWkxfaDNiS2FoZWRBTWhLNFA5aDBiSmZvRGNiWm5ud25Eclp4LTZzQ2oxTXJkbFg0QWJuREJF?oc=5",
+   "kind": "news",
+   "title": "Gastric Metastasis From Breast Carcinoma Mimicking Primary Gastric Cancer: A Case Report",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxONTI3TEJWQlFWSm81M05vVGxSQ0R0ZnBVVi1mNTJ4ZVdOM1ItVGxWTUg0VnE4NnJSSndQZER4QXpRNHFzNEp5VlpvUmZfUHB0MDJFM3RVaGlzaGFjLUVDZElRVzVFQWp0aVBPRmlSZVF6ZTgzN1hXQ0ZaNEVlRERHR09CRl9QVFhGdXNkNkxoWkxfaDNiS2FoZWRBTWhLNFA5aDBiSmZvRGNiWm5ud25Eclp4LTZzQ2oxTXJkbFg0QWJuREJF?oc=5",
+   "source": "Cureus",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMivgFBVV95cUxNQ0JqLTFKU09ZSXJCcm12dk5wc1dBdkxXVldKRFdzUzRfRE1yaHBQVzJ1c1NScFBoMlRHem5WSVZqWkpOZy12YUlXS1h4aEdmX2tObzZ5cUh6VGZoTHhaZTN0TzFYS0M3RHptWFVVQTJLTnNLYTduOFhwNnJreTI4S05CeGVma1ZtcjNyRzdjRHQ1TnpKenlsR1VHYVl4RldWRTl6SWdHZzg3TWlaTEZEazZQb1VCdEZlQmt1SUhB?oc=5",
+   "kind": "news",
+   "title": "Thanks to a routine health checkup, the 35-year-old woman discovered clues warning of hereditary cancer.",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNQ0JqLTFKU09ZSXJCcm12dk5wc1dBdkxXVldKRFdzUzRfRE1yaHBQVzJ1c1NScFBoMlRHem5WSVZqWkpOZy12YUlXS1h4aEdmX2tObzZ5cUh6VGZoTHhaZTN0TzFYS0M3RHptWFVVQTJLTnNLYTduOFhwNnJreTI4S05CeGVma1ZtcjNyRzdjRHQ1TnpKenlsR1VHYVl4RldWRTl6SWdHZzg3TWlaTEZEazZQb1VCdEZlQmt1SUhB?oc=5",
+   "source": "Vietnam.vn",
+   "authors": "",
+   "date": "2026-12-04",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43142626",
+   "kind": "paper",
+   "title": "Role of Baveno VII Criteria for Predicting Esophageal Varices in a Cohort of Patients with Compensated Chronic Liver Disease at a Tertiary Care Center.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43142626/",
+   "source": "Annals of African medicine",
+   "authors": "Gopisetty S, Tankasala G, Vignesh V ほか",
+   "date": "2026-12-03",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43138429",
+   "kind": "paper",
+   "title": "[Asymptomatic Hyperamylasemia Post-ERCP: Association with Cannulation Difficulty and Precut Sphincterotomy].",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43138429/",
+   "source": "Revista medica del Instituto Mexicano del Seguro Social",
+   "authors": "Portillo-Rodríguez DA, Cuevas-Luján CN, Díaz-Rosales JD",
+   "date": "2026-12-03",
+   "topics": [
+    "胆膵・ERCP"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43135368",
+   "kind": "paper",
+   "title": "Ileocaecal Mucinous Adenocarcinoma Mimicking Crohn's Disease: A Case Report.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43135368/",
+   "source": "Cureus",
+   "authors": "Smethurst S, Shariff F",
+   "date": "2026-12-03",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43133915",
+   "kind": "paper",
+   "title": "Diagnostic Accuracy and Grading Reliability of Endoscopic Ultrasound-Guided Tissue Acquisition for Pancreatic Neuroendocrine Neoplasms.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43133915/",
+   "source": "Journal of hepato-biliary-pancreatic sciences",
+   "authors": "Nagai K, Kurita Y, Fujita Y ほか",
+   "date": "2026-12-03",
+   "topics": [
+    "胆膵・ERCP",
+    "EUS"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43131160",
+   "kind": "paper",
+   "title": "Pancreatic Head Adenocarcinoma Masquerading as Groove Pancreatitis: Diagnostic Pitfalls and the Importance of Re-Evaluation in Progressive Failure to Thrive.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43131160/",
+   "source": "The American journal of case reports",
+   "authors": "Shaja S",
+   "date": "2026-12-03",
+   "topics": [
+    "胆膵・ERCP"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43130862",
+   "kind": "paper",
+   "title": "Geographic Disparities in Access to Surgical and Endoscopic Treatment for Digestive Cancers: A Nationwide Spatial Analysis in Japan.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43130862/",
+   "source": "Journal of gastrointestinal cancer",
+   "authors": "Egashira Y, Watanabe R",
+   "date": "2026-12-03",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43130751",
+   "kind": "paper",
+   "title": "[Endoscopic treatment of gastric cancer : Indications, technique and oncological limits].",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43130751/",
+   "source": "Chirurgie (Heidelberg, Germany)",
+   "authors": "Kizilaslan EZ, Zeidler C, Ebigbo A",
+   "date": "2026-12-03",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43127205",
+   "kind": "paper",
+   "title": "Colonic Anisakiasis Incidentally Detected during Screening Colonoscopy.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43127205/",
+   "source": "Internal medicine (Tokyo, Japan)",
+   "authors": "Watanabe M, Komatsubara Y, Mizota Y ほか",
+   "date": "2026-12-03",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43127198",
+   "kind": "paper",
+   "title": "A Case of Bronchial Adenoid Cystic Carcinoma Harboring a PIK3CA H1047R Mutation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43127198/",
+   "source": "Internal medicine (Tokyo, Japan)",
+   "authors": "Tamura T, Ogata H, Nishi T ほか",
+   "date": "2026-12-03",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43127194",
+   "kind": "paper",
+   "title": "A Case of a Rectal Protruding Ulcer after Hydrogel Spacer Insertion Prior to Undergoing Carbon-ion Radiotherapy for Prostate Cancer.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43127194/",
+   "source": "Internal medicine (Tokyo, Japan)",
+   "authors": "Tateishi H, Inoue Y, Kaku K ほか",
+   "date": "2026-12-03",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiZEFVX3lxTE05ZVFNVmRqTGh5R0tZanVGZXVXUTd1Zk40ZjhNMzQ0LVg4Q3ZOSjJvM2dwMXpQM3IzWmRfRU9BLVVXR1pMdU93eElQdTRLcE81d3ZCLVIxX0o0QnRhX0hITFFSa0E?oc=5",
+   "kind": "news",
+   "title": "富士フイルムメディカル，大井町の新本社内にショールーム「Medical Solution Lab.」を開設",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE05ZVFNVmRqTGh5R0tZanVGZXVXUTd1Zk40ZjhNMzQ0LVg4Q3ZOSjJvM2dwMXpQM3IzWmRfRU9BLVVXR1pMdU93eElQdTRLcE81d3ZCLVIxX0o0QnRhX0hITFFSa0E?oc=5",
+   "source": "インナビネット",
+   "authors": "",
+   "date": "2026-12-03",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMidEFVX3lxTFBtUmdwNm9LX1VsRnJMWjNGelNNaXlGUmZyMEdaYWFFNmdqWWNVN1hsZHZpV3U4RnlaR2lMNnZ1QmQ2azFLVFR4ZmMzRjlTVzJtS1lCV1A2MzdHMnMtYl8tWld6N3BHU0VDSHpTcHpDeW1aY24w?oc=5",
+   "kind": "news",
+   "title": "鴻海、スマート医療で「主導権」狙う 姜志雄氏「マルチモーダル医学モデルは2～3年で認証取得へ」",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBtUmdwNm9LX1VsRnJMWjNGelNNaXlGUmZyMEdaYWFFNmdqWWNVN1hsZHZpV3U4RnlaR2lMNnZ1QmQ2azFLVFR4ZmMzRjlTVzJtS1lCV1A2MzdHMnMtYl8tWld6N3BHU0VDSHpTcHpDeW1aY24w?oc=5",
+   "source": "BigGo ファイナンス",
+   "authors": "",
+   "date": "2026-12-03",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiUEFVX3lxTE9UQ25aNEwwWGoyRnk3aFBsei03V1B2WXVkT3VlaGppOTJhUGRGRG8xVFgxTlcwLU81ZEI4MXRCY1poU1NtdWwtaGdSS0JyLWNz?oc=5",
+   "kind": "news",
+   "title": "指輪型センサー×AI、自閉症児の行動激化を数分前に予兆検出",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9UQ25aNEwwWGoyRnk3aFBsei03V1B2WXVkT3VlaGppOTJhUGRGRG8xVFgxTlcwLU81ZEI4MXRCY1poU1NtdWwtaGdSS0JyLWNz?oc=5",
+   "source": "The Medical AI Times",
+   "authors": "",
+   "date": "2026-12-03",
+   "topics": [
+    "AI・診断支援"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiSEFVX3lxTFBybXJEZ2V6d1ZmUnVrbDJQVmtaWHdyeWdyTEpZSmlTcDlRNS02NU9jb3ZDZWw2NTRyT1NLTHA4bEJfaVh4NjR0WQ?oc=5",
+   "kind": "news",
+   "title": "人工心臓弁など新たな医療機器の保険適用を踏まえ、新機器を用いる手術の点数算定ルールを新設—厚労省",
+   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBybXJEZ2V6d1ZmUnVrbDJQVmtaWHdyeWdyTEpZSmlTcDlRNS02NU9jb3ZDZWw2NTRyT1NLTHA4bEJfaVh4NjR0WQ?oc=5",
+   "source": "GemMed",
+   "authors": "",
+   "date": "2026-12-03",
+   "topics": [
+    "機器・承認"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMidEFVX3lxTE1IVkYtdHRXZHFSZTdnb3Zua0RDV3lFMGkwZU5VM181OVRLWmhpa3cyMmV4LU9nQnNtd1lEVllMMTE3RzBwRU0taDduRzNyeU55T19SQXpJcGhMZENuamd6OGU4RXpLQ05EdG4tWUFXWkg3bkJz?oc=5",
+   "kind": "news",
+   "title": "微創脳科学の脳出血可視化デバイス、中国NMPAの上市承認を取得",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1IVkYtdHRXZHFSZTdnb3Zua0RDV3lFMGkwZU5VM181OVRLWmhpa3cyMmV4LU9nQnNtd1lEVllMMTE3RzBwRU0taDduRzNyeU55T19SQXpJcGhMZENuamd6OGU4RXpLQ05EdG4tWUFXWkg3bkJz?oc=5",
+   "source": "BigGo ファイナンス",
+   "authors": "",
+   "date": "2026-12-03",
+   "topics": [
+    "機器・承認"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiVEFVX3lxTE1XT3RzT0p2RjdDSi10Y3JGTTRmYTVCR2J0Z2RtS1pEREpFb2hNdC15OUZhNDN2UTB6THJDUFpSTnBfR19HWElGNUdCQlhSLUs3U0lzOQ?oc=5",
+   "kind": "news",
+   "title": "がん検診の推進",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1XT3RzT0p2RjdDSi10Y3JGTTRmYTVCR2J0Z2RtS1pEREpFb2hNdC15OUZhNDN2UTB6THJDUFpSTnBfR19HWElGNUdCQlhSLUs3U0lzOQ?oc=5",
+   "source": "日本対がん協会",
+   "authors": "",
+   "date": "2026-12-03",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMif0FVX3lxTE5jaEZrMzZuNXh0bWhEd1AxZjlyd0VSWlpxTlUtdWZ3MEdiV2gzZzNrdllNUFJQTjNoRlB3RTJfY3hyMmwyaUduU1l1R0FXZ0Y3eTFnWFllX0F0dU5xVng0ZEZxSjhsc1VRdVRmV1E5Rkw2YWI3Nkw4aXZuSzlwN0E?oc=5",
+   "kind": "news",
+   "title": "島根県で初開催「尿路結石症学会」 『石を見て、人を診て、技を魅せる』 診療や最新治療、見識を深める（山陰中央新報）",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5jaEZrMzZuNXh0bWhEd1AxZjlyd0VSWlpxTlUtdWZ3MEdiV2gzZzNrdllNUFJQTjNoRlB3RTJfY3hyMmwyaUduU1l1R0FXZ0Y3eTFnWFllX0F0dU5xVng0ZEZxSjhsc1VRdVRmV1E5Rkw2YWI3Nkw4aXZuSzlwN0E?oc=5",
+   "source": "Yahoo!ニュース",
+   "authors": "",
+   "date": "2026-12-03",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiWkFVX3lxTE9tbmpXMmQ5WGxRa3ByeVJTUDhDZG5yV3ZWbnB3NGk0dVhzLXNPX2tZSlFTV2VHaHdNcEdiWjdHUjgxUmt2bXVxMVlGYVoyNFl3RWtWbEFoa2pLUQ?oc=5",
+   "kind": "news",
+   "title": "画像・写真 | 漫画家・つのだじろうさん死去、90歳 代表作に『恐怖新聞』『うしろの百太郎』『空手バカ一代』オカルト漫画の第一人者として知られる 1枚目",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9tbmpXMmQ5WGxRa3ByeVJTUDhDZG5yV3ZWbnB3NGk0dVhzLXNPX2tZSlFTV2VHaHdNcEdiWjdHUjgxUmt2bXVxMVlGYVoyNFl3RWtWbEFoa2pLUQ?oc=5",
+   "source": "オリコンニュース",
+   "authors": "",
+   "date": "2026-12-03",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiiAFBVV95cUxORklzSVZwYU9QSWppeXRIUTFZZkMzMVVLOUNqUE9KbU1QSy1qQ3IzUjVlems2aHRZMER3NTJsSkRxT1ZhMGtjd0ZnWGZqM1RVRUJYbm5qUzZNMnhBRUl0MzJJY1dXc3B1akdPSWdQZVNoclI5eW5zdVJXbGtUeDdUVVhHUExYTXV6?oc=5",
+   "kind": "news",
+   "title": "74歳の患者に対する内視鏡検査中に、医師たちは「恐ろしい」ものを取り出した。",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxORklzSVZwYU9QSWppeXRIUTFZZkMzMVVLOUNqUE9KbU1QSy1qQ3IzUjVlems2aHRZMER3NTJsSkRxT1ZhMGtjd0ZnWGZqM1RVRUJYbm5qUzZNMnhBRUl0MzJJY1dXc3B1akdPSWdQZVNoclI5eW5zdVJXbGtUeDdUVVhHUExYTXV6?oc=5",
+   "source": "Vietnam.vn",
+   "authors": "",
+   "date": "2026-12-03",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiakFVX3lxTE1aTHl2ZUpscUM3ZnR6RVBmdml0Snd2a3hKMnBZenp0S1gxX3dhWk55UlNobFVnWkRQUEZEYkVfZnlKSkJMTWJhYWdPaUI4QUpkYTBzYUZkbXNMdVp6dHFFZEExalVPWkYzSVE?oc=5",
+   "kind": "news",
+   "title": "APOB mutations in familial hypobetalipoproteinemia presenting with cirrhosis and hepatocellular carcinoma in a Chinese male: A case report",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1aTHl2ZUpscUM3ZnR6RVBmdml0Snd2a3hKMnBZenp0S1gxX3dhWk55UlNobFVnWkRQUEZEYkVfZnlKSkJMTWJhYWdPaUI4QUpkYTBzYUZkbXNMdVp6dHFFZEExalVPWkYzSVE?oc=5",
+   "source": "Baishideng Publishing Group",
+   "authors": "",
+   "date": "2026-12-03",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiiwFBVV95cUxQa1E5TTQ5SVRESkZzclpWbDJwd2s1eGM3V1pfclJxVGtESFlSeVlRY0NQQzY0OHhlSnNUN2ZqR3plT3E2bGdwMmZaR0Ezak5iMVk2SHN6QW5YWnFZNmVfZnJHakVxdzhpX24wMWZLVURiSW1ZRFF4X1hqeDZJUGNHYk1hRHducmRDYU13?oc=5",
+   "kind": "news",
+   "title": "5 rules that protect physicians from AI deskilling",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQa1E5TTQ5SVRESkZzclpWbDJwd2s1eGM3V1pfclJxVGtESFlSeVlRY0NQQzY0OHhlSnNUN2ZqR3plT3E2bGdwMmZaR0Ezak5iMVk2SHN6QW5YWnFZNmVfZnJHakVxdzhpX24wMWZLVURiSW1ZRFF4X1hqeDZJUGNHYk1hRHducmRDYU13?oc=5",
+   "source": "KevinMD.com",
+   "authors": "",
+   "date": "2026-12-03",
+   "topics": [
+    "AI・診断支援"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMilAFBVV95cUxNazdTbWRUNGhZTEswR0ZpUUlNTnd6N2VtdXBlNVdoZUJyWVBsa1J2YWJMcEdJNHJDWVhXV3Z0dEdHVTktd2NGLVJ6SVlTb256bFJwSWNqTDh1bFdzVmNBMW4yZDBSdEYzZ0hON0N6MXR0a2t3WXRUVlNaU2ttMkVOUlVWSWJHWmVhcDZrd3BWNDM0cHJX?oc=5",
+   "kind": "news",
+   "title": "The Medtech Pitches Attracting Investor Bets in 2027",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNazdTbWRUNGhZTEswR0ZpUUlNTnd6N2VtdXBlNVdoZUJyWVBsa1J2YWJMcEdJNHJDWVhXV3Z0dEdHVTktd2NGLVJ6SVlTb256bFJwSWNqTDh1bFdzVmNBMW4yZDBSdEYzZ0hON0N6MXR0a2t3WXRUVlNaU2ttMkVOUlVWSWJHWmVhcDZrd3BWNDM0cHJX?oc=5",
+   "source": "Medical Device and Diagnostic industry",
+   "authors": "",
+   "date": "2026-12-03",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43128327",
+   "kind": "paper",
+   "title": "Rapidly Enlarging Lymphoma Mimicking Pancreatic Adenocarcinoma: Endoscopic Diagnosis and Minimally Invasive Management of Concurrent Gastric Outlet and Biliary Obstructions.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43128327/",
+   "source": "ACG case reports journal",
+   "authors": "Prado R, Liu L, Chatterjee A ほか",
+   "date": "2026-12-02",
+   "topics": [
+    "胆膵・ERCP",
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43127154",
+   "kind": "paper",
+   "title": "Iron Pill Aspiration Causing Chemical Bronchial Injury and Pneumomediastinum in a Young Adult.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43127154/",
+   "source": "Journal of medical toxicology : official journal of the American College of Medical Toxicology",
+   "authors": "Corbo J, Martinez-Ortiz E, Mekuria KG",
+   "date": "2026-12-02",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43127142",
+   "kind": "paper",
+   "title": "Gated-EndoMatch: Geometric Consistency in Feature Matching for Challenging Endoscopic Imaging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43127142/",
+   "source": "Journal of imaging informatics in medicine",
+   "authors": "Wang X, Wu Q, Wang Y ほか",
+   "date": "2026-12-02",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43126408",
+   "kind": "paper",
+   "title": "Nasopharyngeal pseudomembrane-like lesions on bronchoscopy and clinical outcomes in children with Mycoplasma pneumoniae pneumonia: a retrospective cohort study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43126408/",
+   "source": "International journal of infectious diseases : IJID : official publication of the International Society for Infectious Diseases",
+   "authors": "Zhang F, Yang D, Tao X ほか",
+   "date": "2026-12-02",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43125494",
+   "kind": "paper",
+   "title": "Severe Necrotizing Pneumonia in a Child: Flexible Bronchoscopy and Dornase Alfa as Therapeutic Strategies in a Pediatric Intensive Care Unit.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43125494/",
+   "source": "Acta medica portuguesa",
+   "authors": "Faria Dias J, Ferraz C, Ribeiro A",
+   "date": "2026-12-02",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43123745",
+   "kind": "paper",
+   "title": "SC-DuAT: A Dual-Aggregation Transformer With Semantic Reconstruction and Coordinate-Aware Refinement for Colorectal Polyp Segmentation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43123745/",
+   "source": "IEEE journal of biomedical and health informatics",
+   "authors": "Liu X, Dong L, Zhang Z ほか",
+   "date": "2026-12-02",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43123267",
+   "kind": "paper",
+   "title": "Pre-operative endoscopy in acute non-volvulus large bowel obstruction: Cairns experience and evidence-informed discussion.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43123267/",
+   "source": "Updates in surgery",
+   "authors": "Whitehouse S, Andersen L, Gururarsakul M ほか",
+   "date": "2026-12-02",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43120858",
+   "kind": "paper",
+   "title": "Diagnostic Yield and Safety of Robotic Bronchoscopy, Navigational Bronchoscopy, and Radial-EBUS Versus CT-Guided Biopsy of Pulmonary Nodules: Systematic Review and Pairwise Meta-Analysis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43120858/",
+   "source": "Journal of bronchology & interventional pulmonology",
+   "authors": "Gupta I, Jbara D, Cho JG ほか",
+   "date": "2026-12-02",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43120842",
+   "kind": "paper",
+   "title": "Validity of the Lung Cancer Compact Panel Using Cytological Specimens From EBUS-TBNA and EUS-B-FNA Washing Solutions: A Multicenter Prospective Observational Study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43120842/",
+   "source": "Journal of bronchology & interventional pulmonology",
+   "authors": "Nakashima K, Umeda Y, Demura Y ほか",
+   "date": "2026-12-02",
+   "topics": [
+    "EUS"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMilwFBVV95cUxNUXJtMWpUNTZJMEVkOHYtSWhZS1MtdC1WRW5lcGtmdDBZSGxoQ281X0JoaUdOczU4b0ItbGYzbl9YMWh5Y0tvSzN4cl9EcXM5MEY3RzB6Qi03bzN4bEJwZzNJOUhTbTd3LUkzZHhkTWVpZDBvUjhocmZzUzNEam9XOUZmWVJnRFJLbGZwNWwtRUFtNEE1MWJR?oc=5",
+   "kind": "news",
+   "title": "胃の前癌病変が1年後に内視鏡検査で確認できなくなるのはなぜですか？",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNUXJtMWpUNTZJMEVkOHYtSWhZS1MtdC1WRW5lcGtmdDBZSGxoQ281X0JoaUdOczU4b0ItbGYzbl9YMWh5Y0tvSzN4cl9EcXM5MEY3RzB6Qi03bzN4bEJwZzNJOUhTbTd3LUkzZHhkTWVpZDBvUjhocmZzUzNEam9XOUZmWVJnRFJLbGZwNWwtRUFtNEE1MWJR?oc=5",
+   "source": "Vietnam.vn",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiUEFVX3lxTE5xMWJXbDZrNlEwYXZqMkVvUExQX1d5TTFpNGRuQkh0X01sN0NzSE5HZ0hpUlBSLVNMYTJRMGVRXzhIajlLdUFjR1NDUThGWnRz?oc=5",
+   "kind": "news",
+   "title": "診断8年前の血液から前立腺がんリスクを予測する機械学習モデル",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5xMWJXbDZrNlEwYXZqMkVvUExQX1d5TTFpNGRuQkh0X01sN0NzSE5HZ0hpUlBSLVNMYTJRMGVRXzhIajlLdUFjR1NDUThGWnRz?oc=5",
+   "source": "The Medical AI Times",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMib0FVX3lxTE9TQVNzaTk4Vi01YnBlWWdyVW90eUQ0ZzJienl2akZVV1ZHZlYxYWd2dWtfd0drWU83TXlSVWRmV3F6M1F4X0tva1lDbENRM081U1E1UVlnRFJIU2hfcjFWLVNDcVBMSUJmVzQ0a2NpTQ?oc=5",
+   "kind": "news",
+   "title": "【2026年】大阪市の消化器内科 おすすめしたい9医院",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9TQVNzaTk4Vi01YnBlWWdyVW90eUQ0ZzJienl2akZVV1ZHZlYxYWd2dWtfd0drWU83TXlSVWRmV3F6M1F4X0tva1lDbENRM081U1E1UVlnRFJIU2hfcjFWLVNDcVBMSUJmVzQ0a2NpTQ?oc=5",
+   "source": "メディカルドック",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiakFVX3lxTFBvZmNmS3FXYjExSk1oV0lpcFk5MmtlZHgyRXpyX2ZuQURiX0llNHBZRVdyQ1VRZ3ZwRWxUdVlyXzBfQzBpQkNlRF9XdXpPVkFZVGRDaEJyNUkwc05XRGxuVVRRb3V2LW90U3c?oc=5",
+   "kind": "news",
+   "title": "富士フイルムメディカル，医療現場の課題解決に向けた共創拠点「Medical Solution Lab.」を大井町新本社にオープン",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBvZmNmS3FXYjExSk1oV0lpcFk5MmtlZHgyRXpyX2ZuQURiX0llNHBZRVdyQ1VRZ3ZwRWxUdVlyXzBfQzBpQkNlRF9XdXpPVkFZVGRDaEJyNUkwc05XRGxuVVRRb3V2LW90U3c?oc=5",
+   "source": "インナビネット",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMidEFVX3lxTE1NQmZFZGFFQl80WUxKOXBpU3Bvb2hmQXF0T25pYXlXNDcwUlZKak1qVUI4OXpkZFlhWWNCNWw0dmo4QnZUb1NEa1ZwQlB6UDJvUXM2ZENaZkIxdUtJYk5Vd180NE54XzBNb1lrZkUxMG1fOUNj?oc=5",
+   "kind": "news",
+   "title": "日常生活における人工知能の応用。",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1NQmZFZGFFQl80WUxKOXBpU3Bvb2hmQXF0T25pYXlXNDcwUlZKak1qVUI4OXpkZFlhWWNCNWw0dmo4QnZUb1NEa1ZwQlB6UDJvUXM2ZENaZkIxdUtJYk5Vd180NE54XzBNb1lrZkUxMG1fOUNj?oc=5",
+   "source": "Vietnam.vn",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [
+    "AI・診断支援"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiX0FVX3lxTE5KX1Fvem5CV0JYS0sweENjVFZOcWc0aDBDSXoxdXNhRUF6VjcxSUd4X09aT2tNVkgwZzFyMXdVenY5aUc0c0ZSMm10WWlPTmFlR1Q0MllJOHdUMUpYZG1V?oc=5",
+   "kind": "news",
+   "title": "内視鏡検査後に患者死亡 2審は遺族の逆転敗訴 東京高裁",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5KX1Fvem5CV0JYS0sweENjVFZOcWc0aDBDSXoxdXNhRUF6VjcxSUd4X09aT2tNVkgwZzFyMXdVenY5aUc0c0ZSMm10WWlPTmFlR1Q0MllJOHdUMUpYZG1V?oc=5",
+   "source": "NHKニュース",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMickFVX3lxTE5faW1hSVZrc0JXeV9mZk9ZNnd0U1BYU0d3QjFldkR0c1pBcm5ET1N0RDVfS1NReEJXUjhEMEVMQk9TMUxMczB2NzRwTGxXWnVvcVljWlpwcDdKT2pGOW5IWXc0RGN4Vzd2azVPa2RYdDJjdw?oc=5",
+   "kind": "news",
+   "title": "内視鏡検査後に女性急死、高裁で順天堂医院側が逆転勝訴…検査の難しさ説明したとして責任否定",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5faW1hSVZrc0JXeV9mZk9ZNnd0U1BYU0d3QjFldkR0c1pBcm5ET1N0RDVfS1NReEJXUjhEMEVMQk9TMUxMczB2NzRwTGxXWnVvcVljWlpwcDdKT2pGOW5IWXc0RGN4Vzd2azVPa2RYdDJjdw?oc=5",
+   "source": "読売新聞",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMibkFVX3lxTE1fbFdFOC1PQldSaDRWeDZYMjFDQzZqcm9TSFoxR1ZjU2dDTUpUcEFDbkV6RnBjLXppZmZlQ3g1VHRrdXpnRkpHOGNldlFXa056RHQxbE94em9ZYS1ybFdTZ1JyWGRlazVQZV84Nmtn?oc=5",
+   "kind": "news",
+   "title": "肥満症治療薬「フォンデイオ」、製造販売を承認へ…「ＧＬＰ―１受容体作動薬」タイプでは初の経口薬",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1fbFdFOC1PQldSaDRWeDZYMjFDQzZqcm9TSFoxR1ZjU2dDTUpUcEFDbkV6RnBjLXppZmZlQ3g1VHRrdXpnRkpHOGNldlFXa056RHQxbE94em9ZYS1ybFdTZ1JyWGRlazVQZV84Nmtn?oc=5",
+   "source": "読売新聞",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [
+    "機器・承認"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMikgFBVV95cUxOdnFFdUN1MzU1bUtmZE5WcjNyVHJCNlN0R1BvWHpRZDN5NWJMX2NxWUE4bGg0T0xoSEo3UWF1UWc2R3hfTEh6eWpVYWVwZGtyMjRtUEZwdVRQc051b2h2emtySExGWXRKbzc0TUgwU2w1T18yRTNFNWxUcllPalRsdi1fYUJRVWllaFNYdUtaUExsZw?oc=5",
+   "kind": "news",
+   "title": "内視鏡検査後に女性急死、高裁で順天堂医院側が逆転勝訴…遺族側の損害賠償請求を棄却",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOdnFFdUN1MzU1bUtmZE5WcjNyVHJCNlN0R1BvWHpRZDN5NWJMX2NxWUE4bGg0T0xoSEo3UWF1UWc2R3hfTEh6eWpVYWVwZGtyMjRtUEZwdVRQc051b2h2emtySExGWXRKbzc0TUgwU2w1T18yRTNFNWxUcllPalRsdi1fYUJRVWllaFNYdUtaUExsZw?oc=5",
+   "source": "読売新聞",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9SUGNLaTJob0UwNFZESUlTeUx4VFJ6UElOZ292NFo1UDlNWmk5QWYyZ0ZCQXJqMW5ScWQzekk3STRlUUJkQ2VvcEJQdXU0MmVWTXVYdnJPRnFzd1pabmNmaUFFX2R1dFE?oc=5",
+   "kind": "news",
+   "title": "発症率＝死亡率だったブータンの胃がん 大分大がピロリ菌検査支援「治るがんに」",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9SUGNLaTJob0UwNFZESUlTeUx4VFJ6UElOZ292NFo1UDlNWmk5QWYyZ0ZCQXJqMW5ScWQzekk3STRlUUJkQ2VvcEJQdXU0MmVWTXVYdnJPRnFzd1pabmNmaUFFX2R1dFE?oc=5",
+   "source": "山陽新聞",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiZkFVX3lxTE9WUFU3R2lkNjkwQ3k2UldpTDIwTGJUN2dGaWFtbDNwUzgzNlRodFBVMXJzYWZHVXkwNWhtZGRRWFYwR3NDVTdPdEZ3Wm9jdENtUU53THBJSm1xLVpsbEpTWXpvZGJNUQ?oc=5",
+   "kind": "news",
+   "title": "順天堂と医師の責任認めず",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9WUFU3R2lkNjkwQ3k2UldpTDIwTGJUN2dGaWFtbDNwUzgzNlRodFBVMXJzYWZHVXkwNWhtZGRRWFYwR3NDVTdPdEZ3Wm9jdENtUU53THBJSm1xLVpsbEpTWXpvZGJNUQ?oc=5",
+   "source": "埼玉新聞",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMingFBVV95cUxQQ1pwR2FfbVNyeGNWVEYzeDExdHEzVW9DZW5QdFlET3FzaUFVaHV1R19hbmhiaUk0WlkzQkFycEZSeDNqWEx1RFEtTDVjaW1NQmF1dnFPbFcwUTBMQWV0RzRxSG9xVEtBel9kQ1hHTU9XRHVqSzRHTFJHd1FRZTB3ZFhGLWx1UGVEemlKMVJoLWlVZ1FnMXh3WnVuTXE0Z9IBmgFBVV95cUxNVVhvZlhId1YwQzdCSms1eVFYaXpSRWl1NzJQc2N3eTlTWlFPRUswMVhEbkdndHRsTmxoSlljcktiTmxfOU9MUnJ5VDlhd3FfdHFPRUgtTTduc3hzcndYTUxVZkVjOUVqWnhDMnFKc2dsSDNnQ2hFS3ZBRHlDNGhYTzFBbmhreXNGM1JlNlltdU1oS2Y1VjA1OFFn?oc=5",
+   "kind": "news",
+   "title": "神田うの「4時間手術」 50代女性の椎間板ヘルニア最新治療とは",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQQ1pwR2FfbVNyeGNWVEYzeDExdHEzVW9DZW5QdFlET3FzaUFVaHV1R19hbmhiaUk0WlkzQkFycEZSeDNqWEx1RFEtTDVjaW1NQmF1dnFPbFcwUTBMQWV0RzRxSG9xVEtBel9kQ1hHTU9XRHVqSzRHTFJHd1FRZTB3ZFhGLWx1UGVEemlKMVJoLWlVZ1FnMXh3WnVuTXE0Z9IBmgFBVV95cUxNVVhvZlhId1YwQzdCSms1eVFYaXpSRWl1NzJQc2N3eTlTWlFPRUswMVhEbkdndHRsTmxoSlljcktiTmxfOU9MUnJ5VDlhd3FfdHFPRUgtTTduc3hzcndYTUxVZkVjOUVqWnhDMnFKc2dsSDNnQ2hFS3ZBRHlDNGhYTzFBbmhreXNGM1JlNlltdU1oS2Y1VjA1OFFn?oc=5",
+   "source": "ｄメニューニュース",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMirgFBVV95cUxOUjZCTU1wY0xxa0FOOUVfMTh0OW9penRibGZtNmFsYkctUDRBVjJaeFpSbUdHdnJLdkpDMVZEbFhWaHBQTDNYMVVPTUdyUGhrbFpyMXJtc216bVdOTmNPWXFrTkRXXzFFMkpFN3hPX2xjaG9yenRpMnltRmhHZ0lUNWtkOEVuaXRlMjdwV3Nlek9TXzR0Ql9qbF9uc3p1bnFjQlF6QjFfZkUybXFZaXc?oc=5",
+   "kind": "news",
+   "title": "COPD患者に対する経皮内視鏡的胆石除去術｜HTVミッドデイニュース、2026年12月2日",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUjZCTU1wY0xxa0FOOUVfMTh0OW9penRibGZtNmFsYkctUDRBVjJaeFpSbUdHdnJLdkpDMVZEbFhWaHBQTDNYMVVPTUdyUGhrbFpyMXJtc216bVdOTmNPWXFrTkRXXzFFMkpFN3hPX2xjaG9yenRpMnltRmhHZ0lUNWtkOEVuaXRlMjdwV3Nlek9TXzR0Ql9qbF9uc3p1bnFjQlF6QjFfZkUybXFZaXc?oc=5",
+   "source": "Vietnam.vn",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiT0FVX3lxTE9DWktvV1RIb1Rlb3hzSEMxME1ObTRWbVhEeUp2Y2tvV0UycmcyZ09UNDZ3OVFmNnhsVlpfU1lHeDZKb0FqZkhzUXpPX2o4YmM?oc=5",
+   "kind": "news",
+   "title": "泌尿器科用医療レーザーの世界市場（2026年～2032年）、市場規模（低出力レーザー、高出力レーザー）・分析レポートを発表",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9DWktvV1RIb1Rlb3hzSEMxME1ObTRWbVhEeUp2Y2tvV0UycmcyZ09UNDZ3OVFmNnhsVlpfU1lHeDZKb0FqZkhzUXpPX2o4YmM?oc=5",
+   "source": "アットプレス",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMivgFBVV95cUxNVzZMOGRKdmp2WHBkX3hiY3ZQZWJ3TUwyR0Uzbl96RTI3TlVYZTdtV0VZUUNTSlIyeHk4QW03S3NWZFFjOUxGSHd4TkRZTVd5c0xBSHgyaE8yRjRiWURzejRobDNCU0ZGQzg2ZUhXUzNONlFGVTJBaThYekZVSlpJd3ZXV2xuVTJQOGdzYVdQVFZVOHp6dWJWcENHZjVQTlB5TE1RcWwyWDBfeWlxRm8xY0o5Y1hWNHFWYUgyQy1R?oc=5",
+   "kind": "news",
+   "title": "Pancreas-Preserving Duodenectomy Carries 30.4% Clinically Relevant Morbidity in 23-Patient Cohort",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNVzZMOGRKdmp2WHBkX3hiY3ZQZWJ3TUwyR0Uzbl96RTI3TlVYZTdtV0VZUUNTSlIyeHk4QW03S3NWZFFjOUxGSHd4TkRZTVd5c0xBSHgyaE8yRjRiWURzejRobDNCU0ZGQzg2ZUhXUzNONlFGVTJBaThYekZVSlpJd3ZXV2xuVTJQOGdzYVdQVFZVOHp6dWJWcENHZjVQTlB5TE1RcWwyWDBfeWlxRm8xY0o5Y1hWNHFWYUgyQy1R?oc=5",
+   "source": "Bioengineer.org",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [
+    "胆膵・ERCP"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMilwFBVV95cUxNM2VIR0h0eExYV2RWWG1qem55bFY0NDE5anR0TEk2MU1sZVpPVVpGbVAwd3RyYnZBNEE5WUlJUUFIS1d1aF9Wc0xXSmZRSU9HQmtHWlUtemN0Y0ZYTk5PdkFqRGV5SGN3WEkzdnY0NWlTQTVVVVZ0elJ3SnVxdEhDRFpHUHBRWUNnQXhpdWpGX09LQUhpTXg4?oc=5",
+   "kind": "news",
+   "title": "Why are precancerous lesions in the stomach not visible on endoscopy after a year?",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNM2VIR0h0eExYV2RWWG1qem55bFY0NDE5anR0TEk2MU1sZVpPVVpGbVAwd3RyYnZBNEE5WUlJUUFIS1d1aF9Wc0xXSmZRSU9HQmtHWlUtemN0Y0ZYTk5PdkFqRGV5SGN3WEkzdnY0NWlTQTVVVVZ0elJ3SnVxdEhDRFpHUHBRWUNnQXhpdWpGX09LQUhpTXg4?oc=5",
+   "source": "Vietnam.vn",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiswFBVV95cUxOX2hybDZpajg2MUpMdkVBV0tqRFVCal82NFF5RjZWZnRBR3NkbzlmRG5xQ21nRzJHZHA5M1Nabnplem8zOG92VkNQR2RlR1VCc0tjdjZ3d3lDQ1d6Zk1IdzYweEs2VkNzRm40UExRNlp2bURkQ2V1aVpoQjdBTkw1LUh6aFBoaTJTRVdsMkp4RDNSX29NN3lJOFlyOVJaNnQxeWpnMXFxTTZtV0hjcUxfLVFqbw?oc=5",
+   "kind": "news",
+   "title": "Karl Storz Endoscopy to Pay $53 Million for Kickback Allegations",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOX2hybDZpajg2MUpMdkVBV0tqRFVCal82NFF5RjZWZnRBR3NkbzlmRG5xQ21nRzJHZHA5M1Nabnplem8zOG92VkNQR2RlR1VCc0tjdjZ3d3lDQ1d6Zk1IdzYweEs2VkNzRm40UExRNlp2bURkQ2V1aVpoQjdBTkw1LUh6aFBoaTJTRVdsMkp4RDNSX29NN3lJOFlyOVJaNnQxeWpnMXFxTTZtV0hjcUxfLVFqbw?oc=5",
+   "source": "Medical Device and Diagnostic industry",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMif0FVX3lxTE1xdDIxeFgzSEstTzNMWk5RckdSX09RNE50MU4tbl8xTVNhZlg1M1J5TUZvVHB1RGNwMFZXbUNNdmhwWGpmT1BzekZ5SURwaDRCTS1oMHJpZ1JlZXpKZnJTSmZncVhFcEtXcjNwYTNadmp0NXl6QURiS1hjTER6aTQ?oc=5",
+   "kind": "news",
+   "title": "AI In Medical Diagnostics Statistics By Market Size And Country (2026)",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1xdDIxeFgzSEstTzNMWk5RckdSX09RNE50MU4tbl8xTVNhZlg1M1J5TUZvVHB1RGNwMFZXbUNNdmhwWGpmT1BzekZ5SURwaDRCTS1oMHJpZ1JlZXpKZnJTSmZncVhFcEtXcjNwYTNadmp0NXl6QURiS1hjTER6aTQ?oc=5",
+   "source": "Sci-Tech Today",
+   "authors": "",
+   "date": "2026-12-02",
+   "topics": [
+    "AI・診断支援"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43139664",
+   "kind": "paper",
+   "title": "Domain-Adaptive SAM With Auxiliary Prompt for Robot-Assisted ESD Segmentation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43139664/",
+   "source": "The international journal of medical robotics + computer assisted surgery : MRCAS",
+   "authors": "Yang T, Ma Y, Liu Y ほか",
+   "date": "2026-12-01",
+   "topics": [
+    "ESD/EMR"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43135446",
+   "kind": "paper",
+   "title": "When Anemia Speaks Volumes: A Case of Undetected Heyde Syndrome.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43135446/",
+   "source": "Hawai'i journal of health & social welfare",
+   "authors": "Van NH, Abu Zanouneh FJ, Spinks DJ",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43121495",
+   "kind": "paper",
+   "title": "The Missing Submucosa: A Hidden Colonic Perforation Risk.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43121495/",
+   "source": "ACG case reports journal",
+   "authors": "Ferrigno B, Hyun Lee S, Deshpande V ほか",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43120958",
+   "kind": "paper",
+   "title": "[Necrotizing Pneumonia Mimicking Lung Cancer with an Atypical Clinical Course:Report of a Case].",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43120958/",
+   "source": "Kyobu geka. The Japanese journal of thoracic surgery",
+   "authors": "Hoshino T, Hoshino H, Ishida H",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43120200",
+   "kind": "paper",
+   "title": "Simultaneous endoscopic submucosal dissection for synchronous early hypopharyngeal and esophageal squamous cell neoplasms: technical feasibility, procedural strategy, and perioperative outcomes.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43120200/",
+   "source": "Surgical endoscopy",
+   "authors": "Wang R, Hu S, Sun C ほか",
+   "date": "2026-12-01",
+   "topics": [
+    "ESD/EMR",
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43120197",
+   "kind": "paper",
+   "title": "Endoscopic salvage treatment with balloon-assisted enteroscopy for pancreatojejunostomy dehiscence after pancreaticoduodenectomy: a case series of ten patients.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43120197/",
+   "source": "Surgical endoscopy",
+   "authors": "Mie T, Baba H, Okamoto T ほか",
+   "date": "2026-12-01",
+   "topics": [
+    "胆膵・ERCP",
+    "カプセル・小腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43119304",
+   "kind": "paper",
+   "title": "Endoscopic Ultrasound-Guided Direct Portal Pressure Measurement Predicts Decompensation in Non-Cirrhotic and Cirrhotic Portal Hypertension: A Multicenter Study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43119304/",
+   "source": "Gastrointestinal endoscopy",
+   "authors": "Tarantino G, Salvi L, Larghi A ほか",
+   "date": "2026-12-01",
+   "topics": [
+    "EUS"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43118268",
+   "kind": "paper",
+   "title": "Pneumatosis portalis after ingestion of hydrogen peroxide-containing household products, resolved without hyperbaric oxygen therapy: case series.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43118268/",
+   "source": "Clinical toxicology (Philadelphia, Pa.)",
+   "authors": "Cirronis M, Giampreti A, Bettini G ほか",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43118074",
+   "kind": "paper",
+   "title": "Crohn's Disease Initially Treated as Avoidant/Restrictive Food Intake Disorder in a Young Woman.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43118074/",
+   "source": "The American journal of case reports",
+   "authors": "Naruse R, Obata T, Shirata T ほか",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43117865",
+   "kind": "paper",
+   "title": "EndoAgent: A Hierarchical Multi-Modal Agent System for Capsule Endoscopy Video Analysis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43117865/",
+   "source": "IEEE journal of biomedical and health informatics",
+   "authors": "Zhu J, Fan D, Zhuang J ほか",
+   "date": "2026-12-01",
+   "topics": [
+    "カプセル・小腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43117126",
+   "kind": "paper",
+   "title": "The diagnostic performance of a novel computer-aided characterization system capable of differentiating sessile serrated lesions as neoplasms in a clinical practice setting.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43117126/",
+   "source": "Digestion",
+   "authors": "Shigeta K, Hotta K, Imai K ほか",
+   "date": "2026-12-01",
+   "topics": [
+    "AI・診断支援"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43117087",
+   "kind": "paper",
+   "title": "EUS-Guided Biliary Drainage in Patients with Surgically Altered Anatomy.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43117087/",
+   "source": "Digestion",
+   "authors": "Hara K, Okuno N, Haba S ほか",
+   "date": "2026-12-01",
+   "topics": [
+    "胆膵・ERCP",
+    "EUS"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43117073",
+   "kind": "paper",
+   "title": "Important advances in the management of MEN1-associated pancreatic neuroendocrine tumors: a review.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43117073/",
+   "source": "Endocrine-related cancer",
+   "authors": "Lincango EP, van den Berg SD, Lodewijk L ほか",
+   "date": "2026-12-01",
+   "topics": [
+    "胆膵・ERCP"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43116875",
+   "kind": "paper",
+   "title": "Lymphocytosis in bronchoalveolar lavage is associated with extrapulmonary organ involvement in newly diagnosed pulmonary sarcoidosis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43116875/",
+   "source": "Pulmonology",
+   "authors": "Lederer C, Buschulte K, Polke M ほか",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43116506",
+   "kind": "paper",
+   "title": "Symptom histology relationship in pediatric eosinophilic esophagitis: An age stratified analysis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43116506/",
+   "source": "Pediatric allergy and immunology : official publication of the European Society of Pediatric Allergy and Immunology",
+   "authors": "Terece SP, Yapar D, Karagol HIE ほか",
+   "date": "2026-12-01",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43116434",
+   "kind": "paper",
+   "title": "Solitary Rectal Phlebolith in an Endoscopic Submucosal Dissection Specimen.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43116434/",
+   "source": "International journal of surgical pathology",
+   "authors": "Namai A, Kim Y, Chosokabe M ほか",
+   "date": "2026-12-01",
+   "topics": [
+    "ESD/EMR"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:39899769",
+   "kind": "paper",
+   "title": "Activated PI3K Delta Syndrome.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39899769/",
+   "source": "",
+   "authors": "Adam MP, Bick S, Mirzaa GM ほか",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43113141",
+   "kind": "paper",
+   "title": "Over-the-scope clips and polyglycolic acid sheets for delayed duodenal perforation after endoscopic submucosal dissection.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43113141/",
+   "source": "Endoscopy",
+   "authors": "Yamamoto Y, Mori H, Kanda M ほか",
+   "date": "2026-12-01",
+   "topics": [
+    "ESD/EMR"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43113138",
+   "kind": "paper",
+   "title": "A novel technique for endoscopic ultrasound-guided retrograde precise embolization of a refractory hepatic arterioportal fistula.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43113138/",
+   "source": "Endoscopy",
+   "authors": "Li S, Chen W, Li P ほか",
+   "date": "2026-12-01",
+   "topics": [
+    "EUS"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43109528",
+   "kind": "paper",
+   "title": "Exploratory Analysis from Randomized Trial Comparing M-Type Metal Stent for Side-by-Side versus Stent-in-Stent Placement for Malignant Hilar Stricture.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43109528/",
+   "source": "Yonsei medical journal",
+   "authors": "Kim JH, Lee HS, Sung MJ ほか",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiUkFVX3lxTE5vdTdoZUpqUE9lNTBxbFZ2MjRtUHpVRmVzOGstdnhVbWJ4TmVvRkUxS2J6aWNLQjJGcTIybExGZ0N1dGF0anM1Z1NoNWltbW42cUE?oc=5",
+   "kind": "news",
+   "title": "松岡良明賞、河原氏（岡山大教授）に決定 山陽新聞社会事業団 ＥＳＤの先駆者：山陽新聞デジタル｜さんデジ",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5vdTdoZUpqUE9lNTBxbFZ2MjRtUHpVRmVzOGstdnhVbWJ4TmVvRkUxS2J6aWNLQjJGcTIybExGZ0N1dGF0anM1Z1NoNWltbW42cUE?oc=5",
+   "source": "山陽新聞",
+   "authors": "",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMickFVX3lxTFBMMFpNVUpONU9hSGdLX2xScnpwR2p1bnhsNDk0cU9IMWRGLW0xaFBjSTFzTTFWN1YyNngwa2tfUlVnSG1UMHRfbzk4M2xVMjZtdlVrYmRDMy1qejZVTFRzT2otTGtYV3JDd2tDYlBFcURydw?oc=5",
+   "kind": "news",
+   "title": "胸部X線画像診断支援AIは臨床環境に応じて異なる価値を発揮 ―「外来での見落としリスク低減」と「健診での読影効率化」を確認",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBMMFpNVUpONU9hSGdLX2xScnpwR2p1bnhsNDk0cU9IMWRGLW0xaFBjSTFzTTFWN1YyNngwa2tfUlVnSG1UMHRfbzk4M2xVMjZtdlVrYmRDMy1qejZVTFRzT2otTGtYV3JDd2tDYlBFcURydw?oc=5",
+   "source": "Infoseek",
+   "authors": "",
+   "date": "2026-12-01",
+   "topics": [
+    "AI・診断支援"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiSEFVX3lxTFAtSlROa09RYUJEVVVJQTY3bVFkRVVGNnZVMmpIRFJDUGd2SzdrUmtISU9wS01lSE1ZYXlmOURUU294MmVFeklHRA?oc=5",
+   "kind": "news",
+   "title": "【Holoeyes 杉本真樹氏】外科医×XRの先駆者が語る、3D可視化から医療AIへの10年",
+   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFAtSlROa09RYUJEVVVJQTY3bVFkRVVGNnZVMmpIRFJDUGd2SzdrUmtISU9wS01lSE1ZYXlmOURUU294MmVFeklHRA?oc=5",
+   "source": "The Medical AI Times",
+   "authors": "",
+   "date": "2026-12-01",
+   "topics": [
+    "AI・診断支援"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiUEFVX3lxTE41bWZCM0hNeE1QbEUyOG5iSE9WLThkb1kxRXI3VXZVWlBCTlE2cmhXODd0NXpTc05rYy1fT2J2WGs0UXBBRHIycGJ5SDVxRDN5?oc=5",
+   "kind": "news",
+   "title": "電子カルテ記載から薬剤有害事象をLLMで抽出、GPT-4oが優位",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE41bWZCM0hNeE1QbEUyOG5iSE9WLThkb1kxRXI3VXZVWlBCTlE2cmhXODd0NXpTc05rYy1fT2J2WGs0UXBBRHIycGJ5SDVxRDN5?oc=5",
+   "source": "The Medical AI Times",
+   "authors": "",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMijAFBVV95cUxOaEFxSUlvcDl0VlhjRlBEUFBjVGRfMEFlMW9xQWZXS3QtS0FjR3V0QUc4S191S3REUWJWeElfdVRldUdWQUJtSFpwdF9SQUZFdXVSX0pnX3NEbHZLTm9JaURHLS1Bdk5BZXF2ZGNJMFIwT3dLY2c4dDJNRl9VZHhNdVlpdm1Ba3JRU2FWbQ?oc=5",
+   "kind": "news",
+   "title": "がん検診",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOaEFxSUlvcDl0VlhjRlBEUFBjVGRfMEFlMW9xQWZXS3QtS0FjR3V0QUc4S191S3REUWJWeElfdVRldUdWQUJtSFpwdF9SQUZFdXVSX0pnX3NEbHZLTm9JaURHLS1Bdk5BZXF2ZGNJMFIwT3dLY2c4dDJNRl9VZHhNdVlpdm1Ba3JRU2FWbQ?oc=5",
+   "source": "足立区公式ホームページ",
+   "authors": "",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiWkFVX3lxTE4xa25aVTlFcXhJNnBPdTF1YVpJZVR3Q1RUNEdzazVmTGs3VjNfNm1SbnFXTDVJOXd2Q19hbnBLSzJMMzhmWGhWX0hDUklZRjBmYUpKQ1BFMGZvZw?oc=5",
+   "kind": "news",
+   "title": "佐呂間中で医療体験学習 3年生43人が内視鏡やエコー操作に挑戦",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4xa25aVTlFcXhJNnBPdTF1YVpJZVR3Q1RUNEdzazVmTGs3VjNfNm1SbnFXTDVJOXd2Q19hbnBLSzJMMzhmWGhWX0hDUklZRjBmYUpKQ1BFMGZvZw?oc=5",
+   "source": "北海道新聞デジタル",
+   "authors": "",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMitgFBVV95cUxQSnBNQmZFblhVY0NsWk9scFhsSVA5eHRmZlphX3pNZG85Sk9Fc0U3RUJpWjFyT2pwQlkzeUhDOVJwRGtrbUtCS0o3M1BKX1JFWDhySHg5eUdOeldJbFZjc2t5MDRMZjBxRk5NZGQtZmdrc3FuYjItay1XcWZZdVM0dzljU0t6QWw4Z2NDNHUtMDE3ZmV2UnQ3blViaG44REdvYWIyMUFzbjBseU45eFVIRWdvU0FPUQ?oc=5",
+   "kind": "news",
+   "title": "Endoscopy Training Curriculum and AI Assistance for Gauging EAC Invasion Depth",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQSnBNQmZFblhVY0NsWk9scFhsSVA5eHRmZlphX3pNZG85Sk9Fc0U3RUJpWjFyT2pwQlkzeUhDOVJwRGtrbUtCS0o3M1BKX1JFWDhySHg5eUdOeldJbFZjc2t5MDRMZjBxRk5NZGQtZmdrc3FuYjItay1XcWZZdVM0dzljU0t6QWw4Z2NDNHUtMDE3ZmV2UnQ3blViaG44REdvYWIyMUFzbjBseU45eFVIRWdvU0FPUQ?oc=5",
+   "source": "Gastroenterology & Endoscopy News",
+   "authors": "",
+   "date": "2026-12-01",
+   "topics": [
+    "AI・診断支援"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMirgFBVV95cUxOcFk3eGJsdUlFQkZ3dFdEZHFGZVFHS19ITEd6NTVaTE9hNHBHbGtpcnF3Q3hoR2ttVWFzREdDRk51YzFKS05KY01wZU9Ia0JRX1V1UEZ2NnFPcDE3SEVJVE5CTERhd210S080QnB5VldKUnEtbWZfcTVUMk1POVVrX3pEUmpKZUl6OHp6Sjg5akxWN0ozbjMwTHg2V0h2YzRjSUk3T3ZpRzE0dVJER1E?oc=5",
+   "kind": "news",
+   "title": "Q&A: Endoscopic foreign body retrieval and other uses for veterinary endoscopy",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcFk3eGJsdUlFQkZ3dFdEZHFGZVFHS19ITEd6NTVaTE9hNHBHbGtpcnF3Q3hoR2ttVWFzREdDRk51YzFKS05KY01wZU9Ia0JRX1V1UEZ2NnFPcDE3SEVJVE5CTERhd210S080QnB5VldKUnEtbWZfcTVUMk1POVVrX3pEUmpKZUl6OHp6Sjg5akxWN0ozbjMwTHg2V0h2YzRjSUk3T3ZpRzE0dVJER1E?oc=5",
+   "source": "DVM360",
+   "authors": "",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMimAFBVV95cUxQeEpqVHN4WDlLVExxNlhOVFVoajFkLW91UV9zSDhYMEZDUmptYUJrMXYtaDB4WFRzRmN3cGtZbmxyLXN0empwa0ZXa2dCYjY2WUltZkpLYk9pODNwaFRzU2dBOExUYVBPRGJhblJON0ZJVkVMY3g0TjJqY2dCZC1DZ1lwOGJCai1JaTRwVlpsZGF1d2tqSTZMZQ?oc=5",
+   "kind": "news",
+   "title": "ERCP skills training: new simulator available across Europe",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQeEpqVHN4WDlLVExxNlhOVFVoajFkLW91UV9zSDhYMEZDUmptYUJrMXYtaDB4WFRzRmN3cGtZbmxyLXN0empwa0ZXa2dCYjY2WUltZkpLYk9pODNwaFRzU2dBOExUYVBPRGJhblJON0ZJVkVMY3g0TjJqY2dCZC1DZ1lwOGJCai1JaTRwVlpsZGF1d2tqSTZMZQ?oc=5",
+   "source": "healthcare-in-europe.com",
+   "authors": "",
+   "date": "2026-12-01",
+   "topics": [
+    "胆膵・ERCP"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiwgFBVV95cUxPanltUjRWZDVqSXl1NU40bkRIU0RmYXowQjVrWkxuVkpUMWZxREtDZnJwaWhwXzlJYTFrSUdrSFM1WXlGVXgyWXZYTTFoRURYTl9OS3ZpcnA3NDY4Sm9aNHFjeC12NEJ6X253Vm4yV0JWV1d3ZTVVR0Fsekl1Rk41SHgyczVfZ1lkdkt0bXFYbmNmQW11LTctZUd2NWstOFNvZUpuVDFDVlprVmFlbW5pRHM0cjdHZ2pYbzdTdFNmX0ZCUQ?oc=5",
+   "kind": "news",
+   "title": "Review of United European Gastroenterology (UEG) Week 2026",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPanltUjRWZDVqSXl1NU40bkRIU0RmYXowQjVrWkxuVkpUMWZxREtDZnJwaWhwXzlJYTFrSUdrSFM1WXlGVXgyWXZYTTFoRURYTl9OS3ZpcnA3NDY4Sm9aNHFjeC12NEJ6X253Vm4yV0JWV1d3ZTVVR0Fsekl1Rk41SHgyczVfZ1lkdkt0bXFYbmNmQW11LTctZUd2NWstOFNvZUpuVDFDVlprVmFlbW5pRHM0cjdHZ2pYbzdTdFNmX0ZCUQ?oc=5",
+   "source": "EMJ",
+   "authors": "",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMitAFBVV95cUxNbUFqQW0tLTMzOE4zLTlxZEN5VHNaMy1TcWRhdnp1TXU4WGJERlhKT29jaWlsR1k3c0tFaUxjOVlEcV9uRUJEMUVIRWhXdjMzRi1feHhlUDZpVjJ5N281QnpTVkFBbUxEY3plVkRlOXdMREd0eFFNbUVGZzdsRTR2QVZkZEtCRWw5QnNhdEdqUFV4SnJTeEwxWmk5WjlkVlBZUmVxZDdtRHJBLWRXcFdIZmFWZlQ?oc=5",
+   "kind": "news",
+   "title": "FUJIFILM Healthcare Europe Becomes Exclusive European Distributor for the mikoto ERCP Training Simulator",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbUFqQW0tLTMzOE4zLTlxZEN5VHNaMy1TcWRhdnp1TXU4WGJERlhKT29jaWlsR1k3c0tFaUxjOVlEcV9uRUJEMUVIRWhXdjMzRi1feHhlUDZpVjJ5N281QnpTVkFBbUxEY3plVkRlOXdMREd0eFFNbUVGZzdsRTR2QVZkZEtCRWw5QnNhdEdqUFV4SnJTeEwxWmk5WjlkVlBZUmVxZDdtRHJBLWRXcFdIZmFWZlQ?oc=5",
+   "source": "Fujifilm [Global]",
+   "authors": "",
+   "date": "2026-12-01",
+   "topics": [
+    "胆膵・ERCP"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMihwFBVV95cUxPNEZKZU1yVGY4eDBUNGRTMnZsSHZneE1tWDViMjlIdEIwTU53NFpvTFFDMlYwdzFUcHRDRVZUNjJRRmJxVDJnMkRZU0xydTRQMGYxOXJNdGNVRDFWWGR0MVdXLUpRazRLT3M2TTdRV21DTG4wYS1fdE0zZ1kxckJZQlhKTWktZnc?oc=5",
+   "kind": "news",
+   "title": "Korean medical device company Next Biomedical hires Medtronic veteran as adviser",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPNEZKZU1yVGY4eDBUNGRTMnZsSHZneE1tWDViMjlIdEIwTU53NFpvTFFDMlYwdzFUcHRDRVZUNjJRRmJxVDJnMkRZU0xydTRQMGYxOXJNdGNVRDFWWGR0MVdXLUpRazRLT3M2TTdRV21DTG4wYS1fdE0zZ1kxckJZQlhKTWktZnc?oc=5",
+   "source": "더파마뉴스",
+   "authors": "",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiZEFVX3lxTFBoQl9GeGNCclo3SnJXc3RiRkZzZ05VUUV4WmczSzBDbHhZeUZOMF9tNkZrMHpEQUNGblFOc1JTSksyOWFRdk9rUnR5TkVRYUZYYUp1SnJ3d0NZVnl4WUFVTEhxTXY?oc=5",
+   "kind": "news",
+   "title": "Next Biomedical Signs Strategic Advisory Agreement with Former Medtronic Executive Logan Drew",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBoQl9GeGNCclo3SnJXc3RiRkZzZ05VUUV4WmczSzBDbHhZeUZOMF9tNkZrMHpEQUNGblFOc1JTSksyOWFRdk9rUnR5TkVRYUZYYUp1SnJ3d0NZVnl4WUFVTEhxTXY?oc=5",
+   "source": "아시아경제",
+   "authors": "",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiYkFVX3lxTFA0b2hLVlp0bDdYcmhtazh4b3pyM1hVazQybGpVSUl2ZEdXUFJHcmZSaWVwVTZlcUEyNHJ5LXB3N25JU29XYUp3em9DeUdQQlFQaXhXckdMa1RRZGlqWEh1dmRR?oc=5",
+   "kind": "news",
+   "title": "CapsoVision Share News - Latest Updates, Live News & More",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFA0b2hLVlp0bDdYcmhtazh4b3pyM1hVazQybGpVSUl2ZEdXUFJHcmZSaWVwVTZlcUEyNHJ5LXB3N25JU29XYUp3em9DeUdQQlFQaXhXckdMa1RRZGlqWEh1dmRR?oc=5",
+   "source": "scanx.trade",
+   "authors": "",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiiwFBVV95cUxNTEl0dHZCdnVJSlZCM3RXQ1A2aGNPQzJNZkpHTTRWWVUyWVgyX2tiRTdscEVUR0htR0JFM09ZajJSQ3ZxdjV5eUlBb1lIV2hiQzNWR1JVVk9FWFcxWnU2MVRGZXFnQVVXNWp5VURSM29Wcm5qSnZPSll3MTBHRkFQdHRJNEJsc0dMeFJv?oc=5",
+   "kind": "news",
+   "title": "Karl Storz Pays $53 Million to Settle Kickback Claims",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNTEl0dHZCdnVJSlZCM3RXQ1A2aGNPQzJNZkpHTTRWWVUyWVgyX2tiRTdscEVUR0htR0JFM09ZajJSQ3ZxdjV5eUlBb1lIV2hiQzNWR1JVVk9FWFcxWnU2MVRGZXFnQVVXNWp5VURSM29Wcm5qSnZPSll3MTBHRkFQdHRJNEJsc0dMeFJv?oc=5",
+   "source": "Wisevoter",
+   "authors": "",
+   "date": "2026-12-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43142172",
+   "kind": "paper",
+   "title": "Phenotype-guided individualized interventional bronchoscopy for benign central airway stenosis: a narrative review and proposed treatment algorithm.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43142172/",
+   "source": "Journal of thoracic disease",
+   "authors": "Li C, He L",
+   "date": "2026-11-30",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43142159",
+   "kind": "paper",
+   "title": "Imaging-guided biopsy techniques for peripheral pulmonary lesions: a bibliometric study from 1977 to 2026.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43142159/",
+   "source": "Journal of thoracic disease",
+   "authors": "Cong Y, Zhang Y, Shen M ほか",
+   "date": "2026-11-30",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43142157",
+   "kind": "paper",
+   "title": "Blueprint for successful launch of a robotic bronchoscopy program.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43142157/",
+   "source": "Journal of thoracic disease",
+   "authors": "Skewes S, Phillips N, Dotson T ほか",
+   "date": "2026-11-30",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43142146",
+   "kind": "paper",
+   "title": "Bronchial generation difference as an operational reach-gap metric in radial endobronchial ultrasonography-guided bronchoscopy for malignant peripheral pulmonary lesions.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43142146/",
+   "source": "Journal of thoracic disease",
+   "authors": "Takemura M, Yoshida D, Kuroiwa Y ほか",
+   "date": "2026-11-30",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43135931",
+   "kind": "paper",
+   "title": "Clinical characteristics of human bocavirus-positive versus human bocavirus-negative plastic bronchitis in children.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43135931/",
+   "source": "Translational pediatrics",
+   "authors": "Li Z, Sun H, Zhang X ほか",
+   "date": "2026-11-30",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43135494",
+   "kind": "paper",
+   "title": "Development of a predictive model for severe bronchoscopic airway lesions in children with macrolide-resistant Mycoplasma pneumoniae pneumonia complicated by pulmonary consolidation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43135494/",
+   "source": "Translational pediatrics",
+   "authors": "Liu Z, Zhang W, Bai T ほか",
+   "date": "2026-11-30",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43117754",
+   "kind": "paper",
+   "title": "Perceived Satisfaction of Outpatients Undergoing Endoscopic Examination: A Cross-Sectional Observational Study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43117754/",
+   "source": "Digestive diseases (Basel, Switzerland)",
+   "authors": "Grilli F, Lo Cascio A, Massari C ほか",
+   "date": "2026-11-30",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43115961",
+   "kind": "paper",
+   "title": "Staged resection of synchronous early esophageal squamous cell carcinoma and advanced esophagogastric junction adenocarcinoma in an extreme-risk octogenarian: a case report.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43115961/",
+   "source": "Journal of surgical case reports",
+   "authors": "Jiang W, Gu P, Gong Y ほか",
+   "date": "2026-11-30",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43115951",
+   "kind": "paper",
+   "title": "A tale of two fishbones: a report of two cases of submucosal gastric migrating fishbones, one causing a direct hepatic abscess.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43115951/",
+   "source": "Journal of surgical case reports",
+   "authors": "Nguyen TAVT, Kalasabail S, Idrees M ほか",
+   "date": "2026-11-30",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43115502",
+   "kind": "paper",
+   "title": "Chronic radiation enteritis as an elusive cause of malabsorption and protein-losing enteropathy in a childhood cancer survivor.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43115502/",
+   "source": "JPGN reports",
+   "authors": "Chierichetti M, Arcucci MS, Desantadina V ほか",
+   "date": "2026-11-30",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43115011",
+   "kind": "paper",
+   "title": "Smart Pills Are Moving Beyond Simple Gastrointestinal Imaging.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43115011/",
+   "source": "Journal of medical Internet research",
+   "authors": "Congdon J",
+   "date": "2026-11-30",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43113445",
+   "kind": "paper",
+   "title": "Efficacy of Auricular Acupressure Combined With Auricular Scraping for Insomnia in Patients Undergoing Bronchoscopy.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43113445/",
+   "source": "Clinical therapeutics",
+   "authors": "Fan Y, Gu H, Liu Q ほか",
+   "date": "2026-11-30",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43113142",
+   "kind": "paper",
+   "title": "Endoscopic submucosal dissection of laterally spreading papillary adenomas: the entire papilla has to be removed.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43113142/",
+   "source": "Endoscopy",
+   "authors": "Eitan M, Bourke MJ",
+   "date": "2026-11-30",
+   "topics": [
+    "ESD/EMR"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43113140",
+   "kind": "paper",
+   "title": "Overcoming challenges in endoscopic ultrasound-guided hepaticogastrostomy: needle reorientation and device selection.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43113140/",
+   "source": "Endoscopy",
+   "authors": "Spadaccini M, Mercurio M, Colombo M ほか",
+   "date": "2026-11-30",
+   "topics": [
+    "EUS"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43112726",
+   "kind": "paper",
+   "title": "Flexible bronchoscopy in older patients with suspected lung cancer: A multicenter retrospective cohort study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43112726/",
+   "source": "Respiratory investigation",
+   "authors": "Akashi S, Inoue T, Nishida K ほか",
+   "date": "2026-11-30",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43112143",
+   "kind": "paper",
+   "title": "Accidental ingestion of nasopharyngeal swabs in 2 children: A case report.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43112143/",
+   "source": "Medicine",
+   "authors": "Lee JH",
+   "date": "2026-11-30",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43112102",
+   "kind": "paper",
+   "title": "Association of bronchoscopic bronchoalveolar lavage with radiologic absorption and clinical recovery in children with Mycoplasma pneumoniae pneumonia complicated by atelectasis or pulmonary consolidation.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43112102/",
+   "source": "Medicine",
+   "authors": "Li J, Zhang F",
+   "date": "2026-11-30",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43112088",
+   "kind": "paper",
+   "title": "Analysis of curative effect of octreotide acetate on lower gastrointestinal bleeding: Single-center observational study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43112088/",
+   "source": "Medicine",
+   "authors": "Hu T, Li L, Zhang Y",
+   "date": "2026-11-30",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43111739",
+   "kind": "paper",
+   "title": "Early and advanced esophageal verrucous carcinoma: endoscopic and histopathological findings and clinical courses of two cases.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43111739/",
+   "source": "Clinical journal of gastroenterology",
+   "authors": "Doi T, Takahashi K, Annenkov A ほか",
+   "date": "2026-11-30",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43110266",
+   "kind": "paper",
+   "title": "Economic evaluation of colorectal cancer screening with fecal occult blood tests: causal inference using real-world data.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43110266/",
+   "source": "Gastroenterology",
+   "authors": "Johansson N, Nystrand C, Blom J",
+   "date": "2026-11-30",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43107635",
+   "kind": "paper",
+   "title": "Multifocal Colonic Kaposi Sarcoma in a Human Immunodeficiency Virus-negative West African Patient with Negative Cutaneous Biopsy.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43107635/",
+   "source": "Annals of African medicine",
+   "authors": "Epitropoulos F, Brijawi O, Lee D ほか",
+   "date": "2026-11-30",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiZEFVX3lxTE1FbmpYRmJ3S1RJQVEwbmQyc09VOUE3ZTVLdmlXRDJrT0tTbjYxYmFhZ1BtcFFLSFpFb1JiUmlaQVE2SzRmYWs3R0lOaXkyU3JQMk1EZmdoTlQ4N0ZPcjhkaTRBRFc?oc=5",
+   "kind": "news",
+   "title": "エルピクセル、慈恵医大などと胸部X線画像診断支援AIを検証 外来の病変検出感度7.8ポイント向上",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1FbmpYRmJ3S1RJQVEwbmQyc09VOUE3ZTVLdmlXRDJrT0tTbjYxYmFhZ1BtcFFLSFpFb1JiUmlaQVE2SzRmYWs3R0lOaXkyU3JQMk1EZmdoTlQ4N0ZPcjhkaTRBRFc?oc=5",
+   "source": "医療テックニュース",
+   "authors": "",
+   "date": "2026-11-30",
+   "topics": [
+    "AI・診断支援"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiT0FVX3lxTE55S1BiSVRWaFVQSFBtd0hLTmZtS2FBaml2VGljeDZ6c0pYY0NtRnJyRlhzQUhMcmFZcG1SM3Z5S1k2LW4wem5meXpyR2xMMjA?oc=5",
+   "kind": "news",
+   "title": "日本の病院用機器市場規模は、年平均成長率（CAGR）13.76%で成長し、2034年までに422億米ドルに達する見込み。",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE55S1BiSVRWaFVQSFBtd0hLTmZtS2FBaml2VGljeDZ6c0pYY0NtRnJyRlhzQUhMcmFZcG1SM3Z5S1k2LW4wem5meXpyR2xMMjA?oc=5",
+   "source": "Newscast.jp",
+   "authors": "",
+   "date": "2026-11-30",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiUEFVX3lxTE1RSFpoQ2VXMVJxZ3praklKaXdXR0hPejRvYThoZU1UOGVRb3U4Q1V1RV9zLUlPd1B2LVJvR3BiZGRPeVc2NjN0azZQaV9nQlhw?oc=5",
+   "kind": "news",
+   "title": "いつもの心エコーが心房細動を語る―洞調律でもAIが識別",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1RSFpoQ2VXMVJxZ3praklKaXdXR0hPejRvYThoZU1UOGVRb3U4Q1V1RV9zLUlPd1B2LVJvR3BiZGRPeVc2NjN0azZQaV9nQlhw?oc=5",
+   "source": "The Medical AI Times",
+   "authors": "",
+   "date": "2026-11-30",
+   "topics": [
+    "AI・診断支援"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMimwFBVV95cUxNYXpJNENQQ1oxZGs1a2tGdXg1Nko5ekpiaElNeHdVNzl2ajVuSG83UF9raDN6eHIxSFVfLURPVldCVVFXZ3QwYzJVdHhRbzFwZnVjUzRaNHR6VVcwZUhRU1hRZFY5cW02WHdFRVpiYnRTZlFvZjlqbXVydGlqSjJjWDY5cHI5b0N6YnFRSHo1R2VkS0lHSVRReU1tQQ?oc=5",
+   "kind": "news",
+   "title": "1か月間腹痛が続いた後、診察を受けたところ、体長1メートルを超える牛条虫が見つかった。",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYXpJNENQQ1oxZGs1a2tGdXg1Nko5ekpiaElNeHdVNzl2ajVuSG83UF9raDN6eHIxSFVfLURPVldCVVFXZ3QwYzJVdHhRbzFwZnVjUzRaNHR6VVcwZUhRU1hRZFY5cW02WHdFRVpiYnRTZlFvZjlqbXVydGlqSjJjWDY5cHI5b0N6YnFRSHo1R2VkS0lHSVRReU1tQQ?oc=5",
+   "source": "Vietnam.vn",
+   "authors": "",
+   "date": "2026-11-30",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiVEFVX3lxTE9lUS1zcmo2aTZHb20xM0RQb3FrVlBQQlBIa215eFlFNGg2cWNib29iajJyMXB5bXpZa1VpY0pva3BGLUFFNkJ4N05YUFFXeHExNlU1aQ?oc=5",
+   "kind": "news",
+   "title": "7年半の乳がん闘病を乗り越え…最後まで歌声を届け続けた“国民的歌手”太田裕美さん（71）の生涯",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9lUS1zcmo2aTZHb20xM0RQb3FrVlBQQlBIa215eFlFNGg2cWNib29iajJyMXB5bXpZa1VpY0pva3BGLUFFNkJ4N05YUFFXeHExNlU1aQ?oc=5",
+   "source": "文春オンライン",
+   "authors": "",
+   "date": "2026-11-30",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMilgFBVV95cUxOYUtoLTBnUFVrNWZ6X3N6bFRRSHh2M3J5a0RvejVLZnhibk1HVHdZV3hUWG5VVkpWLW5tU243c0ZsT1RPeHRPdlZ2YUEzSFRIUzNwZlRDTDN5ekRGV1lObnlSMXB2MzFJQmdILWd2M3k0WGg5NXlYUTBoaDNhTER2X3NvV2c0cUhEWFJyNmprTXF6aGZKdlE?oc=5",
+   "kind": "news",
+   "title": "Kim Boi Regional Health Center enhances quality healthcare services.",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYUtoLTBnUFVrNWZ6X3N6bFRRSHh2M3J5a0RvejVLZnhibk1HVHdZV3hUWG5VVkpWLW5tU243c0ZsT1RPeHRPdlZ2YUEzSFRIUzNwZlRDTDN5ekRGV1lObnlSMXB2MzFJQmdILWd2M3k0WGg5NXlYUTBoaDNhTER2X3NvV2c0cUhEWFJyNmprTXF6aGZKdlE?oc=5",
+   "source": "Vietnam.vn",
+   "authors": "",
+   "date": "2026-11-30",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMi2gFBVV95cUxOY3RkeEpWeGVvM2xQUWxzVU9rZjlUY0c1Zlg1YmhsbTNnZGpMLVVnWEVNQmY3MDhGQmdKcXIxdjd5TklIV0JBTEpCVWZ2NE1zZ09qbm4xSVBFOGx5ZTFSd2QzSnZrcVBadmw1c0llbG8yQVQxZFlzRE1fN21hdHVjSnEtQmxOSk91bk9RSlQ0WEhmRHBzNDdKMW94cDI1SVVVV1k2OU1jOE8xNHJPaVd0MG1Cc1UxWjRzVVRQUmE5MFBxS3ItTVBvN3hiX21yU3A2bkRTbGtRVUNSd9IB3wFBVV95cUxNMTNya2tBb3JCTzdjRFM0VG1CQl9xVDZjN1B5NEJ3WTZrWHhhSEtSRW1LMHVZcXpfUjFmc3F6VzhGdEg5ek5tNlBiLUR1eGM5U2oyVzhiZ0oxNzg3RUN2TElGd0FmMGZUeFZxci1zZnkyMVFYM0NzUWN3RG1CWlo4Y0N2OERMd3JJcTZRUDN5VmNCYm91bnlyeE1ZYlNha24tZ0paVm1vcnA3M0JTak1nalNLYmpsdklyX2NfZDltMnc3OENHMDhXQUdyMjlkUU5uc2RMN2ZnZDVnZjZ2bkhv?oc=5",
+   "kind": "news",
+   "title": "Minor engineering student paraded naked in Howrah over AI image row",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOY3RkeEpWeGVvM2xQUWxzVU9rZjlUY0c1Zlg1YmhsbTNnZGpMLVVnWEVNQmY3MDhGQmdKcXIxdjd5TklIV0JBTEpCVWZ2NE1zZ09qbm4xSVBFOGx5ZTFSd2QzSnZrcVBadmw1c0llbG8yQVQxZFlzRE1fN21hdHVjSnEtQmxOSk91bk9RSlQ0WEhmRHBzNDdKMW94cDI1SVVVV1k2OU1jOE8xNHJPaVd0MG1Cc1UxWjRzVVRQUmE5MFBxS3ItTVBvN3hiX21yU3A2bkRTbGtRVUNSd9IB3wFBVV95cUxNMTNya2tBb3JCTzdjRFM0VG1CQl9xVDZjN1B5NEJ3WTZrWHhhSEtSRW1LMHVZcXpfUjFmc3F6VzhGdEg5ek5tNlBiLUR1eGM5U2oyVzhiZ0oxNzg3RUN2TElGd0FmMGZUeFZxci1zZnkyMVFYM0NzUWN3RG1CWlo4Y0N2OERMd3JJcTZRUDN5VmNCYm91bnlyeE1ZYlNha24tZ0paVm1vcnA3M0JTak1nalNLYmpsdklyX2NfZDltMnc3OENHMDhXQUdyMjlkUU5uc2RMN2ZnZDVnZjZ2bkhv?oc=5",
+   "source": "The Times of India",
+   "authors": "",
+   "date": "2026-11-30",
+   "topics": [
+    "AI・診断支援"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43115496",
+   "kind": "paper",
+   "title": "Endoscopic Detection and En Bloc Resection of Intramucosal Colorectal Carcinoma in Cronkhite-Canada Syndrome: A Case Report and Focused Literature Review.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43115496/",
+   "source": "Clinical case reports",
+   "authors": "Liu L, Min C, Chen H ほか",
+   "date": "2026-11-29",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43115427",
+   "kind": "paper",
+   "title": "Pre-analytical Factors Associated With RNA Quality in Endoscopic Ultrasound-guided Tissue Acquisition Specimens for Dual DNA-RNA Comprehensive Genomic Profiling.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43115427/",
+   "source": "DEN open",
+   "authors": "Hasegawa S, Kato S, Honda Y ほか",
+   "date": "2026-11-29",
+   "topics": [
+    "EUS"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43108768",
+   "kind": "paper",
+   "title": "Gastric Splenosis Presenting as Concordant Gastric and Perigastric Nodules: A Case Report Highlighting the Potential Role of Oral Contrast-Enhanced Ultrasonography.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43108768/",
+   "source": "Journal of clinical ultrasound : JCU",
+   "authors": "Li S, Huang W, Zhao C ほか",
+   "date": "2026-11-29",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43108407",
+   "kind": "paper",
+   "title": "EXPRESS: Assessment of Colonic Preparation Efficacy in Cats Undergoing Colonoscopy using the Boston Bowel Preparation Scale.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43108407/",
+   "source": "Journal of feline medicine and surgery",
+   "authors": "Ross HEM, Kook PH",
+   "date": "2026-11-29",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMiUkFVX3lxTE9jUUJHQTF3b0xEMlJydXd4YnEzNEdwUFdFRlk4ODlpNUtIaUdwUVdXa3ltSXhWRUx2OFM2YjRfMXNVbjBMcmdZd0VFNllEb3d5NGc?oc=5",
+   "kind": "news",
+   "title": "「がんで亡くなる人なくしたい」 内視鏡的粘膜下層剝離術の先駆者 第３１回松岡良明賞を受賞した岡山大・河原教授インタビュー",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9jUUJHQTF3b0xEMlJydXd4YnEzNEdwUFdFRlk4ODlpNUtIaUdwUVdXa3ltSXhWRUx2OFM2YjRfMXNVbjBMcmdZd0VFNllEb3d5NGc?oc=5",
+   "source": "山陽新聞",
+   "authors": "",
+   "date": "2026-11-29",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43109970",
+   "kind": "paper",
+   "title": "10-year trends in proximal serrated polyp detection rate in a FIT-based colorectal cancer screening program.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43109970/",
+   "source": "Clinical gastroenterology and hepatology : the official clinical practice journal of the American Gastroenterological Association",
+   "authors": "van Roermund NS, Spaander MCW, van Leerdam M ほか",
+   "date": "2026-11-28",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43130319",
+   "kind": "paper",
+   "title": "Association between EREFS and esophageal biopsy findings in eosinophilic esophagitis: a retrospective cross-sectional study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43130319/",
+   "source": "Revista do Colegio Brasileiro de Cirurgioes",
+   "authors": "Oliveira BL, Sagae UE, Mertins MZ ほか",
+   "date": "2026-11-27",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43126790",
+   "kind": "paper",
+   "title": "Multimodal artificial intelligence for detection of high-grade dysplasia or pancreatic cancer in prediagnostic imaging of high-risk individuals.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43126790/",
+   "source": "Pancreatology : official journal of the International Association of Pancreatology (IAP) ... [et al.]",
+   "authors": "Akshintala VS, Yan Y, Vedula SS ほか",
+   "date": "2026-11-27",
+   "topics": [
+    "AI・診断支援",
+    "胆膵・ERCP"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43122231",
+   "kind": "paper",
+   "title": "Mycobacterium abscessus Subspecies Abscessus Pulmonary Disease in a Premature Infant with Cytomegalovirus Coinfection: A Case Report.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43122231/",
+   "source": "Infection and drug resistance",
+   "authors": "Ding K, Zhou X, Zhang W ほか",
+   "date": "2026-11-27",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43134895",
+   "kind": "paper",
+   "title": "Pulmonary hemosiderosis with a crazy-paving pattern in transfusion-dependent β-Thalassemia: A rare manifestation of secondary iron overload.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43134895/",
+   "source": "Respiratory medicine case reports",
+   "authors": "Alra'e M, Issa G, Kassem S ほか",
+   "date": "2026-11-26",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43141236",
+   "kind": "paper",
+   "title": "Robotic-assisted bronchoscopy-guided one-stop biopsy and microwave ablation for peripheral pulmonary lesions: a prospective, observational exploratory study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43141236/",
+   "source": "Translational lung cancer research",
+   "authors": "An R, Li X, Liu C ほか",
+   "date": "2026-11-25",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43126617",
+   "kind": "paper",
+   "title": "[Advances in the diagnosis and treatment of Crohn's disease-associated small bowel adenocarcinoma].",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43126617/",
+   "source": "Zhonghua wei chang wai ke za zhi = Chinese journal of gastrointestinal surgery",
+   "authors": "Zhang WD, Wu C, He ZR",
+   "date": "2026-11-25",
+   "topics": [
+    "カプセル・小腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43121786",
+   "kind": "paper",
+   "title": "Successful Treatment of Pulmonary Mucormycosis by Bronchoscopic Debridement of Mucormycelium: Two Case Reports.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43121786/",
+   "source": "Infection and drug resistance",
+   "authors": "Li X, Zhang H, Li L ほか",
+   "date": "2026-11-25",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43116924",
+   "kind": "paper",
+   "title": "A Sirtuin-2 Inhibitor for Colorectal Sessile Serrated Lesions with Mismatch Repair Deficiency: A Retrospective Matched-Cohort Study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43116924/",
+   "source": "Journal of visualized experiments : JoVE",
+   "authors": "Wang Y, Gao Z, Yang Z ほか",
+   "date": "2026-11-24",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43110768",
+   "kind": "paper",
+   "title": "Quality of life comparison between arch-bridge anastomosis and gastric tube anastomosis for proximal gastrectomy using the Postgastrectomy Syndrome Assessment Scale-45.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43110768/",
+   "source": "European journal of surgical oncology : the journal of the European Society of Surgical Oncology and the British Association of Surgical Oncology",
+   "authors": "Li B, Wang Y, Pang F ほか",
+   "date": "2026-11-24",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43134624",
+   "kind": "paper",
+   "title": "Plasma DNA fragmentomic analysis for evaluation of patients with pancreatic cystic neoplasms.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43134624/",
+   "source": "medRxiv : the preprint server for health sciences",
+   "authors": "Marcinak CT, Stephens MD, Chen J ほか",
+   "date": "2026-11-23",
+   "topics": [
+    "胆膵・ERCP"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43116901",
+   "kind": "paper",
+   "title": "[Endoscopic ultrasound-guided coloenterostomy formalignant bowel obstruction].",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43116901/",
+   "source": "Ugeskrift for laeger",
+   "authors": "Bergstrand-Poulsen E, Maegaard L, Vilmann P ほか",
+   "date": "2026-11-23",
+   "topics": [
+    "EUS"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43141451",
+   "kind": "paper",
+   "title": "Probable tracheal mucormycosis presenting as recurrent life-threatening airway obstruction in diabetic ketoacidosis: A case report and review of the literature.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43141451/",
+   "source": "IDCases",
+   "authors": "Yu L, Zheng T, Wang S ほか",
+   "date": "2026-11-22",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43141378",
+   "kind": "paper",
+   "title": "Pseudomembranous tracheitis due to Aspergillus fumigatus in an HIV-positive patient.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43141378/",
+   "source": "Respiratory medicine case reports",
+   "authors": "Marinho J, Mouro M, Cruz G ほか",
+   "date": "2026-11-20",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43141135",
+   "kind": "paper",
+   "title": "Endoscopic ultrasound in pancreatic ductal adenocarcinoma and chronic pancreatitis: from diagnosis to intervention.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43141135/",
+   "source": "Frontiers in gastroenterology (Lausanne, Switzerland)",
+   "authors": "Mishra S, Shetty S",
+   "date": "2026-11-20",
+   "topics": [
+    "胆膵・ERCP",
+    "EUS"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43140633",
+   "kind": "paper",
+   "title": "Delayed circumferential rectal ulcer and stricture complicated by mechanical colonic obstruction following superior rectal artery embolisation: a case report.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43140633/",
+   "source": "Frontiers in medicine",
+   "authors": "Li Y, Deng R, Tian X ほか",
+   "date": "2026-11-20",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43140586",
+   "kind": "paper",
+   "title": "Gastroesophageal flap valve, baseline GerdQ score, and gastric atrophy as potential indicators of higher 6-month GerdQ scores after H. pylori eradication: a retrospective comparative cohort study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43140586/",
+   "source": "Frontiers in medicine",
+   "authors": "Chen B, Guo G, Zhuang W ほか",
+   "date": "2026-11-20",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43108695",
+   "kind": "paper",
+   "title": "Complementary Role of Cell Block and Liquid-Based Cytology in Endoscopic Ultrasound-Guided Fine-Needle Aspiration of Pancreatic Tumors.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43108695/",
+   "source": "The Turkish journal of gastroenterology : the official journal of Turkish Society of Gastroenterology",
+   "authors": "Önal U",
+   "date": "2026-11-20",
+   "topics": [
+    "胆膵・ERCP",
+    "EUS"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43135049",
+   "kind": "paper",
+   "title": "Event-log reconstruction of the colorectal cancer screening pathway in Northern Portugal: an observational process-mining study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43135049/",
+   "source": "Frontiers in oncology",
+   "authors": "Monteiro H, Martinho R, Reis J ほか",
+   "date": "2026-11-19",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43129600",
+   "kind": "paper",
+   "title": "Medical Thoracoscopy for Undiagnosed Exudative Pleural Effusion at a Tertiary Centre in Eastern India: Diagnostic Yield and Aetiological Spectrum.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43129600/",
+   "source": "Nigerian medical journal : journal of the Nigeria Medical Association",
+   "authors": "Konar S, Choubey S, Ejazi A ほか",
+   "date": "2026-11-19",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43128393",
+   "kind": "paper",
+   "title": "A simplified pre-bronchoscopy risk stratification model for patients with suspected lung cancer based on age, smoking status, and serum CEA.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43128393/",
+   "source": "Frontiers in oncology",
+   "authors": "Wang S, Lin G, Huang J ほか",
+   "date": "2026-11-18",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43105908",
+   "kind": "paper",
+   "title": "Life-threatening hemoptysis a decade after chopstick ingestion: CT of an esophageal foreign body presumed to have migrated into the lung.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43105908/",
+   "source": "Radiology case reports",
+   "authors": "Shen G, Liang S",
+   "date": "2026-11-18",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43121522",
+   "kind": "paper",
+   "title": "Case Report: Early gastric adenocarcinoma with enteroblastic differentiation showing 5-year endoscopic evolution before curative ESD.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43121522/",
+   "source": "Frontiers in oncology",
+   "authors": "Chen C, Yan L, Ye B ほか",
+   "date": "2026-11-17",
+   "topics": [
+    "ESD/EMR",
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43121425",
+   "kind": "paper",
+   "title": "Metallic needle-shaped bronchopulmonary foreign bodies in children: a multicenter case series and stepwise interventional framework.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43121425/",
+   "source": "Frontiers in pediatrics",
+   "authors": "Liu F, Li H, Li M ほか",
+   "date": "2026-11-17",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43121375",
+   "kind": "paper",
+   "title": "Endoscopic diagnosis and management of complex pancreaticobiliary maljunction accompanied by incomplete pancreas divisum: a case report and literature review.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43121375/",
+   "source": "Frontiers in pediatrics",
+   "authors": "Chen Y, Yang C, Li T ほか",
+   "date": "2026-11-17",
+   "topics": [
+    "胆膵・ERCP"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43124827",
+   "kind": "paper",
+   "title": "Molecular Imaging of Precancerous Colorectal Lesions.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43124827/",
+   "source": "Molecular pharmaceutics",
+   "authors": "Grimaldi C, Dehlavi G, Patel E ほか",
+   "date": "2026-11-16",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43115981",
+   "kind": "paper",
+   "title": "Correction: Robotic-assisted bronchoscopy combined with digital tomosynthesis for pulmonary nodules characterization: a single center experience.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43115981/",
+   "source": "Frontiers in medicine",
+   "authors": "Mirabelli FM, Repaci E, Bandelli GP ほか",
+   "date": "2026-11-16",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43107036",
+   "kind": "paper",
+   "title": "Risk factors of stone recurrence after laparoscopic and choledochoscopic gallbladder-preserving cholelithotomies.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43107036/",
+   "source": "Parasite epidemiology and control",
+   "authors": "Ma RH, Luo XB, Wang X ほか",
+   "date": "2026-11-16",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43118816",
+   "kind": "paper",
+   "title": "Clinical and radiological characteristics of patients with cryptogenic haemoptysis: a retrospective multicentre study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43118816/",
+   "source": "Respiratory medicine and research",
+   "authors": "Karataş F, Doğan C, Turan D ほか",
+   "date": "2026-11-10",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43131034",
+   "kind": "paper",
+   "title": "Mitochondrial DNA Damage and Inflammatory Markers in Bronchoalveolar Lavage Fluid during Acute Exacerbations of Bronchiectasis.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43131034/",
+   "source": "International archives of allergy and immunology",
+   "authors": "Rao S, Liang W, Li H ほか",
+   "date": "2026-11-05",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43138506",
+   "kind": "paper",
+   "title": "Preoperative endoscopic pancreatic stent placement to prevent pancreatic fistula after left pancreatectomy: randomized clinical trial.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43138506/",
+   "source": "BJS open",
+   "authors": "Lee KF, Kung JWC, Lo EYJ ほか",
+   "date": "2026-11-03",
+   "topics": [
+    "胆膵・ERCP"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43135863",
+   "kind": "paper",
+   "title": "Association Between Oral Hygiene and Bronchoscopic Microbiological Findings in Patients Undergoing Bronchoscopy for Non-infectious Indications.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43135863/",
+   "source": "Cureus",
+   "authors": "Wortsman J, Naqvi SM, Yassen D ほか",
+   "date": "2026-11-03",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43135366",
+   "kind": "paper",
+   "title": "Primary Well-Differentiated Neuroendocrine Tumor of the Perihilar Bile Duct Mimicking Cholangiocarcinoma.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43135366/",
+   "source": "Cureus",
+   "authors": "Vlachos DK, Konstantinidis MK, Prevezanos D ほか",
+   "date": "2026-11-03",
+   "topics": [
+    "胆膵・ERCP"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43134869",
+   "kind": "paper",
+   "title": "Cold Versus Hot Snare Endoscopic Mucosal Resection for Colorectal Polyps: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43134869/",
+   "source": "Cureus",
+   "authors": "Karkaman M, Kurkuman GAM, Alfraikh SH ほか",
+   "date": "2026-11-03",
+   "topics": [
+    "ESD/EMR",
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43110893",
+   "kind": "paper",
+   "title": "Burns inhalational injury and acute respiratory distress syndrome.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43110893/",
+   "source": "Burns : journal of the International Society for Burn Injuries",
+   "authors": "Rowe C, Perumatantri F, Singh S",
+   "date": "2026-11-03",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43118297",
+   "kind": "paper",
+   "title": "Comparison of acupressure to gastroscopy for diagnosis of gastric ulcer syndrome in horses.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43118297/",
+   "source": "Journal of veterinary internal medicine",
+   "authors": "Ferreira C, Carr EA, Rodriguez Z ほか",
+   "date": "2026-11-02",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43112539",
+   "kind": "paper",
+   "title": "Risk-Stratified Colorectal Cancer Screening in Mexico: Asia-Pacific Colorectal Screening Score Validation and Implications for Colonoscopy Efficiency.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43112539/",
+   "source": "JCO global oncology",
+   "authors": "Meneses-Medina MI, Rosas-Camargo V, Hernandez-Felix JH ほか",
+   "date": "2026-11-01",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43107884",
+   "kind": "paper",
+   "title": "Appropriate Use of Wireless Motility Capsule to Inform the Management Algorithm for Dyspepsia, Nausea, and Constipation: National RAND/UCLA Expert Consensus.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43107884/",
+   "source": "Neurogastroenterology and motility",
+   "authors": "Shah E, Gabarda A, Ahuja NK ほか",
+   "date": "2026-11-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43112736",
+   "kind": "paper",
+   "title": "Nonoperative management of appendicitis and risk of appendiceal neoplasia.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43112736/",
+   "source": "Surgery",
+   "authors": "Rivera-Valerio M, Zeineddin A, Umair M ほか",
+   "date": "2026-10-30",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43109043",
+   "kind": "paper",
+   "title": "Awake Fiberoptic-Guided Nasotracheal Intubation for Anticipated Difficult Airway Management in a Patient With Advanced Oral Tongue Carcinoma: A Case Report.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43109043/",
+   "source": "Cureus",
+   "authors": "Shune Let Aung S, Maee Z, Rasheed S ほか",
+   "date": "2026-10-30",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43105987",
+   "kind": "paper",
+   "title": "Endobronchial Hamartoma: A Case Report.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43105987/",
+   "source": "Cureus",
+   "authors": "Lachkham S, Thouil A, Gartini S ほか",
+   "date": "2026-10-28",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43105762",
+   "kind": "paper",
+   "title": "Perianal Abscesses During Tirzepatide Treatment: A Report of Two Cases.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43105762/",
+   "source": "Cureus",
+   "authors": "Eksi O, Soyhan M",
+   "date": "2026-10-28",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43107024",
+   "kind": "paper",
+   "title": "Scaling oncology artificial intelligence in Asia-Pacific: A sociotechnical governance framework anchored in platforms, workforce, and evidence.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43107024/",
+   "source": "Asia-Pacific journal of oncology nursing",
+   "authors": "Adapa K, Garg M, Sethi R ほか",
+   "date": "2026-10-13",
+   "topics": [
+    "AI・診断支援"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43106975",
+   "kind": "paper",
+   "title": "Peri-interventional use of rondaptivon pegol (BT200) in thrombocytopenic patients with type 2B von Willebrand disease with implications for wound healing and therapy for acute bleeding.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43106975/",
+   "source": "Research and practice in thrombosis and haemostasis",
+   "authors": "Moser MM, Ay C, Schoergenhofer C ほか",
+   "date": "2026-10-13",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43141973",
+   "kind": "paper",
+   "title": "Different Approaches to Manage Common Bile Duct Stone in Patients with Roux-en-Y Gastric Bypass.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43141973/",
+   "source": "JSLS : Journal of the Society of Laparoendoscopic Surgeons",
+   "authors": "Zibari R, Fatah FH, Abdehou D ほか",
+   "date": "2026-10-01",
+   "topics": [
+    "胆膵・ERCP",
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43123171",
+   "kind": "paper",
+   "title": "FIT for purpose: Optimising colonoscopy referrals in screening, symptomatic patients and iron-deficiency anaemia.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43123171/",
+   "source": "Science progress",
+   "authors": "Lim MS, Bhandari D, Bhandari P ほか",
+   "date": "2026-10-01",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43109586",
+   "kind": "paper",
+   "title": "Efficacy and Safety of Remimazolam Sedation for Gastrointestinal Endoscopy in Elderly versus Non-Elderly Patients.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43109586/",
+   "source": "Digestion",
+   "authors": "Yamaguchi D, Ichijima R, Ikehara H ほか",
+   "date": "2026-09-29",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43140111",
+   "kind": "paper",
+   "title": "Practice patterns and outcomes of pediatric ERCP using conventional duodenoscopes: a 14-year single-center experience.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43140111/",
+   "source": "BMC pediatrics",
+   "authors": "Lee TS, Choi JH, Cho IR ほか",
+   "date": "2026-09-16",
+   "topics": [
+    "胆膵・ERCP"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43133368",
+   "kind": "paper",
+   "title": "Ultrasound-guided superior laryngeal nerve block reduces the cardiovascular response during bronchoscopy in awake patients: a randomised controlled trial.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43133368/",
+   "source": "BMC pulmonary medicine",
+   "authors": "Song S, Zhou C, Hu W ほか",
+   "date": "2026-09-15",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43133319",
+   "kind": "paper",
+   "title": "Optimizing thresholds of fecal immunochemical test for colorectal cancer screening in average-risk residents.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43133319/",
+   "source": "BMC cancer",
+   "authors": "Liu Y, Feng Y, Gao Q ほか",
+   "date": "2026-09-15",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43133247",
+   "kind": "paper",
+   "title": "Concomitant CMV colitis in patients with moderate to severe ulcerative colitis admitted to a tertiary hospital in Iran: a retrospective study of frequency, risk factors, and subsequent clinical outcome.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43133247/",
+   "source": "BMC gastroenterology",
+   "authors": "Ghaseminejad-Raeini A, Azarboo A, Avanaki FA ほか",
+   "date": "2026-09-15",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43133203",
+   "kind": "paper",
+   "title": "Toilet smartphone use, prolonged defecation time, and bowel preparation quality in adults undergoing colonoscopy: a prospective cross-sectional study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43133203/",
+   "source": "BMC gastroenterology",
+   "authors": "Karpuzcu HC, Yıldırım HK, Erdoğan Ç",
+   "date": "2026-09-15",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43140068",
+   "kind": "paper",
+   "title": "A case report of complex co-infection with Talaromyces marneffei and Rhodococcus equi in a patient with AIDS.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43140068/",
+   "source": "BMC infectious diseases",
+   "authors": "Gao L, Peng Y, Li Z ほか",
+   "date": "2026-09-14",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43133237",
+   "kind": "paper",
+   "title": "Exploring tradeoffs in approaches to providing and promoting colorectal cancer screening in low-income, medically underserved populations using causal loop diagramming.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43133237/",
+   "source": "BMC primary care",
+   "authors": "O'Leary MC, Hoff A, Wilson M ほか",
+   "date": "2026-09-14",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43133198",
+   "kind": "paper",
+   "title": "Non-bronchoscopic versus bronchoscopy-guided percutaneous dilatational tracheostomy in critically ill trauma patients: a propensity score-matched retrospective cohort study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43133198/",
+   "source": "BMC anesthesiology",
+   "authors": "Son SA, Kim DH, Lee YH",
+   "date": "2026-09-14",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43127325",
+   "kind": "paper",
+   "title": "Training and capacity building for endoscopic retrograde cholangiopancreatography in low- and middle-income countries: gaps and context-specific strategies - a scoping review.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43127325/",
+   "source": "BMC gastroenterology",
+   "authors": "Jolayemi OO, Buitendag J, Ferndale LC",
+   "date": "2026-09-11",
+   "topics": [
+    "胆膵・ERCP"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43120277",
+   "kind": "paper",
+   "title": "Bleeding outcomes of a stepped antiplatelet management pathway in coronary heart disease patients receiving dual antiplatelet therapy undergoing ercp stone extraction: a retrospective before-after study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43120277/",
+   "source": "BMC gastroenterology",
+   "authors": "Jia S, Zhao C, Zhang J ほか",
+   "date": "2026-09-11",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43120472",
+   "kind": "paper",
+   "title": "Primary gastric alveolar soft part sarcoma with novel complex chromosomal rearrangements: a case report of endoscopic resection and precision diagnostics.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43120472/",
+   "source": "BMC medical genomics",
+   "authors": "VatanParast Y",
+   "date": "2026-09-10",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43114579",
+   "kind": "paper",
+   "title": "Pneumocystis jirovecii pneumonia in a patient without identified systemic immunodeficiency: a case report.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43114579/",
+   "source": "Journal of medical case reports",
+   "authors": "Guan D, Ma G, Xie Y ほか",
+   "date": "2026-09-10",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43114267",
+   "kind": "paper",
+   "title": "A comparison of the technical parameters in single-use disposable flexible bronchoscopes.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43114267/",
+   "source": "BMC pulmonary medicine",
+   "authors": "Tong S, Yang TX, Chong DYC ほか",
+   "date": "2026-09-10",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43114201",
+   "kind": "paper",
+   "title": "Histopathological subtypes of gastric neuroendocrine cell hyperplasia: a cross-sectional association with hypergastrinemia and coexisting gastric lesions at index endoscopy.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43114201/",
+   "source": "BMC gastroenterology",
+   "authors": "Çetiner EÇ, Çetiner ŞT, Akıncıoğlu P ほか",
+   "date": "2026-09-09",
+   "topics": [
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43114169",
+   "kind": "paper",
+   "title": "Comprehensive analysis of severe human rhinovirus pneumonia in children: epidemiology, clinical features, and genotype-specific correlations.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43114169/",
+   "source": "BMC infectious diseases",
+   "authors": "Qiu FZ, Yang CH, Wang L ほか",
+   "date": "2026-09-09",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43114150",
+   "kind": "paper",
+   "title": "Interpretable machine learning-based prediction of intraoperative hypothermia in endoscopic resection of gastric submucosal tumors.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43114150/",
+   "source": "BMC gastroenterology",
+   "authors": "Zhang G, Ren X, Chen J ほか",
+   "date": "2026-09-09",
+   "topics": [
+    "AI・診断支援",
+    "食道・胃"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43113824",
+   "kind": "paper",
+   "title": "Thirty years of transanal endoscopic microsurgery: a single-center experience.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43113824/",
+   "source": "Techniques in coloproctology",
+   "authors": "Morino M, Allaix ME, Distefano G ほか",
+   "date": "2026-09-08",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43107917",
+   "kind": "paper",
+   "title": "Ectopic parasitism by Necator americanus in the transverse colon: a case report.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43107917/",
+   "source": "BMC gastroenterology",
+   "authors": "Li Z, Zhu Y, Zhang N ほか",
+   "date": "2026-09-08",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43107902",
+   "kind": "paper",
+   "title": "Advantages of preoperative endoscopic tattooing in laparoscopic surgery for left-sided colon cancer: A retrospective study with propensity score matching.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43107902/",
+   "source": "BMC gastroenterology",
+   "authors": "Hsiao YJ, Yu YL, Yu ZH ほか",
+   "date": "2026-09-08",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43114146",
+   "kind": "paper",
+   "title": "Prevalence and characteristics of colonic diverticulosis: a retrospective cross-sectional study in Southern China.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43114146/",
+   "source": "BMC gastroenterology",
+   "authors": "He Z, Chen X, Zhu Y ほか",
+   "date": "2026-09-03",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43142103",
+   "kind": "paper",
+   "title": "Risk factor profiles and predictors of colorectal cancer among adults undergoing screening in Riyadh's second health cluster: An analytical cross-sectional study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43142103/",
+   "source": "Journal of family medicine and primary care",
+   "authors": "Albeshri MA, Alaujan FY, Alsheddi A",
+   "date": "2026-08-01",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43142090",
+   "kind": "paper",
+   "title": "Prevalence of and barriers to colorectal cancer screening among adults aged 45-75 years attending primary health care centers in Taif, Saudi Arabia: An analytical cross-sectional study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43142090/",
+   "source": "Journal of family medicine and primary care",
+   "authors": "Alnefaie B, Alqethami AM",
+   "date": "2026-08-01",
+   "topics": [
+    "大腸"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43141667",
+   "kind": "paper",
+   "title": "How healthcare providers can recognize external warnings of visceral cancers: A case study.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43141667/",
+   "source": "Journal of family medicine and primary care",
+   "authors": "Johnson KK, Mukunyadzi P, Shalin SC ほか",
+   "date": "2026-08-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43106427",
+   "kind": "paper",
+   "title": "Predictive Value of the REMIND Endoscopic Score for Clinical Recurrence After Ileocolic Resection in Crohn's Disease.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43106427/",
+   "source": "La Tunisie medicale",
+   "authors": "Jerbi A, Nakhli A, Hajri M ほか",
+   "date": "2026-06-21",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43127860",
+   "kind": "paper",
+   "title": "Hyperacute Bronchoscopy Following Massive Perioperative Aspiration: A Case Series.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43127860/",
+   "source": "Journal of investigative medicine high impact case reports",
+   "authors": "Le CH, Shin JS, Hoftman NN",
+   "date": "2026-01-01",
+   "topics": [
+    "気管支鏡"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "pmid:43107504",
+   "kind": "paper",
+   "title": "Postoperative bronchopleural fistula: From defect phenotyping to mechanism-based closure and rescue.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43107504/",
+   "source": "Therapeutic advances in respiratory disease",
+   "authors": "Cui L, Meng J, Yu Z ほか",
+   "date": "2026-01-01",
+   "topics": [],
+   "first_seen": "2026-12-06"
+  }
+ ]
+}
