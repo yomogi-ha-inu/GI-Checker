@@ -1,0 +1,45 @@
+name: update-data
+
+on:
+  schedule:
+    # 毎朝 7:00(日本時間)に実行。GitHubの時刻はUTCなので前日22:00と書く
+    - cron: "0 22 * * *"
+  workflow_dispatch:   # 手動で「Run workflow」を押して実行できるようにする
+
+permissions:
+  contents: write      # data.json などを自動で保存(コミット)するために必要
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 論文・ニュースを取得
+        env:
+          # 省略可。PubMedのAPIキーをお持ちなら、Secretsに NCBI_API_KEY として登録すると取得制限がゆるくなります
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+        run: python fetch.py
+
+      # メールの設定(Secrets)がまだなら、このステップは何もせず終わります
+      - name: ERCP・EUS重点の新着をメール通知
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python notify.py
+
+      # 通知が失敗した日でも、ダッシュボードのデータは保存する
+      - name: data.json と通知済みの記録を保存
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          if [ -f notified.json ]; then git add notified.json; fi
+          git diff --cached --quiet || git commit -m "update data"
+          git push
