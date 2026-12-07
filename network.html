@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GI Research Network / KOL Mapping</title>
+<style>
+  /* 色・書体は index.html(論文・ニュース)と同じです */
+  :root {
+    --bg: #f5f3ec; --card: #fbfaf5; --text: #707c74; --title: #4d5650; --sub: #7d8880; --line: #e2ded2;
+    --accent: #5b685f; --on-accent: #fbfaf5; --paper: #5f7a8c; --news: #8d7a58; --vermilion: #c2593f;
+    --mark: #efe3b8; --shadow: 0 1px 0 rgba(80,90,80,.04), 0 6px 18px -12px rgba(80,90,80,.25);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1f1d; --card:#212624; --text:#aab5ae; --title:#d4dbd6; --sub:#8a958e; --line:#2f3633;
+            --accent:#aebcb2; --on-accent:#1b1f1d; --paper:#8fadc0; --news:#c4ad84; --vermilion:#e0826a; --mark:#4b4426; --shadow:none; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Yu Gothic Medium","游ゴシック Medium","Yu Gothic","YuGothic","游ゴシック体","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
+    font-weight: 500; font-size: 15px; line-height: 1.8; letter-spacing: .04em; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 18px 80px; }
+  header { padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .nav a { font-size: 12.5px; letter-spacing: .1em; text-decoration: none; color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 3px 14px; }
+  .nav a.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .nav a:hover:not(.on) { background: var(--card); }
+  .eyebrow { font-size: 11px; letter-spacing: .32em; color: var(--sub); text-transform: uppercase; }
+  h1 { font-size: 24px; font-weight: 700; color: var(--title); margin: 6px 0 4px; letter-spacing: .1em; }
+  .updated { color: var(--sub); font-size: 12.5px; }
+
+  details.scope { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--vermilion); border-radius: 4px; padding: 8px 16px; margin: 10px 0 14px; }
+  details.scope summary { cursor: pointer; color: var(--title); font-weight: 700; font-size: 13.5px; letter-spacing: .1em; }
+  details.scope ul { margin: 8px 0 4px; padding-left: 1.2em; font-size: 13px; line-height: 1.85; }
+  details.scope li { margin-bottom: 3px; }
+
+  .controls { padding: 6px 0 4px; }
+  .row { display: flex; gap: 8px 14px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+  .row > label.lbl { font-size: 12px; color: var(--sub); letter-spacing: .1em; margin-right: -4px; }
+  input[type=search], select { padding: 7px 12px; border: 1px solid var(--line); border-radius: 4px; font-family: inherit; background: var(--card); color: var(--title); font-size: 14px; letter-spacing: .04em; font-weight: 500; }
+  input[type=search] { flex: 1; min-width: 220px; }
+  input:focus, select:focus, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .seg button, .chip { border: 1px solid var(--line); background: transparent; color: var(--text); padding: 4px 13px; border-radius: 999px; cursor: pointer; font-size: 13px; font-family: inherit; font-weight: 500; letter-spacing: .06em; }
+  .seg button:hover, .chip:hover { background: var(--card); }
+  .seg button.on, .chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .rng { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+  .rng input[type=range] { width: 130px; accent-color: var(--accent); }
+  .rng output { min-width: 2.2em; color: var(--title); font-weight: 700; }
+  .chk { font-size: 13px; display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .chk input { accent-color: var(--accent); }
+
+  .results { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 4px 0; margin: -4px 0 10px; max-height: 260px; overflow: auto; }
+  .results button { display: flex; width: 100%; gap: 10px; align-items: baseline; text-align: left; background: none; border: none; padding: 5px 14px; cursor: pointer; color: var(--text); font: inherit; font-size: 13px; }
+  .results button:hover { background: rgba(120,135,125,.1); }
+  .results b { color: var(--title); }
+
+  .stats { color: var(--sub); font-size: 12.5px; margin: 6px 0 8px; letter-spacing: .08em; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; align-items: start; }
+  @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
+  .canvas { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); overflow: hidden; }
+  svg#svg { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 640; touch-action: none; cursor: grab; user-select: none; }
+  svg#svg.panning { cursor: grabbing; }
+  .legend { position: absolute; left: 10px; bottom: 8px; background: color-mix(in srgb, var(--card) 88%, transparent); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; font-size: 11.5px; line-height: 1.7; color: var(--sub); max-width: 330px; }
+  .legend i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+  .legend .ln { width: 26px; height: 0; border-top: 2.5px solid var(--accent); }
+  .legend .ln.dash { border-top: 2px dashed var(--news); }
+  .legend .ln.dot { border-top: 1.5px dotted var(--sub); }
+  .legend .cir { width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 2px solid var(--title); }
+  .legend .cir.d { border: 2px dashed var(--title); background: transparent; }
+  .legend .sq { width: 10px; height: 10px; background: var(--news); }
+  .legend .dm { width: 10px; height: 10px; background: var(--vermilion); transform: rotate(45deg) scale(.85); }
+  .zoombtns { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .zoombtns button { width: 28px; height: 28px; border: 1px solid var(--line); background: var(--card); color: var(--title); border-radius: 4px; cursor: pointer; font-size: 15px; line-height: 1; }
+  .tip { position: absolute; pointer-events: none; background: var(--title); color: var(--bg); font-size: 12px; padding: 3px 9px; border-radius: 3px; white-space: nowrap; display: none; z-index: 3; }
+  .empty { text-align: center; color: var(--sub); padding: 70px 16px; }
+
+  .ln-co { stroke: var(--accent); fill: none; stroke-linecap: round; }
+  .ln-co.inf { stroke: var(--news); stroke-dasharray: 5 4; }
+  .ln-aff { stroke: var(--sub); stroke-dasharray: 1.5 4; stroke-linecap: round; opacity: .7; }
+  .ln-top { stroke: var(--vermilion); stroke-dasharray: 1.5 4; stroke-linecap: round; opacity: .55; }
+  .hit { stroke: transparent; stroke-width: 11px; cursor: pointer; fill: none; }
+  .nd circle, .nd rect, .nd path { cursor: pointer; stroke-linejoin: round; }
+  .nd text { font-size: 11px; fill: var(--title); paint-order: stroke; stroke: var(--card); stroke-width: 3px; pointer-events: none; display: none; letter-spacing: .02em; }
+  .nd.lab text, .nd.sel text, .nd.nb text { display: block; }
+  .dim { opacity: .13; }
+  .nd.sel circle, .nd.sel rect, .nd.sel path { stroke: var(--vermilion) !important; stroke-width: 3px !important; }
+
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); padding: 14px 16px 16px; font-size: 13px; line-height: 1.8; max-height: 760px; overflow: auto; }
+  .panel h2 { font-size: 16.5px; color: var(--title); margin: 0 0 4px; letter-spacing: .06em; line-height: 1.5; }
+  .panel h3 { font-size: 12px; letter-spacing: .16em; color: var(--sub); margin: 14px 0 4px; border-bottom: 1px solid var(--line); padding-bottom: 2px; font-weight: 700; }
+  .panel .kv { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 2px 0; }
+  .badge { font-size: 11.5px; padding: 0 9px; border-radius: 2px; border: 1px solid currentColor; letter-spacing: .1em; white-space: nowrap; }
+  .badge.ok { color: var(--paper); } .badge.mid { color: var(--news); } .badge.warn { color: var(--vermilion); }
+  .note { font-size: 12px; color: var(--sub); line-height: 1.75; margin: 3px 0; }
+  .warnbox { border: 1px solid var(--vermilion); border-radius: 3px; padding: 4px 10px; color: var(--vermilion); font-size: 12px; margin: 8px 0; line-height: 1.7; }
+  .panel ol, .panel ul { margin: 4px 0; padding-left: 1.3em; }
+  .panel li { margin: 3px 0; }
+  .panel a { color: var(--paper); text-underline-offset: 3px; }
+  .panel .t { display: block; color: var(--title); font-size: 12.5px; line-height: 1.6; }
+  .panel .j { color: var(--sub); font-size: 11.5px; }
+  .link-btn { background: none; border: none; padding: 0; color: var(--paper); cursor: pointer; font: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .btn { border: 1px solid var(--line); background: transparent; color: var(--text); padding: 3px 12px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 12.5px; margin: 6px 6px 0 0; }
+  .btn:hover { background: rgba(120,135,125,.1); }
+  .rank li { cursor: pointer; } .rank li:hover { color: var(--title); }
+  .egobar[hidden], .results[hidden], .legend[hidden] { display: none; }
+  .egobar { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--vermilion); border-radius: 4px; padding: 4px 12px; margin-bottom: 8px; font-size: 13px; color: var(--title); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <nav class="nav" aria-label="ページ切り替え">
+      <a href="index.html">論文・ニュース</a>
+      <a href="network.html" class="on">GI Research Network / KOL Mapping</a>
+    </nav>
+    <div class="eyebrow">GI Research Network</div>
+    <h1>消化器内視鏡 研究者ネットワーク</h1>
+    <span class="updated" id="updated"></span>
+  </header>
+
+  <details class="scope" open>
+    <summary>この図について(必ずお読みください)</summary>
+    <ul>
+      <li><b>出典と範囲</b>: PubMedに掲載された論文の、著者・所属・ORCID(いずれも公開情報)だけから作っています。人物どうしの関係は、公開された学術活動(共著など)の範囲に限っています。</li>
+      <li><b>確認済みと推定</b>: 実線は<b>確認済み</b>(共著論文が公開記録で確認でき、両端の研究者の同定も確実なもの)。破線・点線は<b>推定</b>(同定の信頼度が「中」の研究者を含む共著、および所属・技術テーマによる関係)です。</li>
+      <li><b>同姓同名について</b>: 別人を同一人物にしてしまわないよう、根拠が足りないものは<b>別の研究者として分けて</b>表示します。そのため、同じ人が複数のノードに分かれ、論文数が実際より少なく見えることがあります。</li>
+      <li><b>研究者の信頼度</b>: 確認済み(ORCID)=ORCIDが一致 / 高=名・所属・共著者の3種類の根拠が重なる / 中=2種類の根拠で統合(別人が混ざる可能性あり)。</li>
+      <li><b>数値の意味</b>: 論文数・共著者数・媒介中心性は、取得できたPubMed収載論文の範囲での量的な指標です。研究の質や影響力の評価ではありません。期間内の論文が少ない研究者は図の対象外です。</li>
+      <li>すべての研究者・関係は、クリックすると根拠となる論文(PubMed)を確認できます。組織内で利用する場合は、所属先の個人情報・コンプライアンスの規程を確認してください。</li>
+    </ul>
+  </details>
+
+  <div class="controls">
+    <div class="row">
+      <input type="search" id="q" placeholder="研究者を名前で検索(例: Kitano)。選ぶと、その人を中心に表示します" autocomplete="off">
+    </div>
+    <div id="results" class="results" hidden></div>
+    <div class="row">
+      <label class="lbl">期間</label>
+      <span class="seg" id="period">
+        <button data-m="12">直近1年</button><button data-m="36" class="on">3年</button><button data-m="60">5年</button><button data-m="0">全期間</button>
+      </span>
+      <label class="lbl">技術領域</label>
+      <span id="topics" class="seg"></span>
+    </div>
+    <div class="row">
+      <label class="lbl">ノードの大きさ</label>
+      <span class="seg" id="metric">
+        <button data-k="papers" class="on">論文数</button><button data-k="degree">共著者数</button><button data-k="btw">媒介中心性</button>
+      </span>
+      <span class="rng">表示人数 <input type="range" id="n" min="20" max="300" step="10" value="100"><output id="nout">100</output></span>
+      <span class="rng">線の最小共著数 <input type="range" id="minw" min="1" max="6" step="1" value="1"><output id="minwout">1</output></span>
+    </div>
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="showInst">施設ノードを表示(所属・推定)</label>
+      <label class="chk"><input type="checkbox" id="showTopic">技術テーマノードを表示(推定)</label>
+      <label class="chk"><input type="checkbox" id="incMid" checked>同定の信頼度が「中」の研究者を含める</label>
+    </div>
+  </div>
+
+  <div id="egobar" class="egobar" hidden></div>
+  <div class="stats" id="stats"></div>
+  <div class="stage">
+    <div class="canvas" id="canvas">
+      <svg id="svg" viewBox="0 0 1000 640" role="img" aria-label="研究者の共著ネットワーク図"></svg>
+      <div class="zoombtns"><button id="zin" aria-label="拡大">+</button><button id="zout" aria-label="縮小">−</button><button id="zreset" aria-label="全体表示" style="font-size:11px">全体</button></div>
+      <div class="legend" id="legend"></div>
+      <div class="tip" id="tip"></div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = (s) => String(s ?? "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const SVGNS = "http://www.w3.org/2000/svg";
+const W = 1000, H = 640;
+const CAND_MAX = 600;
+
+let NET = null, NP = 0, NT = 0, NAMES = [];
+const state = { months: 36, topics: new Set(), metric: "papers", n: 100, minW: 1, showInst: false, showTopic: false, incMid: true, focus: null, sel: null };
+let model = null, scanned = null, view = { k: 1, x: 0, y: 0 };
+
+// ---------- 信頼度 ----------
+const LV = {
+  orcid:  { label: "確認済み(ORCID)", cls: "ok",   sure: true },
+  high:   { label: "高",             cls: "ok",   sure: true },
+  medium: { label: "中",             cls: "mid",  sure: false },
+  single: { label: "単一論文",        cls: "ok",   sure: true },
+};
+const lvInfo = (p) => LV[p.lv] || LV.medium;
+function lvExplain(p) {
+  if (p.lv === "orcid") return "すべての論文にORCID iDが付いており、同一人物として確認できます。";
+  if (p.lv === "high") return `名のフルネーム・所属機関・共著者の3種類の根拠が重なって統合しています(ORCIDによる確認は ${p.oc}/${p.np} 本)。`;
+  if (p.lv === "medium") return `2種類の根拠が重なって統合しています(ORCIDによる確認は ${p.oc}/${p.np} 本)。別人が混ざっている可能性が残ります。`;
+  return "1本の論文だけの記載です。";
+}
+const edgeSure = (a, b) => lvInfo(NET.people[a]).sure && lvInfo(NET.people[b]).sure;
+
+// ---------- 期間・集計 ----------
+function cutoffYm(months) {
+  if (!months) return 0;
+  const now = new Date();
+  let y = now.getFullYear(), m = now.getMonth() + 1 - (months - 1);
+  while (m <= 0) { m += 12; y--; }
+  return y * 100 + m;
+}
+function maskOf() { let m = 0; state.topics.forEach((i) => { m |= 1 << i; }); return m; }
+
+function scan() {
+  const P = NET.people, R = NET.records, cutoff = cutoffYm(state.months), mask = maskOf();
+  const maxA = NET.meta.max_authors_for_edges;
+  const cnt = new Uint32Array(NP), tcnt = new Uint16Array(NP * NT);
+  const emaps = [new Map(), new Map(), new Map()];
+  let nrec = 0;
+  for (let ri = 0; ri < R.length; ri++) {
+    const r = R[ri];
+    if (r[1] < cutoff) break;                    // records は新しい順に並んでいる
+    if (mask && !(r[2] & mask)) continue;
+    nrec++;
+    const pids = r[3], bits = r[2];
+    for (let i = 0; i < pids.length; i++) {
+      const p = pids[i];
+      cnt[p]++;
+      if (bits) for (let b = 0; b < NT; b++) if (bits & (1 << b)) tcnt[p * NT + b]++;
+    }
+    if (pids.length >= 2 && (r[6] || pids.length) <= maxA) {
+      const em = emaps[r[4]] || emaps[0];
+      for (let i = 0; i < pids.length; i++) for (let j = i + 1; j < pids.length; j++) {
+        const key = pids[i] * NP + pids[j];
+        em.set(key, (em.get(key) || 0) + 1);
+      }
+    }
+  }
+  return { cnt, tcnt, emaps, nrec };
+}
+const pairKey = (a, b) => (a < b ? a * NP + b : b * NP + a);
+function pairW(a, b) { const k = pairKey(a, b); let w = 0; for (const em of scanned.emaps) w += em.get(k) || 0; return w; }
+function pairTypes(a, b) { const k = pairKey(a, b); return scanned.emaps.map((em) => em.get(k) || 0); }
+
+function neighborsOf(p) {
+  const out = new Map();
+  for (const em of scanned.emaps) for (const [key, w] of em) {
+    const a = Math.floor(key / NP), b = key % NP;
+    if (a === p) out.set(b, (out.get(b) || 0) + w); else if (b === p) out.set(a, (out.get(a) || 0) + w);
+  }
+  return out;
+}
+
+function betweenness(n, adj) {
+  const C = new Float64Array(n), Pd = Array.from({ length: n }, () => []);
+  for (let s = 0; s < n; s++) {
+    const S = [], sigma = new Float64Array(n), d = new Int32Array(n).fill(-1), Q = [s];
+    for (const a of Pd) a.length = 0;
+    sigma[s] = 1; d[s] = 0;
+    for (let qi = 0; qi < Q.length; qi++) {
+      const v = Q[qi]; S.push(v);
+      for (const w of adj[v]) {
+        if (d[w] < 0) { d[w] = d[v] + 1; Q.push(w); }
+        if (d[w] === d[v] + 1) { sigma[w] += sigma[v]; Pd[w].push(v); }
+      }
+    }
+    const delta = new Float64Array(n);
+    while (S.length) { const w = S.pop(); for (const v of Pd[w]) delta[v] += (sigma[v] / sigma[w]) * (1 + delta[w]); if (w !== s) C[w] += delta[w]; }
+  }
+  for (let i = 0; i < n; i++) C[i] /= 2;
+  return C;
+}
+
+// ---------- 表示する研究者の選択 ----------
+function selectPeople() {
+  const P = NET.people, sc = scanned, okLv = (p) => state.incMid || P[p].lv !== "medium";
+  let list = [];
+  if (state.focus != null) {
+    const f = state.focus, nb = [...neighborsOf(f)].filter(([p, w]) => w >= state.minW && okLv(p)).sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+    list = [f, ...nb.slice(0, Math.max(0, state.n - 1)).map(([p]) => p)];
+  } else {
+    let cand = [];
+    for (let p = 0; p < NP; p++) if (sc.cnt[p] > 0 && okLv(p)) cand.push(p);
+    cand.sort((a, b) => sc.cnt[b] - sc.cnt[a] || a - b);
+    list = cand.slice(0, CAND_MAX);
+  }
+  const idx = new Map(list.map((p, i) => [p, i]));
+  const adj = list.map(() => []);
+  for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+    if (pairW(list[i], list[j]) >= state.minW) { adj[i].push(j); adj[j].push(i); }
+  }
+  const btw = betweenness(list.length, adj);
+  const items = list.map((p, i) => ({ p, papers: sc.cnt[p], degree: adj[i].length, btw: btw[i] }));
+  let chosen;
+  if (state.focus != null) chosen = items;
+  else {
+    chosen = items.filter((o) => o.degree > 0)
+      .sort((a, b) => b[state.metric] - a[state.metric] || b.papers - a.papers || a.p - b.p).slice(0, state.n);
+  }
+  return chosen;
+}
+
+// ---------- モデル(ノード・線)の作成と配置 ----------
+function buildModel() {
+  const P = NET.people, sc = scanned;
+  const chosen = selectPeople();
+  const nodes = [], links = [], pidx = new Map();
+  const vmax = Math.max(1e-9, ...chosen.map((o) => o[state.metric]));
+  chosen.forEach((o) => {
+    const v = o[state.metric];
+    pidx.set(o.p, nodes.length);
+    nodes.push({ kind: "p", id: o.p, name: P[o.p].n, r: 4.5 + 15 * Math.sqrt(v / vmax), papers: o.papers, degree: o.degree, btw: o.btw, lv: P[o.p].lv });
+  });
+  const ids = chosen.map((o) => o.p);
+  for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+    const w = pairW(ids[i], ids[j]);
+    if (w >= state.minW) links.push({ s: pidx.get(ids[i]), t: pidx.get(ids[j]), w, kind: "co", sure: edgeSure(ids[i], ids[j]), a: ids[i], b: ids[j] });
+  }
+  if (state.showInst) {
+    const im = new Map();
+    chosen.forEach((o) => P[o.p].i.slice(0, 2).forEach(([ii, c]) => {
+      if (!im.has(ii)) { im.set(ii, nodes.length); nodes.push({ kind: "i", id: ii, name: NET.insts[ii], r: 5, count: 0 }); }
+      const ni = im.get(ii); nodes[ni].count++;
+      links.push({ s: pidx.get(o.p), t: ni, w: c, kind: "aff", sure: false, a: o.p, b: ii });
+    }));
+    for (const ni of im.values()) nodes[ni].r = 5 + 2.2 * Math.sqrt(nodes[ni].count);
+  }
+  if (state.showTopic) {
+    const tm = new Map();
+    chosen.forEach((o) => {
+      for (let b = 0; b < NT; b++) {
+        const c = sc.tcnt[o.p * NT + b];
+        if (c < 2 || (state.topics.size && !state.topics.has(b))) continue;
+        if (!tm.has(b)) { tm.set(b, nodes.length); nodes.push({ kind: "t", id: b, name: NET.meta.topics[b], r: 9, count: 0 }); }
+        nodes[tm.get(b)].count++;
+        links.push({ s: pidx.get(o.p), t: tm.get(b), w: c, kind: "top", sure: false, a: o.p, b });
+      }
+    });
+  }
+  layout(nodes, links);
+  const byRank = nodes.filter((n) => n.kind === "p").sort((a, b) => b.r - a.r);
+  byRank.slice(0, 28).forEach((n) => { n.lab = true; });
+  nodes.filter((n) => n.kind !== "p").forEach((n) => { n.lab = true; });
+  return { nodes, links, ranked: byRank, nrec: sc.nrec };
+}
+
+function mulberry32(a) { return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+function layout(nodes, links) {
+  const n = nodes.length; if (!n) return;
+  const rnd = mulberry32(20261207), k = Math.sqrt((W * H) / n) * 0.62;
+  nodes.forEach((d, i) => { const a = (2 * Math.PI * i) / n; d.x = W / 2 + Math.cos(a) * W * 0.28 + (rnd() - 0.5) * 30; d.y = H / 2 + Math.sin(a) * H * 0.28 + (rnd() - 0.5) * 30; });
+  const iters = n > 220 ? 180 : 260;
+  let temp = W / 9;
+  const dx = new Float64Array(n), dy = new Float64Array(n);
+  for (let it = 0; it < iters; it++) {
+    dx.fill(0); dy.fill(0);
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      let ex = nodes[i].x - nodes[j].x, ey = nodes[i].y - nodes[j].y, d2 = ex * ex + ey * ey;
+      if (d2 < 0.01) { ex = rnd() - 0.5; ey = rnd() - 0.5; d2 = ex * ex + ey * ey + 0.01; }
+      const d = Math.sqrt(d2), f = (k * k) / d / d, fx = ex * f, fy = ey * f;
+      dx[i] += fx; dy[i] += fy; dx[j] -= fx; dy[j] -= fy;
+    }
+    for (const l of links) {
+      const a = nodes[l.s], b = nodes[l.t], ex = a.x - b.x, ey = a.y - b.y, d = Math.sqrt(ex * ex + ey * ey) + 0.01;
+      const ws = l.kind === "co" ? Math.min(3, 1 + 0.6 * Math.log(l.w)) : 0.5, f = (d / k) * ws;
+      dx[l.s] -= ex * f; dy[l.s] -= ey * f; dx[l.t] += ex * f; dy[l.t] += ey * f;
+    }
+    for (let i = 0; i < n; i++) {
+      dx[i] -= (nodes[i].x - W / 2) * 0.012; dy[i] -= (nodes[i].y - H / 2) * 0.012 * (W / H);
+      const d = Math.sqrt(dx[i] * dx[i] + dy[i] * dy[i]) + 0.0001, m = Math.min(d, temp);
+      nodes[i].x += (dx[i] / d) * m; nodes[i].y += (dy[i] / d) * m;
+    }
+    temp *= 0.982;
+  }
+  // 全体が枠に収まるように拡縮
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  nodes.forEach((d) => { x0 = Math.min(x0, d.x - d.r); x1 = Math.max(x1, d.x + d.r); y0 = Math.min(y0, d.y - d.r); y1 = Math.max(y1, d.y + d.r); });
+  const s = Math.min((W - 80) / Math.max(1, x1 - x0), (H - 80) / Math.max(1, y1 - y0), 1.6);
+  nodes.forEach((d) => { d.x = W / 2 + (d.x - (x0 + x1) / 2) * s; d.y = H / 2 + (d.y - (y0 + y1) / 2) * s; });
+}
+
+// ---------- 描画 ----------
+function S(tag, attrs, parent) { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+const ringStyle = (lv) => (lv === "orcid" ? { sw: 3, da: "" } : lv === "high" ? { sw: 1.6, da: "" } : lv === "medium" ? { sw: 1.8, da: "3 2.5" } : { sw: 1.2, da: "1.5 2" });
+
+function draw() {
+  const svg = $("svg"); svg.innerHTML = "";
+  const bg = S("rect", { x: 0, y: 0, width: W, height: H, fill: "transparent", id: "bg" }, svg);
+  const g = S("g", { id: "vp" }, svg);
+  const { nodes, links } = model;
+  if (!nodes.length) { $("stats").textContent = ""; return; }
+  model.linkEls = []; model.nodeEls = [];
+  links.forEach((l, li) => {
+    const a = nodes[l.s], b = nodes[l.t];
+    const base = { x1: a.x, y1: a.y, x2: b.x, y2: b.y };
+    const sw = l.kind === "co" ? Math.min(8, 0.9 + 1.3 * Math.sqrt(l.w)) : Math.min(3, 0.7 + 0.35 * Math.sqrt(l.w));
+    const cls = l.kind === "co" ? "ln-co" + (l.sure ? "" : " inf") : l.kind === "aff" ? "ln-aff" : "ln-top";
+    const line = S("line", { ...base, class: cls, "stroke-width": sw, opacity: l.kind === "co" ? (l.sure ? 0.6 : 0.8) : "" }, g);
+    const hit = S("line", { ...base, class: "hit" }, g);
+    hit.addEventListener("click", (e) => { e.stopPropagation(); select({ kind: "e", li }); });
+    hit.addEventListener("pointerenter", (e) => tip(e, edgeTipText(l)));
+    hit.addEventListener("pointerleave", () => tip(null));
+    model.linkEls[li] = { line, hit };
+  });
+  nodes.forEach((n, ni) => {
+    const grp = S("g", { class: "nd" + (n.lab ? " lab" : ""), transform: `translate(${n.x},${n.y})` }, g);
+    let shape;
+    if (n.kind === "p") {
+      const rs = ringStyle(n.lv);
+      shape = S("circle", { r: n.r, fill: n.lv === "medium" ? "color-mix(in srgb, var(--paper) 55%, var(--card))" : "var(--paper)", stroke: "var(--title)", "stroke-width": rs.sw, "stroke-dasharray": rs.da }, grp);
+    } else if (n.kind === "i") shape = S("rect", { x: -n.r, y: -n.r, width: 2 * n.r, height: 2 * n.r, fill: "var(--news)", stroke: "var(--card)", "stroke-width": 1.5 }, grp);
+    else shape = S("path", { d: `M0,${-n.r - 3} L${n.r + 3},0 L0,${n.r + 3} L${-n.r - 3},0 Z`, fill: "var(--vermilion)", stroke: "var(--card)", "stroke-width": 1.5 }, grp);
+    const t = S("text", { x: n.r + 4, y: 4 }, grp); t.textContent = n.name;
+    grp.addEventListener("pointerenter", (e) => { highlight(ni); tip(e, n.kind === "p" ? `${n.name}(${n.papers}本)` : n.name); });
+    grp.addEventListener("pointerleave", () => { highlight(null); tip(null); });
+    grp.addEventListener("pointerdown", (e) => startDrag(e, ni));
+    model.nodeEls[ni] = grp;
+  });
+  applyView();
+  markSelection();
+  const np = nodes.filter((n) => n.kind === "p").length, nc = links.filter((l) => l.kind === "co").length;
+  $("stats").textContent = `表示 ${np} 人 / 共著の線 ${nc} 本 / 期間・領域に該当する論文 ${model.nrec.toLocaleString()} 件` + (state.focus != null ? " / 中心の研究者と共著関係にある人を表示" : ` / 論文数の上位${CAND_MAX}人から、指標の上位を表示`);
+}
+const edgeTipText = (l) => (l.kind === "co" ? `共著 ${l.w}件(${l.sure ? "確認済み" : "推定"})` : l.kind === "aff" ? "所属(推定)" : "テーマ(推定)");
+
+function applyView() { const vp = $("vp"); if (vp) vp.setAttribute("transform", `translate(${view.x},${view.y}) scale(${view.k})`); }
+function highlight(ni) {
+  const { nodes, links, nodeEls, linkEls } = model;
+  if (ni == null) { nodeEls.forEach((e) => e.classList.remove("dim", "nb")); linkEls.forEach((e) => { e.line.classList.remove("dim"); }); return; }
+  const nb = new Set([ni]);
+  links.forEach((l) => { if (l.s === ni) nb.add(l.t); if (l.t === ni) nb.add(l.s); });
+  nodeEls.forEach((e, i) => { e.classList.toggle("dim", !nb.has(i)); e.classList.toggle("nb", nb.has(i)); });
+  links.forEach((l, i) => linkEls[i].line.classList.toggle("dim", !(l.s === ni || l.t === ni)));
+}
+function tip(e, text) {
+  const t = $("tip");
+  if (!e) { t.style.display = "none"; return; }
+  const r = $("canvas").getBoundingClientRect();
+  t.textContent = text; t.style.display = "block";
+  t.style.left = Math.min(r.width - 120, Math.max(4, e.clientX - r.left + 12)) + "px"; t.style.top = Math.max(4, e.clientY - r.top + 14) + "px";
+}
+
+// ---------- パン・ズーム・ドラッグ ----------
+function toSvg(e) { const svg = $("svg"), r = svg.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+function zoomAt(f, cx = W / 2, cy = H / 2) {
+  const k2 = Math.min(6, Math.max(0.4, view.k * f)), s = k2 / view.k;
+  view.x = cx - (cx - view.x) * s; view.y = cy - (cy - view.y) * s; view.k = k2; applyView();
+}
+let drag = null;
+function startDrag(e, ni) {
+  e.stopPropagation(); e.preventDefault();
+  const n = model.nodes[ni], p0 = toSvg(e);
+  drag = { ni, moved: false, sx: p0.x, sy: p0.y, ox: n.x, oy: n.y };
+  e.currentTarget.setPointerCapture(e.pointerId);
+  const mv = (ev) => {
+    const p = toSvg(ev), dx = (p.x - drag.sx) / view.k, dy = (p.y - drag.sy) / view.k;
+    if (Math.abs(p.x - drag.sx) + Math.abs(p.y - drag.sy) > 4) drag.moved = true;
+    if (!drag.moved) return;
+    n.x = drag.ox + dx; n.y = drag.oy + dy; moveNode(ni);
+  };
+  const up = () => {
+    window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up);
+    if (drag && !drag.moved) select({ kind: n.kind, id: n.id });
+    drag = null;
+  };
+  window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up);
+}
+function moveNode(ni) {
+  const n = model.nodes[ni];
+  model.nodeEls[ni].setAttribute("transform", `translate(${n.x},${n.y})`);
+  model.links.forEach((l, i) => {
+    if (l.s === ni || l.t === ni) {
+      const a = model.nodes[l.s], b = model.nodes[l.t], { line, hit } = model.linkEls[i];
+      for (const el of [line, hit]) { el.setAttribute("x1", a.x); el.setAttribute("y1", a.y); el.setAttribute("x2", b.x); el.setAttribute("y2", b.y); }
+    }
+  });
+}
+function initPan() {
+  const svg = $("svg");
+  svg.addEventListener("wheel", (e) => { e.preventDefault(); const p = toSvg(e); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, p.x, p.y); }, { passive: false });
+  svg.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".nd") || e.target.classList.contains("hit")) return;
+    const p0 = toSvg(e), v0 = { ...view }; let moved = false;
+    svg.classList.add("panning"); svg.setPointerCapture(e.pointerId);
+    const mv = (ev) => { const p = toSvg(ev); if (Math.abs(p.x - p0.x) + Math.abs(p.y - p0.y) > 3) moved = true; view.x = v0.x + (p.x - p0.x); view.y = v0.y + (p.y - p0.y); applyView(); };
+    const up = () => { svg.classList.remove("panning"); svg.removeEventListener("pointermove", mv); svg.removeEventListener("pointerup", up); if (!moved) select(null); };
+    svg.addEventListener("pointermove", mv); svg.addEventListener("pointerup", up);
+  });
+  $("zin").onclick = () => zoomAt(1.3); $("zout").onclick = () => zoomAt(1 / 1.3);
+  $("zreset").onclick = () => { view = { k: 1, x: 0, y: 0 }; applyView(); };
+}
+
+// ---------- 選択と詳細パネル ----------
+function select(s) { state.sel = s; markSelection(); renderPanel(); }
+function markSelection() {
+  if (!model || !model.nodeEls) return;
+  const sel = state.sel;
+  model.nodes.forEach((n, i) => model.nodeEls[i].classList.toggle("sel", !!sel && sel.kind === n.kind && sel.id === n.id));
+}
+const ymStr = (ym) => `${Math.floor(ym / 100)}-${String(ym % 100).padStart(2, "0")}`;
+const shardCache = new Map();
+function getShard(src, ym) {
+  const s = NET.meta.sources[src] || NET.meta.sources[0], url = s.shard.replace("{ym}", ymStr(ym));
+  if (!shardCache.has(url)) shardCache.set(url, fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => d.records || {}).catch(() => ({})));
+  return shardCache.get(url);
+}
+function paperItems(recIdx) {
+  return recIdx.map((ri) => {
+    const r = NET.records[ri], s = NET.meta.sources[r[5]] || NET.meta.sources[0], url = s.url.replace("{id}", r[0]);
+    return `<li data-src="${r[5]}" data-ym="${r[1]}" data-id="${esc(r[0])}"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ${esc(r[0])}</a> <span class="j">${ymStr(r[1])}</span><span class="t"></span></li>`;
+  }).join("");
+}
+function fillTitles(root) {
+  root.querySelectorAll("li[data-id]").forEach(async (li) => {
+    const recs = await getShard(+li.dataset.src, +li.dataset.ym), rec = recs[li.dataset.id];
+    if (rec) li.querySelector(".t").innerHTML = `${esc(rec.t)} <span class="j">${esc(rec.j || "")}</span>` + (rec.d ? ` <a class="j" href="https://doi.org/${esc(rec.d)}" target="_blank" rel="noopener noreferrer">DOI</a>` : "");
+  });
+}
+function recordsFor(pids, limit) {
+  const cutoff = cutoffYm(state.months), mask = maskOf(), out = [];
+  for (let ri = 0; ri < NET.records.length && out.length < limit; ri++) {
+    const r = NET.records[ri];
+    if (r[1] < cutoff) break;
+    if (mask && !(r[2] & mask)) continue;
+    if (pids.every((p) => r[3].includes(p))) out.push(ri);
+  }
+  return out;
+}
+function peopleBtn(p, w) { return `<li><button class="link-btn" data-pick="${p}">${esc(NET.people[p].n)}</button> <span class="j">共著${w}件 / ${lvInfo(NET.people[p]).label}</span></li>`; }
+
+function renderPanel() {
+  const el = $("panel"), s = state.sel, P = NET.people;
+  if (!s || !model) {
+    const top = (model ? model.ranked : []).slice(0, 12);
+    el.innerHTML = `<h2>表示中の上位研究者</h2><div class="note">指標: ${{ papers: "論文数", degree: "共著者数", btw: "媒介中心性" }[state.metric]}。名前・丸・線をクリックすると、信頼度と根拠の論文を確認できます。</div>`
+      + `<ol class="rank">${top.map((n) => `<li data-pick="${n.id}">${esc(n.name)} <span class="j">${n.papers}本 / 共著者${n.degree}人 / ${lvInfo(P[n.id]).label}</span></li>`).join("")}</ol>`
+      + `<h3>データ</h3><div class="note">${dataNote()}</div>`;
+    return;
+  }
+  if (s.kind === "p") {
+    const p = P[s.id], lv = lvInfo(p), nbs = [...neighborsOf(s.id)].sort((a, b) => b[1] - a[1]).slice(0, 10);
+    const recIdx = recordsFor([s.id], 12);
+    el.innerHTML = `<h2>${esc(p.n)}</h2>
+      <div class="kv"><span class="badge ${lv.cls}">同定の信頼度: ${lv.label}</span><span class="j">${p.y[0] === p.y[1] ? p.y[0] : p.y[0] + "–" + p.y[1]}年に論文</span></div>
+      <div class="note">${esc(lvExplain(p))}</div>
+      ${p.hm > 0 ? `<div class="warnbox">同じ姓・名の頭文字の別のノードが ${p.hm} 件あります。別人の可能性があるため統合していません(同じ人が分かれている場合は、論文数が少なく見えます)。</div>` : ""}
+      ${p.o ? `<div class="kv">ORCID: <a href="https://orcid.org/${esc(p.o)}" target="_blank" rel="noopener noreferrer">${esc(p.o)}</a></div>` : ""}
+      <h3>主な所属(論文の記載から自動抽出)</h3>
+      <ul>${p.i.map(([ii, c]) => `<li>${esc(NET.insts[ii])} <span class="j">${c}本</span></li>`).join("") || "<li>不明</li>"}</ul>
+      <div class="note">所属は表記ゆれ・異動により不正確なことがあります(推定)。</div>
+      <h3>数値(現在の期間・領域)</h3>
+      <div class="kv">論文 ${scanned.cnt[s.id]} 本 / 共著者 ${neighborsOf(s.id).size} 人 / 取得期間全体で ${p.np} 本</div>
+      <button class="btn" data-ego="${s.id}">この研究者を中心に表示</button>
+      <h3>主な共著者</h3><ul>${nbs.map(([q, w]) => peopleBtn(q, w)).join("") || "<li>なし</li>"}</ul>
+      <h3>根拠となる論文(新しい順)</h3><ol class="papers">${paperItems(recIdx) || "<li>該当なし</li>"}</ol>
+      <div class="note">タイトルは、取得済みの月別データから読み込んでいます。</div>`;
+  } else if (s.kind === "e") {
+    const l = model.links[s.li], a = model.nodes[l.s], b = model.nodes[l.t];
+    if (l.kind === "co") {
+      const types = pairTypes(l.a, l.b), recIdx = recordsFor([l.a, l.b], 40), pa = P[l.a], pb = P[l.b];
+      el.innerHTML = `<h2>${esc(a.name)} × ${esc(b.name)}</h2>
+        <div class="kv"><span class="badge ${l.sure ? "ok" : "mid"}">${l.sure ? "確認済み" : "推定"}</span><span>共著 ${l.w} 件(現在の期間・領域)</span></div>
+        <div class="note">${l.sure ? "公開された共著論文(PubMed)で直接確認できる関係で、両端の研究者の同定も確実です(ORCID一致・複数根拠・単一論文)。"
+          : "共著論文は確認できますが、どちらかの研究者の同定の信頼度が「中」のため、別人が混ざっている可能性があります。"}</div>
+        ${types[1] || types[2] ? `<div class="note">内訳: 論文 ${types[0]} / 同一研究 ${types[1]} / 同一セッション ${types[2]}</div>` : ""}
+        <div class="kv"><button class="link-btn" data-pick="${l.a}">${esc(pa.n)}</button><span class="badge ${lvInfo(pa).cls}">${lvInfo(pa).label}</span>
+        <button class="link-btn" data-pick="${l.b}">${esc(pb.n)}</button><span class="badge ${lvInfo(pb).cls}">${lvInfo(pb).label}</span></div>
+        <h3>根拠となる共著論文(新しい順)</h3><ol class="papers">${paperItems(recIdx) || "<li>該当なし</li>"}</ol>`;
+    } else if (l.kind === "aff") {
+      const recIdx = recordsFor([l.a], 10);
+      el.innerHTML = `<h2>${esc(a.name)} — ${esc(b.name)}</h2><div class="kv"><span class="badge mid">推定</span><span>所属(論文の所属欄から自動抽出)</span></div>
+        <div class="note">この施設が所属として記載された論文が ${l.w} 本あります。施設名の正規化は自動処理のため、表記ゆれ・異動・兼任により不正確なことがあります。</div>
+        <h3>根拠となる論文(この研究者の新しい順)</h3><ol class="papers">${paperItems(recIdx)}</ol>`;
+    } else {
+      const recIdx = recordsFor([l.a], 10);
+      el.innerHTML = `<h2>${esc(a.name)} — ${esc(b.name)}</h2><div class="kv"><span class="badge mid">推定</span><span>技術テーマの共有</span></div>
+        <div class="note">論文のタイトル・抄録のキーワードから自動で分類したテーマで、この領域の論文が ${l.w} 本あります。分類は目安であり、研究内容を正確に表すとは限りません。</div>
+        <h3>この研究者の論文(新しい順)</h3><ol class="papers">${paperItems(recIdx)}</ol>`;
+    }
+  } else if (s.kind === "i") {
+    const members = model.nodes.filter((n) => n.kind === "p" && P[n.id].i.slice(0, 2).some(([ii]) => ii === s.id)).sort((a, b) => b.papers - a.papers);
+    el.innerHTML = `<h2>${esc(NET.insts[s.id])}</h2><div class="kv"><span class="badge mid">推定</span><span>施設(論文の所属欄から自動抽出)</span></div>
+      <div class="note">表示中の研究者のうち、主な所属がこの施設の人です。施設名の統合は自動処理で、同じ施設が別名で分かれていることがあります。</div>
+      <h3>表示中の研究者</h3><ul>${members.map((n) => `<li><button class="link-btn" data-pick="${n.id}">${esc(n.name)}</button> <span class="j">${n.papers}本</span></li>`).join("")}</ul>`;
+  } else {
+    const members = model.nodes.filter((n) => n.kind === "p" && scanned.tcnt[n.id * NT + s.id] >= 2).sort((a, b) => scanned.tcnt[b.id * NT + s.id] - scanned.tcnt[a.id * NT + s.id]);
+    el.innerHTML = `<h2>${esc(NET.meta.topics[s.id])}</h2><div class="kv"><span class="badge mid">推定</span><span>技術テーマ(キーワードによる自動分類)</span></div>
+      <div class="note">この領域の論文が2本以上ある研究者を結んでいます。</div>
+      <h3>表示中の研究者</h3><ul>${members.map((n) => `<li><button class="link-btn" data-pick="${n.id}">${esc(n.name)}</button> <span class="j">${scanned.tcnt[n.id * NT + s.id]}本</span></li>`).join("")}</ul>`;
+  }
+  fillTitles(el);
+}
+function dataNote() {
+  const c = NET.meta.counts, cov = NET.meta.coverage || {};
+  return `論文 ${c.records.toLocaleString()} 件 / 研究者(名寄せ後)${c.people_total.toLocaleString()} 人のうち、論文${NET.meta.min_papers}本以上の ${c.people_kept.toLocaleString()} 人が対象。`
+    + (cov.complete === false ? ` <b>過去データは取得の途中です</b>(あと約${cov.months_missing}か月ぶん。自動更新のたびに追加されます)。` : "")
+    + (c.skipped_common_name_groups ? ` 非常に多い同名グループ ${c.skipped_common_name_groups} 件は、根拠による統合を行っていません。` : "");
+}
+
+// ---------- 研究者検索・中心表示 ----------
+function setFocus(pid) {
+  state.focus = pid; state.sel = pid == null ? null : { kind: "p", id: pid }; view = { k: 1, x: 0, y: 0 };
+  $("results").hidden = true; $("q").value = "";
+  refresh(true);
+}
+$("q").addEventListener("input", (e) => {
+  const toks = norm(e.target.value).split(/[\s　]+/).filter(Boolean), box = $("results");
+  if (!toks.length) { box.hidden = true; return; }
+  const hits = [];
+  for (let i = 0; i < NAMES.length && hits.length < 400; i++) if (toks.every((t) => NAMES[i].includes(t))) hits.push(i);
+  hits.sort((a, b) => NET.people[b].np - NET.people[a].np);
+  box.hidden = false;
+  box.innerHTML = hits.slice(0, 12).map((i) => { const p = NET.people[i]; return `<button data-pick="${i}" data-focus="1"><b>${esc(p.n)}</b><span>${p.np}本 / ${lvInfo(p).label}${p.hm ? " / 同名の別ノードあり" : ""} / ${esc(p.i[0] ? NET.insts[p.i[0][0]] : "所属不明")}</span></button>`; }).join("")
+    || '<div class="note" style="padding:6px 14px">該当する研究者がいません(論文が少ない人は対象外です)</div>';
+});
+document.addEventListener("click", (e) => {
+  const pick = e.target.closest("[data-pick]"), ego = e.target.closest("[data-ego]");
+  if (ego) { setFocus(+ego.dataset.ego); return; }
+  if (pick) {
+    const pid = +pick.dataset.pick;
+    if (pick.dataset.focus) setFocus(pid); else select({ kind: "p", id: pid });
+  }
+});
+
+// ---------- 画面の更新と操作 ----------
+function refresh(rescan) {
+  if (rescan) scanned = scan();
+  model = buildModel();
+  const ego = $("egobar");
+  if (state.focus != null) { ego.hidden = false; ego.innerHTML = `<span><b>${esc(NET.people[state.focus].n)}</b> を中心に表示中</span><button class="btn" id="egoclear" style="margin:0">解除して全体に戻る</button>`; $("egoclear").onclick = () => setFocus(null); }
+  else ego.hidden = true;
+  draw(); renderPanel();
+  if (!model.nodes.length) $("svg").innerHTML = `<foreignObject x="0" y="0" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml" class="empty">この条件に該当する研究者がいません。期間を広げるか、領域・線の最小共著数を見直してください。</div></foreignObject>`;
+}
+function initControls() {
+  $("period").addEventListener("click", (e) => { const m = e.target.dataset.m; if (m == null) return; state.months = +m; [...$("period").children].forEach((b) => b.classList.toggle("on", b === e.target)); view = { k: 1, x: 0, y: 0 }; refresh(true); });
+  $("metric").addEventListener("click", (e) => { const k = e.target.dataset.k; if (!k) return; state.metric = k; [...$("metric").children].forEach((b) => b.classList.toggle("on", b === e.target)); refresh(false); });
+  $("n").addEventListener("input", (e) => { state.n = +e.target.value; $("nout").textContent = state.n; });
+  $("n").addEventListener("change", () => { view = { k: 1, x: 0, y: 0 }; refresh(false); });
+  $("minw").addEventListener("input", (e) => { state.minW = +e.target.value; $("minwout").textContent = state.minW; });
+  $("minw").addEventListener("change", () => { view = { k: 1, x: 0, y: 0 }; refresh(false); });
+  $("showInst").addEventListener("change", (e) => { state.showInst = e.target.checked; refresh(false); });
+  $("showTopic").addEventListener("change", (e) => { state.showTopic = e.target.checked; refresh(false); });
+  $("incMid").addEventListener("change", (e) => { state.incMid = e.target.checked; view = { k: 1, x: 0, y: 0 }; refresh(false); });
+  const tb = $("topics");
+  tb.innerHTML = `<button data-t="all" class="on">すべて</button>` + NET.meta.topics.map((t, i) => `<button data-t="${i}">${esc(t)}</button>`).join("");
+  tb.addEventListener("click", (e) => {
+    const t = e.target.dataset.t; if (t == null) return;
+    if (t === "all") state.topics.clear(); else { const i = +t; state.topics.has(i) ? state.topics.delete(i) : state.topics.add(i); }
+    [...tb.children].forEach((b) => b.classList.toggle("on", b.dataset.t === "all" ? state.topics.size === 0 : state.topics.has(+b.dataset.t)));
+    view = { k: 1, x: 0, y: 0 }; refresh(true);
+  });
+  $("legend").innerHTML = `<div><i class="ln"></i>共著(確認済み) <i class="ln dash" style="margin-left:6px"></i>共著(推定)</div>
+    <div><i class="ln dot"></i>所属・テーマ(推定) <i class="sq" style="margin-left:6px"></i>施設 <i class="dm" style="margin-left:6px"></i>テーマ</div>
+    <div><i class="cir"></i>研究者(太い輪=ORCID確認 / 細い輪=高) <i class="cir d" style="margin-left:6px"></i>中(破線の輪)</div>`;
+  initPan();
+}
+
+fetch("network.json?" + Date.now())
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then((d) => {
+    NET = d; NP = d.people.length; NT = d.meta.topics.length; NAMES = d.people.map((p) => norm(p.n));
+    $("updated").textContent = "最終更新: " + d.generated;
+    initControls(); refresh(true);
+  })
+  .catch(() => {
+    $("panel").innerHTML = '<div class="empty">network.json がまだありません。<br>GitHubのActionsタブで「update-data」を「Run workflow」で実行してください。<br>初回は過去の論文を少しずつ取得するため、全期間がそろうまで数回かかります。</div>';
+    $("legend").hidden = true;
+  });
+</script>
+</body>
+</html>

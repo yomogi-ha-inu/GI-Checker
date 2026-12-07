@@ -46,6 +46,7 @@
   .updated { color: var(--sub); font-size: 12.5px; }
 
   .controls { position: sticky; top: 0; background: var(--bg); padding: 14px 0 8px; z-index: 5; }
+  .row[hidden] { display: none; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
   input[type=search], select {
     padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; font-family: inherit;
@@ -94,6 +95,38 @@
   details.abs summary:hover { color: var(--title); }
   details.abs p { margin: 6px 0 2px; font-size: 13.5px; line-height: 1.9; color: var(--text); }
 
+  .nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .nav a { font-size: 12.5px; letter-spacing: .1em; text-decoration: none; color: var(--text);
+           border: 1px solid var(--line); border-radius: 999px; padding: 3px 14px; }
+  .nav a.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .nav a:hover:not(.on) { background: var(--card); }
+
+  details.hot { background: var(--card); border: 1px solid var(--line); border-radius: 4px;
+                padding: 10px 16px 12px; margin: 6px 0 14px; box-shadow: var(--shadow); }
+  details.hot > summary { cursor: pointer; color: var(--title); font-weight: 700; letter-spacing: .12em; font-size: 14.5px; }
+  details.hot > summary small { color: var(--sub); font-weight: 500; letter-spacing: .06em; margin-left: 8px; font-size: 12px; }
+  .hot .row { margin: 10px 0 8px; }
+  .hot .seg button, .hot .chip { padding: 2px 11px; font-size: 12.5px; }
+  .hw { display: grid; grid-template-columns: minmax(110px, 200px) 1fr 34px 70px 64px; gap: 10px; align-items: center;
+        padding: 4px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+  .hw:last-child { border-bottom: none; }
+  .hw-label { text-align: left; background: none; border: none; padding: 0; color: var(--title); font: inherit;
+              font-weight: 700; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: .04em; }
+  .hw-label:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .hw-label.on { color: var(--vermilion); }
+  .hw-label small { display: block; font-size: 11px; color: var(--sub); font-weight: 500; letter-spacing: .06em; overflow: hidden; text-overflow: ellipsis; }
+  .hw-bar { height: 9px; background: rgba(120,135,125,.14); border-radius: 2px; overflow: hidden; }
+  .hw-bar i { display: block; height: 100%; background: var(--paper); border-radius: 2px; }
+  .hw.cand .hw-bar i { background: repeating-linear-gradient(135deg, var(--news) 0 4px, transparent 4px 7px); }
+  .hw-n { text-align: right; color: var(--title); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hw-d { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; white-space: nowrap; color: var(--sub); }
+  .hw-d.up { color: var(--vermilion); } .hw-d.down { color: var(--paper); }
+  .spark { color: var(--paper); display: block; }
+  .hotnote { color: var(--sub); font-size: 11.5px; margin-top: 8px; letter-spacing: .06em; line-height: 1.7; }
+  .hotmore { display: block; margin: 8px auto 0; padding: 3px 22px; border-radius: 999px; border: 1px solid var(--line);
+             background: transparent; color: var(--text); cursor: pointer; font-family: inherit; font-size: 12px; }
+  @media (max-width: 560px) { .hw { grid-template-columns: minmax(90px, 1fr) 1fr 30px 62px; } .hw .spark { display: none; } }
+
   .regionhead { display: flex; align-items: baseline; gap: 10px; margin: 28px 0 12px; color: var(--title);
                 font-weight: 700; font-size: 15px; letter-spacing: .24em; }
   .regionhead span { color: var(--sub); font-size: 12px; font-weight: 500; letter-spacing: .1em; }
@@ -109,6 +142,10 @@
 <body>
 <div class="wrap">
   <header>
+    <nav class="nav" aria-label="ページ切り替え">
+      <a href="index.html" class="on">論文・ニュース</a>
+      <a href="network.html">GI Research Network / KOL Mapping</a>
+    </nav>
     <div class="eyebrow">Gastrointestinal Endoscopy Watch</div>
     <h1>消化器内視鏡ウォッチ</h1>
     <span class="updated" id="updated"></span>
@@ -146,7 +183,25 @@
       </span>
     </div>
     <div class="row" id="topics"></div>
+    <div class="row" id="hwrow" hidden><button class="chip on" id="hwchip" title="クリックで解除"></button></div>
   </div>
+
+  <details class="hot" id="hot" open>
+    <summary>🔥 ホットワード<small>現在の絞り込み・期間に連動しています</small></summary>
+    <div class="row">
+      <span class="seg" id="hottab">
+        <button data-t="dev" class="on">デバイス・スコープ</button>
+        <button data-t="term">頻出語</button>
+      </span>
+      <span class="seg" id="hotsort">
+        <button data-s="count" class="on">件数順</button>
+        <button data-s="surge">急上昇順</button>
+      </span>
+    </div>
+    <div class="row" id="hotcats"></div>
+    <div id="hotbody"></div>
+    <div class="hotnote" id="hotnote"></div>
+  </details>
 
   <div class="count" id="count"></div>
   <div id="list"></div>
@@ -158,7 +213,7 @@
 const PAGE = 40;
 const CAT = { press: "プレス", society: "学会", journal: "雑誌", news: "ニュース" };
 let DATA = { items: [], topics: [], updated: "", meta: {} };
-let state = { kind: "all", region: "all", topic: null, q: "", days: 30, basis: "seen", unread: false, focus: false, shown: PAGE };
+let state = { kind: "all", region: "all", topic: null, q: "", days: 30, basis: "seen", unread: false, focus: false, shown: PAGE, hw: null };
 let readSet = new Set();
 try { readSet = new Set(JSON.parse(localStorage.getItem("readIds") || "[]")); } catch (e) {}
 const saveRead = () => { try { localStorage.setItem("readIds", JSON.stringify([...readSet])); } catch (e) {} };
@@ -199,14 +254,24 @@ function haystack(it) {
   return it._h;
 }
 
-function filtered() {
+const normKey = (s) => String(s ?? "").trim().toLowerCase().replace(/[\s\-_\/]+/g, " ");
+
+function hasHotword(it, hw) {
+  if (hw.type === "dev") return (it.devices || []).includes(hw.key);
+  if (hw.type === "term") return (it.terms || []).includes(hw.key);
+  return (it.dev_cands || []).some((c) => normKey(c[0]) === hw.key);
+}
+
+// skipPeriod=true: 期間だけを外した絞り込み(ホットワードで「前の期間」と比べるため)
+function filtered(skipPeriod = false) {
   const toks = tokens();
   return DATA.items.filter((it) => {
+    if (state.hw && !hasHotword(it, state.hw)) return false;
     if (state.focus && !it.focus) return false;
     if (state.region !== "all" && (it.region === "domestic" ? "domestic" : "overseas") !== state.region) return false;
     if (state.kind !== "all" && it.kind !== state.kind) return false;
     if (state.topic && !(it.topics || []).includes(state.topic)) return false;
-    if (daysAgo(basisDate(it)) > state.days) return false;
+    if (!skipPeriod && daysAgo(basisDate(it)) > state.days) return false;
     if (state.unread && readSet.has(it.id)) return false;
     if (toks.length) { const h = haystack(it); if (!toks.every((t) => h.includes(t))) return false; }
     return true;
@@ -272,7 +337,128 @@ function render() {
   }).join("");
   $("list").innerHTML = html || '<div class="empty">該当する記事がありません</div>';
   $("more").hidden = list.length <= state.shown;
+  $("hwrow").hidden = !state.hw;
+  if (state.hw) $("hwchip").textContent = `ホットワード: ${state.hw.label} ×`;
+  renderHot();
 }
+
+// ---------- ホットワード(デバイス名・頻出語) ----------
+const hot = { tab: "dev", cat: "all", sort: "count", n: 12 };
+
+function hotEntries(it, tab) {   // [種別, キー, 表示名, カテゴリ, 補足(メーカー)]
+  if (tab === "dev") {
+    const cats = DATA.device_cats || {};
+    const out = (it.devices || []).map((d) => ["dev", d, d, cats[d] || "その他", ""]);
+    (it.dev_cands || []).forEach((c) => out.push(["cand", normKey(c[0]), c[0], "候補", c[1] || ""]));
+    return out;
+  }
+  return (it.terms || []).map((t) => ["term", t, t, "", ""]);
+}
+
+function computeHot() {
+  const days = state.days, allTime = days >= 3650;
+  const bd = allTime ? 30 : (days <= 90 ? 7 : 30);          // 推移グラフの1目盛り(日)
+  const nb = allTime ? 12 : Math.max(1, Math.ceil(days / bd));
+  const map = new Map();
+  for (const it of filtered(true)) {
+    const a = daysAgo(basisDate(it));
+    const inCur = allTime || a <= days;
+    const inPrev = !allTime && a > days && a <= days * 2;   // 直前の同じ長さの期間
+    if (!inCur && !inPrev) continue;
+    const seen = new Set();
+    for (const [type, key, label, cat, extra] of hotEntries(it, hot.tab)) {
+      const id = type + ":" + key;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      let e = map.get(id);
+      if (!e) { e = { type, key, label, cat, extra, cur: 0, prev: 0, ser: new Array(nb).fill(0) }; map.set(id, e); }
+      if (inCur) {
+        e.cur++;
+        if (a < nb * bd) e.ser[nb - 1 - Math.floor(a / bd)]++;
+      } else e.prev++;
+    }
+  }
+  return { list: [...map.values()], allTime, days, bd, nb };
+}
+
+function spark(ser) {
+  const w = 64, h = 18, max = Math.max(1, ...ser);
+  const step = ser.length > 1 ? w / (ser.length - 1) : w;
+  const pts = ser.map((v, i) => `${(i * step).toFixed(1)},${(h - 1.5 - (v / max) * (h - 3.5)).toFixed(1)}`).join(" ");
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+
+function deltaLabel(e, allTime) {
+  if (allTime) return "";
+  if (e.prev === 0 && e.cur >= 3) return '<span class="hw-d up">NEW</span>';
+  if (e.prev > 0 && e.cur >= 3 && e.cur / e.prev >= 1.5) return `<span class="hw-d up">▲×${(e.cur / e.prev).toFixed(1)}</span>`;
+  if (e.prev > 0 && e.cur >= 3 && e.cur / e.prev <= 0.5) return `<span class="hw-d down">▼×${(e.cur / e.prev).toFixed(1)}</span>`;
+  return `<span class="hw-d">${e.prev ? "前期 " + e.prev : ""}</span>`;
+}
+
+function renderHot() {
+  const body = $("hotbody");
+  if (!DATA.items.some((it) => it.terms || it.devices)) {
+    body.innerHTML = '<div class="empty">ホットワードは、次回の更新(Actionsの実行)のあとから表示されます。</div>';
+    $("hotcats").innerHTML = ""; $("hotnote").textContent = "";
+    return;
+  }
+  const h = computeHot();
+  let list = h.list.filter((e) => e.cur >= (hot.tab === "term" ? 2 : 1));
+  // カテゴリのボタン(デバイスのときだけ)。いま存在するカテゴリだけ出す
+  if (hot.tab === "dev") {
+    const present = new Set(list.map((e) => e.cat));
+    const order = [...(DATA.device_cat_order || []), "候補"].filter((c) => present.has(c));
+    [...present].forEach((c) => { if (!order.includes(c)) order.push(c); });
+    if (hot.cat !== "all" && !present.has(hot.cat)) hot.cat = "all";
+    $("hotcats").innerHTML = ["all", ...order].map((c) =>
+      `<button class="chip ${hot.cat === c ? "on" : ""}" data-c="${esc(c)}">${c === "all" ? "すべて" : esc(c)}</button>`).join("");
+    if (hot.cat !== "all") list = list.filter((e) => e.cat === hot.cat);
+  } else $("hotcats").innerHTML = "";
+  if (hot.sort === "surge") {
+    list = list.filter((e) => e.cur >= (hot.tab === "term" ? 3 : 2));
+    list.sort((a, b) => ((b.cur + 1) / (b.prev + 1)) - ((a.cur + 1) / (a.prev + 1)) || b.cur - a.cur);
+  } else list.sort((a, b) => b.cur - a.cur || b.prev - a.prev || a.label.localeCompare(b.label));
+  const shown = list.slice(0, hot.n);
+  const max = Math.max(1, ...shown.map((e) => e.cur));
+  body.innerHTML = shown.map((e) => {
+    const on = state.hw && state.hw.type === e.type && state.hw.key === e.key;
+    const sub = e.type === "cand" ? `<small>候補・${esc(e.extra || "メーカー不明")}</small>` : (hot.tab === "dev" && hot.cat === "all" ? `<small>${esc(e.cat)}</small>` : "");
+    return `<div class="hw ${e.type === "cand" ? "cand" : ""}">
+      <button class="hw-label ${on ? "on" : ""}" data-type="${e.type}" data-key="${esc(e.key)}" data-label="${esc(e.label)}" title="この語を含む記事に絞り込む">${esc(e.label)}${sub}</button>
+      <div class="hw-bar"><i style="width:${Math.max(3, Math.round((e.cur / max) * 100))}%"></i></div>
+      <span class="hw-n">${e.cur}</span>${deltaLabel(e, h.allTime)}${spark(e.ser)}
+    </div>`;
+  }).join("") + (list.length > hot.n ? `<button class="hotmore" id="hotmore">もっと見る(残り ${list.length - hot.n} 件)</button>` : "");
+  if (!shown.length) body.innerHTML = '<div class="empty">この条件で該当するワードがありません</div>';
+  const unit = h.bd === 7 ? "週" : "か月";
+  $("hotnote").textContent = h.allTime
+    ? `件数 = その語を含む記事の数。推移は直近12か月(1目盛り=1か月)。`
+    : `件数 = 直近${h.days}日にその語を含む記事の数。NEW・▲▼は、その前の${h.days}日との比較(3件以上のもの)。推移は1目盛り=1${unit === "週" ? "週間" : "か月"}。`
+      + (hot.tab === "dev" ? " 「候補」は、抄録の「製品名 (メーカー, 都市, 国)」の表記から自動で拾った未登録の名前です(精度は高くありません)。" : "");
+}
+
+$("hottab").addEventListener("click", (e) => {
+  const t = e.target.dataset.t; if (!t) return;
+  hot.tab = t; hot.n = 12;
+  [...$("hottab").children].forEach((b) => b.classList.toggle("on", b.dataset.t === t));
+  renderHot();
+});
+$("hotsort").addEventListener("click", (e) => {
+  const s = e.target.dataset.s; if (!s) return;
+  hot.sort = s; hot.n = 12;
+  [...$("hotsort").children].forEach((b) => b.classList.toggle("on", b.dataset.s === s));
+  renderHot();
+});
+$("hotcats").addEventListener("click", (e) => { const c = e.target.dataset.c; if (!c) return; hot.cat = c; hot.n = 12; renderHot(); });
+$("hotbody").addEventListener("click", (e) => {
+  if (e.target.id === "hotmore") { hot.n += 12; renderHot(); return; }
+  const b = e.target.closest(".hw-label"); if (!b) return;
+  const { type, key, label } = b.dataset;
+  state.hw = state.hw && state.hw.type === type && state.hw.key === key ? null : { type, key, label };
+  state.shown = PAGE; render();
+});
+$("hwchip").addEventListener("click", () => { state.hw = null; state.shown = PAGE; render(); });
 
 function renderTopics() {
   $("topics").innerHTML = DATA.topics.map((t) =>

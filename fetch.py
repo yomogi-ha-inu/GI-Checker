@@ -12,6 +12,7 @@ GitHub Actions から毎日実行される想定ですが、手元でも `python
 
 import html
 import json
+from collections import Counter
 import os
 import re
 import sys
@@ -240,6 +241,165 @@ ABSTRACT_MAX_CHARS = 1200
 OUTPUT = Path(__file__).with_name("data.json")
 USER_AGENT = "endoscopy-dashboard/1.0 (personal use)"
 
+# ------------------------------------------------------------
+# 7. ホットワード(デバイス・スコープ名と、頻出語)
+# ------------------------------------------------------------
+# 3種類の方法で拾います。どれも「ダッシュボードのホットワード欄」に出ます。
+#  (1) 辞書: 下の DEVICE_DICT に書いた製品名・メーカー名(確実。ただし載せた分だけ)
+#  (2) 型番: オリンパス系のスコープ型番(例: TJF-Q290V, GF-UCT260)を自動で拾う
+#  (3) 候補: 抄録の中で「名前 (メーカー名, 都市, 国)」と書かれている箇所から、辞書にない製品名を自動で拾う
+#      (例: "a 25G ProCore needle (Cook Medical, Bloomington, IN, USA)" → ProCore needle)
+#      (3)は精度が高くないので、画面では「候補」と表示します。良い候補は辞書に足してください。
+#
+# ★辞書の初期値は、代表的な製品だけの出発点です(網羅していません)。
+#   足すときは、「表示名: [この名前でも探す表記, ...]」の形で1行足します。
+#   ・英字は前後が英数字でないときだけ一致。すべて大文字の語(AXIOS など)は大文字小文字を区別します。
+#   ・"Acquire" のように普通の英単語と同じ名前は、"re:" で始めて正規表現にし、前後の語で絞ります。
+DEVICE_DICT = {
+    "スコープ・システム": {
+        "EVIS X1": ["EVIS X1", "EVIS-X1"],
+        "EVIS EXERA III": ["EVIS EXERA III", "EXERA III", "EVIS EXERA 3"],
+        "ELUXEO": ["ELUXEO"],
+        "LASEREO": ["LASEREO"],
+        "EXALT Model D": ["EXALT Model D", "EXALT"],
+        "aScope": ["aScope", "aScope Duodeno"],
+        "G-EYE": ["G-EYE"],
+        "Third Eye Retroscope": ["Third Eye Retroscope"],
+        "Invendoscope": ["Invendoscope"],
+    },
+    "胆道鏡・膵管鏡": {
+        "SpyGlass": ["SpyGlass", "SpyScope", "SpyBite"],
+        "eyeMax": ["eyeMax"],
+        "Polyscope": ["Polyscope"],
+    },
+    "ステント": {
+        "AXIOS": ["AXIOS", "Hot AXIOS", "HotAXIOS"],
+        "Spaxus": ["Spaxus"],
+        "NAGI": ["NAGI"],
+        "Niti-S": ["Niti-S"],
+        "HANAROSTENT": ["HANAROSTENT", "Hanaro stent"],
+        "WallFlex": ["WallFlex"],
+        "Zilver 635": ["Zilver 635", "Zilver"],
+        "Viabil": ["Viabil"],
+    },
+    "穿刺針・生検針": {
+        "ProCore": ["ProCore"],
+        "SharkCore": ["SharkCore"],
+        "EchoTip": ["EchoTip"],
+        "Acquire": [r"re:\bAcquire(?=\s+(?:needle|FNB|\d{2}\s?-?G))"],
+        "Expect": [r"re:\bExpect(?=\s+(?:slimline|needle|FNA|\d{2}\s?-?G))"],
+    },
+    "ナイフ・高周波": {
+        "DualKnife": ["DualKnife", "Dual knife", "Dual-knife"],
+        "IT knife": ["IT knife", "IT-knife", "ITknife"],
+        "FlushKnife": ["FlushKnife", "Flush knife"],
+        "HookKnife": ["HookKnife", "Hook knife"],
+        "Clutch Cutter": ["Clutch Cutter"],
+        "SB knife": ["SB knife", "SB-knife"],
+        "HybridKnife": ["HybridKnife", "Hybrid knife"],
+        "ProKnife": ["ProKnife"],
+    },
+    "クリップ・縫合": {
+        "OTSC": ["OTSC", "over-the-scope clip", "over-the-scope-clip", "over the scope clip"],
+        "Resolution 360": ["Resolution 360", "Resolution360"],
+        "QuickClip": ["QuickClip"],
+        "EZ Clip": ["EZ Clip", "EZ-Clip"],
+        "OverStitch": ["OverStitch"],
+        "X-Tack": ["X-Tack"],
+    },
+    "止血・粘膜下注入・その他処置具": {
+        "Hemospray": ["Hemospray"],
+        "EndoClot": ["EndoClot"],
+        "Nexpowder": ["Nexpowder"],
+        "Eleview": ["Eleview"],
+        "ORISE gel": ["ORISE gel"],
+        "EndoRotor": ["EndoRotor"],
+        "Endocuff": ["Endocuff"],
+    },
+    "カプセル内視鏡": {
+        "PillCam": ["PillCam"],
+        "MiroCam": ["MiroCam"],
+        "OMOM": ["OMOM"],
+        "ENDOCAPSULE": ["ENDOCAPSULE", "EndoCapsule"],
+        "NaviCam": ["NaviCam"],
+        "CapsoCam": ["CapsoCam"],
+    },
+    "AI・CAD": {
+        "GI Genius": ["GI Genius"],
+        "EndoBRAIN": ["EndoBRAIN", "EndoBRAIN-EYE"],
+        "CAD EYE": ["CAD EYE", "CADEYE"],
+        "ENDO-AID": ["ENDO-AID"],
+        "WISE VISION": ["WISE VISION"],
+        "ENDOANGEL": ["ENDOANGEL"],
+        "CADDIE": ["CADDIE"],
+        "CADe": ["CADe"],
+        "CADx": ["CADx"],
+    },
+    "画像強調・観察技術": {
+        "NBI": ["NBI", "narrow band imaging", "narrow-band imaging"],
+        "BLI": ["BLI", "blue laser imaging", "blue light imaging"],
+        "LCI": ["LCI", "linked color imaging"],
+        "TXI": ["TXI", "texture and color enhancement imaging"],
+        "RDI": ["RDI", "red dichromatic imaging"],
+        "i-SCAN": ["i-SCAN", "iSCAN"],
+        "pCLE": ["pCLE", "probe-based confocal laser endomicroscopy", "Cellvizio"],
+        "endocytoscopy": ["endocytoscopy"],
+    },
+    "メーカー": {
+        "Olympus": ["Olympus", "オリンパス"],
+        "Fujifilm": ["Fujifilm", "Fuji Film", "富士フイルム"],
+        "PENTAX Medical": ["Pentax", "PENTAX", "ペンタックス"],
+        "Boston Scientific": ["Boston Scientific", "ボストン・サイエンティフィック"],
+        "Cook Medical": ["Cook Medical", "クックメディカル"],
+        "Medtronic": ["Medtronic", "メドトロニック"],
+        "Micro-Tech": ["Micro-Tech", "MicroTech"],
+        "Taewoong": ["Taewoong"],
+        "M.I.Tech": ["M.I.Tech", "MI Tech"],
+        "Creo Medical": ["Creo Medical"],
+        "Ovesco": ["Ovesco"],
+        "ConMed": ["ConMed", "CONMED"],
+        "US Endoscopy": ["US Endoscopy"],
+        "Ambu": ["Ambu"],
+        "Medi-Globe": ["Medi-Globe"],
+        "Apollo Endosurgery": ["Apollo Endosurgery"],
+        "Erbe": ["Erbe", "ERBE"],
+        "Given Imaging": ["Given Imaging"],
+        "住友ベークライト": ["住友ベークライト"],
+        "センチュリーメディカル": ["センチュリーメディカル"],
+    },
+}
+# 型番の自動検出(オリンパス系スコープなど)。英大文字+ハイフン+数字を含む形だけ拾います。
+DEVICE_MODEL_REGEX = r"\b(?:GIF|CF|PCF|TJF|JF|GF|BF|EG|EC|EB|EUS|CHF)-[A-Z0-9]{0,4}\d{2,4}[A-Z0-9]{0,4}\b"
+MODEL_CATEGORY = "スコープ型番(自動検出)"
+# 「(メーカー名, 都市, 国)」の表記を見つけるための、メーカー名の追加分(辞書の「メーカー」に加えて使う)
+MAKER_EXTRA = ["Hitachi", "Sonoscape", "Aohua", "EndoChoice", "Mauna Kea", "Steris", "Interscope",
+               "Arc Medical", "Smart Medical", "CapsoVision", "AnX Robotics", "Odin Vision", "Cybernet", "NEC"]
+# 製品名の候補から外す語(統計ソフトなどが「名前 (会社, 都市, 国)」の形で書かれるため)
+CAND_EXCLUDE = {"spss", "sas", "stata", "graphpad", "prism", "medcalc", "redcap", "excel", "microsoft", "windows",
+                "statistics", "statistical", "software", "version", "package", "python", "matlab", "rstudio",
+                "ibm", "inc", "ltd", "corp", "table", "figure", "fig", "survey", "questionnaire", "program"}
+
+# 頻出語(英語は単語と2語の組、日本語はカタカナ語)。
+TERMS_MIN_DF = 3          # 記事3件未満にしか出ない語は無視する
+TERMS_PER_ITEM = 40       # 1記事に保存する語の最大数(頻度の高い語を優先)
+DEVICE_CAND_MIN_DF = 2    # 製品名の候補は、記事2件以上に出たものだけ残す
+TERM_STOPWORDS = set("""a an the and or of in on at to for with without by from as is are was were be been being
+this that these those it its their there which who whom whose than then thus also may might can could should would
+will shall not no nor but if while when where after before during between among within into over under about above
+below up down out off per via versus vs using used use uses based compared comparison study studies trial trials
+patients patient group groups case cases series review analysis analyses results result methods method conclusions
+conclusion background objective objectives aim aims purpose introduction discussion data new novel significant
+significantly higher lower rate rates risk outcome outcomes associated association factors factor evaluation
+assessment role current potential efficacy safety effective safe including included include however only both each
+other more most less least many much very well high low early late long short one two three four five six first
+second third mean median years year months month weeks week days day time total overall number whether had has have
+having did does done do performed perform performing undergoing underwent received treated treatment treatments
+procedure procedures technique techniques management clinical retrospective prospective randomized controlled
+multicenter single center centre cohort meta systematic report reports we our their can all any some such
+ci sd se or hr rr iqr auc roc ns na us usa uk""".split())
+TERM_DOMAIN_STOP = set("""endoscopic endoscopy endoscope endoscopes gastrointestinal gi digestive""".split())
+JP_TERM_STOP = {"ニュース", "システム", "データ", "サービス", "プロジェクト", "コース", "センター", "メディカル"}
+
 # ============================================================
 # ここから下は基本さわらなくてOK
 # ============================================================
@@ -289,7 +449,9 @@ _PATTERNS: dict[str, re.Pattern] = {}
 def _pattern(term: str) -> re.Pattern:
     p = _PATTERNS.get(term)
     if p is None:
-        if term.isascii():
+        if term.startswith("re:"):
+            p = re.compile(term[3:])   # "re:" で始まる語は正規表現として扱う(普通の単語と紛れやすい製品名用)
+        elif term.isascii():
             wild = term.endswith("*")
             core = term[:-1] if wild else term
             body = re.escape(core)
@@ -668,12 +830,167 @@ def dedupe(items: list[dict]) -> list[dict]:
     return list(best.values())
 
 
+# ------------------------------------------------------------
+# ホットワード(デバイス名・頻出語)の抽出
+# ------------------------------------------------------------
+DEVICE_CATEGORY: dict[str, str] = {c: cat for cat, ents in DEVICE_DICT.items() for c in ents}
+_MODEL_RE = re.compile(DEVICE_MODEL_REGEX)
+_MAKER_TERMS = [alias for aliases in DEVICE_DICT.get("メーカー", {}).values() for alias in aliases] + MAKER_EXTRA
+_COUNTRY_RE = re.compile(
+    r",\s*(?:[A-Z]{2}\s*,\s*)?(?:USA|U\.S\.A\.|Japan|Germany|UK|United Kingdom|China|Korea|South Korea|"
+    r"Republic of Korea|Taiwan|Ireland|France|Netherlands|Switzerland|Austria|Denmark|Italy|Spain|Canada|"
+    r"Israel|Australia|Singapore|Sweden)\s*$")
+_CAND_RE = re.compile(r"((?:[^\s()]+\s+){0,4}[^\s()]+)\s*\(([^()]{3,90})\)")
+_CONNECT_WORDS = set("a an the and or of in on at to for with without by from as using use used via versus vs "
+                     "after before during following including plus then also".split())
+_GENERIC_NOUNS = {"needle", "stent", "scope", "system", "device", "catheter", "knife", "clip", "forceps", "probe",
+                  "balloon", "generator", "processor", "endoscope", "platform", "kit", "wire", "guidewire",
+                  "basket", "snare", "cap", "capsule", "gel", "sheath", "dilator", "prosthesis"}
+_UNIT_RE = re.compile(r"\d+(?:\.\d+)?-?(?:gauge|g|fr|f|mm|cm|french)", re.I)
+_WORD_RE = re.compile(r"[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*")
+_CHUNK_SPLIT = re.compile(r"[.;:!?()\[\]\n]|,\s|\s[–—-]\s")
+_KATAKANA_RE = re.compile(r"[ァ-ヶー]{3,}")
+
+
+def _norm_name(s: str) -> str:
+    return re.sub(r"[\s\-_/]+", " ", s.strip().lower())
+
+
+def find_devices(text: str) -> list[str]:
+    """辞書と型番パターンで、デバイス名・製品名・メーカー名を拾う(1記事に同じ名前は1回)。"""
+    found: list[str] = []
+    for ents in DEVICE_DICT.values():
+        for canon, aliases in ents.items():
+            if find_terms(text, aliases):
+                found.append(canon)
+    for m in _MODEL_RE.finditer(text):
+        code = m.group(0)
+        DEVICE_CATEGORY.setdefault(code, MODEL_CATEGORY)
+        if code not in found:
+            found.append(code)
+    return found
+
+
+def _name_like(tok: str) -> bool:
+    if not tok or _UNIT_RE.fullmatch(tok):
+        return False
+    return (tok[0].isupper() or any(c.isupper() for c in tok[1:])
+            or (bool(re.search(r"\d", tok)) and bool(re.search(r"[A-Za-z]", tok))))
+
+
+def extract_device_candidates(text: str) -> list[tuple[str, str]]:
+    """「名前 (メーカー, 都市, 国)」の表記から、辞書にない製品名の候補を拾う。(名前, メーカー) のリスト。"""
+    out: list[tuple[str, str]] = []
+    seen = set()
+    for m in _CAND_RE.finditer(text or ""):
+        pre, inside = m.group(1), m.group(2)
+        mk = find_terms(inside, _MAKER_TERMS)
+        if mk:
+            maker = mk[0]
+        elif _COUNTRY_RE.search(inside):
+            maker = inside.split(";")[-1].split(",")[0].strip()[:30]
+        else:
+            continue
+        picked: list[str] = []
+        for t in reversed(pre.split()):
+            t0 = t.strip(",.;:")
+            if not t0 or t0.lower() in _CONNECT_WORDS:
+                break
+            if t0.lower() in _GENERIC_NOUNS or _name_like(t0):
+                picked.append(t0)
+            else:
+                break
+        picked.reverse()
+        name = " ".join(picked) if any(_name_like(t) for t in picked) else ""
+        if not name and ";" in inside:   # 例: "a duodenoscope (TJF-Q180V; Olympus, Tokyo, Japan)" → 型番を名前にする
+            seg = inside.split(";")[0].strip()
+            if re.search(r"\d", seg) and re.search(r"[A-Za-z]", seg) and len(seg) <= 24:
+                name = seg
+        name = name.strip()
+        low = [t.lower() for t in name.replace("-", " ").split()]
+        if (len(name) < 2 or len(name) > 40 or re.fullmatch(r"[\d.\s%-]+", name)
+                or any(t in CAND_EXCLUDE for t in low) or find_devices(name)):
+            continue
+        key = _norm_name(name)
+        if key not in seen:
+            seen.add(key)
+            out.append((name, maker))
+    return out
+
+
+def strip_maker_parens(text: str) -> str:
+    """「(メーカー名, 都市, 国)」の括弧を取り除く(都市名や州の略称が頻出語に混ざらないように)。"""
+    def repl(m: re.Match) -> str:
+        inside = m.group(1)
+        return " " if (find_terms(inside, _MAKER_TERMS) or _COUNTRY_RE.search(inside)) else m.group(0)
+    return re.sub(r"\(([^()]{3,90})\)", repl, text or "")
+
+
+def extract_terms(text: str) -> set[str]:
+    """頻出語の候補(英語の単語と2語の組、日本語のカタカナ語)。1記事に同じ語は1回。"""
+    terms: set[str] = set()
+    text = strip_maker_parens(text)
+    for chunk in _CHUNK_SPLIT.split(text):
+        seq: list[tuple[str, bool, bool] | None] = []
+        for w in _WORD_RE.findall(chunk):
+            parts = w.split("-")
+            if any(len(p) >= 2 and p.isupper() for p in parts) or re.search(r"[a-z][A-Z]", w):
+                term = w                      # EUS, EUS-BD, SpyGlass など(大文字を残す)
+            else:
+                term = w.lower()
+                if len(term) > 4 and term.endswith("ies"):
+                    term = term[:-3] + "y"
+                elif len(term) > 3 and term.endswith("s") and not term.endswith(("ss", "us", "is")):
+                    term = term[:-1]
+            low = term.lower()
+            if low in TERM_STOPWORDS or (len(term) < 3 and not term.isupper()) or len(term) < 2:
+                seq.append(None)
+                continue
+            domain = low in TERM_DOMAIN_STOP
+            seq.append((term, not domain, True))
+        for i, s in enumerate(seq):
+            if s and s[1]:
+                terms.add(s[0])
+            if s and i + 1 < len(seq) and seq[i + 1] and (s[1] or seq[i + 1][1]):
+                terms.add(f"{s[0]} {seq[i + 1][0]}")
+    for kw in _KATAKANA_RE.findall(text or ""):
+        if kw not in JP_TERM_STOP:
+            terms.add(kw)
+    return terms
+
+
 def enrich(v: dict) -> None:
-    if v.get("abstract_pruned"):
-        return   # 抄録を整理済みの古い記事は、これまでの判定をそのまま使う
+    pruned = bool(v.get("abstract_pruned"))   # 抄録を整理済みの古い記事は、判定済みの内容をそのまま使う
     ab = v.get("abstract", "")
-    v["topics"] = tag_topics(v["title"], ab)
-    v["focus"], v["focus_reason"] = classify_focus(v["title"], ab)
+    if not pruned:
+        v["topics"] = tag_topics(v["title"], ab)
+        v["focus"], v["focus_reason"] = classify_focus(v["title"], ab)
+    if not pruned or "devices" not in v:
+        text = f"{v['title']}. {ab}"
+        v["devices"] = find_devices(text)
+        v["_cands"] = extract_device_candidates(text)   # 以下の2つは集計用の一時データ(finalize_hotwordsで消す)
+        v["_tset"] = extract_terms(text)
+
+
+def finalize_hotwords(items: list[dict]) -> None:
+    """全記事を見て、少数の記事にしか出ない語・候補を落とし、各記事の terms / dev_cands を確定する。"""
+    df: Counter = Counter()
+    cdf: Counter = Counter()
+    for v in items:
+        for t in v.get("_tset", ()):
+            df[t] += 1
+        for key in {_norm_name(n) for n, _ in v.get("_cands", ())}:
+            cdf[key] += 1
+    for v in items:
+        if "_tset" in v:
+            ts = [t for t in v.pop("_tset") if df[t] >= TERMS_MIN_DF]
+            ts.sort(key=lambda t: (-df[t], t))
+            v["terms"] = ts[:TERMS_PER_ITEM]
+        if "_cands" in v:
+            v["dev_cands"] = [[n, m] for n, m in v.pop("_cands") if cdf[_norm_name(n)] >= DEVICE_CAND_MIN_DF]
+        v.setdefault("terms", [])
+        v.setdefault("dev_cands", [])
+        v.setdefault("devices", [])
 
 
 def main() -> None:
@@ -736,6 +1053,7 @@ def main() -> None:
     # 設定を変えたときに過去の記事にも反映されるよう、毎回テーマと重点を付け直す
     for v in items:
         enrich(v)
+    finalize_hotwords(items)   # 抄録を消す前に、デバイス名と頻出語を抽出・確定する
 
     # ファイルを軽くするため、古い記事の抄録だけ消す
     prune_cut = (NOW - timedelta(days=ABSTRACT_KEEP_DAYS)).strftime("%Y-%m-%d")
@@ -759,7 +1077,11 @@ def main() -> None:
         "source_stats": stats,
         "undated_items": bad,
     }
-    out ={"updated": NOW.strftime("%Y-%m-%d %H:%M"), "meta": meta, "topics": list(TOPICS.keys()), "items": items}
+    used = {d for v in items for d in v.get("devices", [])}
+    device_cats = {d: DEVICE_CATEGORY.get(d, MODEL_CATEGORY) for d in sorted(used)}
+    out = {"updated": NOW.strftime("%Y-%m-%d %H:%M"), "meta": meta, "topics": list(TOPICS.keys()),
+           "device_cats": device_cats, "device_cat_order": list(DEVICE_DICT.keys()) + [MODEL_CATEGORY],
+           "items": items}
     OUTPUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
     print("--- ソースごとの取得件数(0や-1のソースは設定の見直し対象) ---")
