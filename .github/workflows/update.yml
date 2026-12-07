@@ -56,4 +56,9 @@ jobs:
           if [ -f network.json ]; then git add network.json; fi
           if [ -d network_data ]; then git add network_data; fi
           git diff --cached --quiet || git commit -m "update data"
-          git push
+          # 実行中にほかの更新(手動の編集など)が入っていても大丈夫なように、最新を取り込んでから送る
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
