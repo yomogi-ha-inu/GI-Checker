@@ -7,7 +7,11 @@ on:
   workflow_dispatch:   # 手動で「Run workflow」を押して実行できるようにする
 
 permissions:
-  contents: write      # data.json などを自動で保存(コミット)するために必要
+  contents: write      # data.json・network.json などを自動で保存(コミット)するために必要
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -33,6 +37,14 @@ jobs:
           MAIL_TO: ${{ secrets.MAIL_TO }}
         run: python notify.py
 
+      # 研究者ネットワーク用のデータ。失敗しても、ほかの更新は止めない
+      - name: 研究者ネットワークを更新
+        continue-on-error: true
+        timeout-minutes: 40
+        env:
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+        run: python network.py
+
       # 通知が失敗した日でも、ダッシュボードのデータは保存する
       - name: data.json と通知済みの記録を保存
         if: always()
@@ -41,5 +53,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data.json
           if [ -f notified.json ]; then git add notified.json; fi
+          if [ -f network.json ]; then git add network.json; fi
+          if [ -d network_data ]; then git add network_data; fi
           git diff --cached --quiet || git commit -m "update data"
           git push
