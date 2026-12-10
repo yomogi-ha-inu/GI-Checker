@@ -69,6 +69,11 @@
   .item { background: var(--card); border: 1px solid var(--line); border-radius: 4px;
           padding: 14px 18px 12px; margin-bottom: 12px; box-shadow: var(--shadow);
           border-left: 3px solid var(--line); }
+  .item { display: flex; gap: 14px; }
+  .ico { flex: none; width: 30px; display: flex; flex-direction: column; gap: 6px; padding-top: 2px; color: var(--accent); }
+  .ico span { display: block; line-height: 0; }
+  .ico span.g { opacity: .35; }
+  .ibody { flex: 1; min-width: 0; }
   .item.paper { border-left-color: var(--paper); }
   .item.news  { border-left-color: var(--news); }
   .item.read { opacity: .5; }
@@ -136,7 +141,7 @@
   .more { display: block; margin: 22px auto; padding: 8px 32px; border-radius: 999px; border: 1px solid var(--line);
           background: transparent; color: var(--text); cursor: pointer; font-family: inherit; font-weight: 500; letter-spacing: .1em; }
   .more:hover { background: var(--card); }
-  @media (max-width: 520px) { h1 { font-size: 22px; } .item { padding: 12px 14px 10px; } }
+  @media (max-width: 520px) { h1 { font-size: 22px; } .item { padding: 12px 14px 10px; gap: 10px; } .ico { width: 24px; } .ico svg { width: 22px; height: 22px; } }
 </style>
 </head>
 <body>
@@ -145,6 +150,7 @@
     <nav class="nav" aria-label="ページ切り替え">
       <a href="index.html" class="on">論文・ニュース</a>
       <a href="network.html">GI Research Network / KOL Mapping</a>
+      <a href="https://yomogi-ha-inu.github.io/GI-Insurance-Database/">GI Insurance Database ↗</a>
     </nav>
     <div class="eyebrow">Gastrointestinal Endoscopy Watch</div>
     <h1>GI-Checker</h1>
@@ -297,6 +303,48 @@ function snippet(it, toks) {
   return `<div class="snip">${it.kind === "paper" ? "抄録" : "概要"}: ${s > 0 ? "…" : ""}${body}${e < ab.length ? "…" : ""}</div>`;
 }
 
+// 記事のアイコン(32x32のSVG)。テーマ(topics)から選びます。足す・変えるときは ICONS と ICON_RULES を編集
+const S = (b) => `<svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+const F = 'fill="currentColor" fill-opacity=".18"';
+const ICONS = {
+  stomach: { label: "食道・胃(上部消化管)", svg: S(
+    `<path ${F} d="M12 3h4v6c0 2 2 3.5 5.5 4 4 .6 6.5 3.6 6.5 7.6 0 4.6-3.7 7.4-8.6 7.4-5.6 0-10.4-3.8-10.4-9.7 0-2.8.8-4.6 2-6 .8-1 1-1.8 1-3.4z"/><path d="M12 3v6M16 3v6M24.5 13c1.8-.2 3.5-1.5 3.5-3.5"/><path d="M13 14.5c2 .5 4 2 4.5 4.5"/>`) },
+  colon: { label: "大腸(下部消化管)", svg: S(
+    `<path stroke-width="3.2" d="M7 18V9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v13.5a3 3 0 0 1-3 3 3 3 0 0 1-3-3"/><path stroke-width="3.2" d="M7 18c0 3.5 4 3 4 6 0 2-1.5 2.5-3 2.5"/>`) },
+  small: { label: "小腸・カプセル内視鏡", svg: S(
+    `<path stroke-width="3" d="M6 7h17a3.5 3.5 0 0 1 0 7H10a3.5 3.5 0 0 0 0 7h12a3.5 3.5 0 0 1 0 7H9"/>`) },
+  bilepanc: { label: "胆嚢・膵臓(胆膵・ERCP)", svg: S(
+    `<path ${F} d="M10 3c3 0 4.2 2 4.2 4.2 0 2.8-1.4 4.6-4.2 6.6C7.2 11.8 5.8 10 5.8 7.2 5.8 5 7 3 10 3z"/><path d="M12.5 13l3.5 4"/><path ${F} d="M3 25c3-3.2 8-4.3 12.5-3.3 4 .9 7-1.2 10.5-4 1.8-1.4 3.5.6 2.8 2.6-1.8 5-7.8 8-14 8-4.8 0-8.5-.3-11.8-3.300z"/>`) },
+  eus: { label: "EUS(超音波内視鏡)", svg: S(
+    `<rect ${F} x="13" y="2.5" width="6" height="6" rx="2"/><path d="M16 8.500v1.5"/><path d="M16 11 5 27M16 11l11 16"/><path d="M5 27a15 15 0 0 0 22 0"/><path d="M9.5 21a9.5 9.5 0 0 0 13 0"/><path d="M12.8 16a4.5 4.5 0 0 0 6.4 0"/>`) },
+  fna: { label: "Interventional EUS(穿刺・ドレナージ)", svg: S(
+    `<circle ${F} cx="8" cy="24" r="5" stroke-dasharray="2 2.5"/><path d="M10.5 21.5 21 11"/><path d="M8.5 23.500l2-2"/><path stroke-width="3.2" d="M22 10l4-4"/><path d="M24 4l4 4"/><path d="M19.5 12.500l2 2"/>`) },
+  duct: { label: "胆道鏡(Cholangioscopy)", svg: S(
+    `<path stroke-width="2.6" d="M16 29V17M16 17 8 8M16 17l8-9M8 8V3M24 8V3"/><circle ${F} cx="16" cy="14" r="4.5"/><circle cx="16" cy="14" r="1.5"/>`) },
+  lung: { label: "気管支鏡", svg: S(
+    `<path d="M16 3v11M16 14l-5 5M16 14l5 5"/><path ${F} d="M13 11c-4-1-8 3-8.5 9-.3 4 1 6.5 4 6.5 2.5 0 3.5-2 3.5-4.5z"/><path ${F} d="M19 11c4-1 8 3 8.5 9 .3 4-1 6.5-4 6.5-2.5 0-3.5-2-3.5-4.5z"/>`) },
+  scope: { label: "内視鏡(一般)", svg: S(
+    `<rect ${F} x="3" y="4" width="8" height="9" rx="2"/><path d="M11 8h2.500a3 3 0 0 1 3 3v9a4 4 0 0 0 4 4h4"/><circle cx="26.5" cy="24" r="2.2"/>`) },
+};
+
+// どのテーマのとき、どのアイコンにするか(上にあるものほど優先。最大2つまで表示)
+const ICON_RULES = [
+  ["Interventional EUS", "fna"],
+  ["Cholangioscopy", "duct"],
+  ["EUS", "eus"],
+  ["胆膵・ERCP", "bilepanc"],
+  ["カプセル・小腸", "small"],
+  ["大腸", "colon"],
+  ["食道・胃", "stomach"],
+  ["気管支鏡", "lung"],
+];
+function iconsFor(it) {
+  const tp = it.topics || [], out = [];
+  for (const [topic, key] of ICON_RULES) if (tp.includes(topic) && !out.includes(key)) out.push(key);
+  return (out.length ? out : ["scope"]).slice(0, 2);
+}
+const iconHtml = (it) => `<div class="ico">${iconsFor(it).map((k) => `<span class="${k === "scope" ? "g" : ""}" title="${ICONS[k].label}">${ICONS[k].svg}</span>`).join("")}</div>`;
+
 function render() {
   const list = filtered();
   const toks = tokens();
@@ -318,7 +366,7 @@ function render() {
     const isNew = seenOf(it) && daysAgo(seenOf(it)) <= 1;
     const badge = it.kind === "paper" ? "論文" : (CAT[it.category] || "ニュース");
     const abLabel = it.kind === "paper" ? "抄録" : "概要";
-    return `${head}<div class="item ${it.kind} ${isRead ? "read" : ""}" data-id="${esc(it.id)}">
+    return `${head}<div class="item ${it.kind} ${isRead ? "read" : ""}" data-id="${esc(it.id)}">${iconHtml(it)}<div class="ibody">
       <a class="title" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>
       <div class="meta">
         <span class="kind ${it.kind}">${esc(badge)}</span>
@@ -333,7 +381,7 @@ function render() {
       </div>
       ${snippet(it, toks)}
       ${it.abstract ? `<details class="abs"><summary>${abLabel}を見る</summary><p>${esc(it.abstract)}</p></details>` : ""}
-    </div>`;
+    </div></div>`;
   }).join("");
   $("list").innerHTML = html || '<div class="empty">該当する記事がありません</div>';
   $("more").hidden = list.length <= state.shown;

@@ -104,7 +104,7 @@ def build_message(targets: list[dict], rest: int, sender: str, to: str) -> Email
         foot_html += f'<p><a href="{html.escape(url)}" style="color:#5f7a8c">ダッシュボードを開く</a></p>'
 
     msg = EmailMessage()
-    msg["Subject"] = f"【内視鏡ウォッチ】ERCP・EUS・胆道鏡 新着 {len(targets)} 件({today})"
+    msg["Subject"] = f"【GI-Checker】ERCP・EUS・胆道鏡 新着 {len(targets)} 件({today})"
     msg["From"] = sender
     msg["To"] = to
     msg.set_content(
@@ -114,7 +114,7 @@ def build_message(targets: list[dict], rest: int, sender: str, to: str) -> Email
     msg.add_alternative(
         '<div style="max-width:640px;margin:0 auto;padding:20px;background:#f5f3ec;color:#707c74;'
         "font-family:'Yu Gothic Medium','游ゴシック Medium','Yu Gothic','Hiragino Sans',Meiryo,sans-serif\">"
-        '<div style="font-size:11px;letter-spacing:.3em;color:#8a948d">GASTROINTESTINAL ENDOSCOPY WATCH</div>'
+        '<div style="font-size:11px;letter-spacing:.3em;color:#8a948d">GI-CHECKER</div>'
         '<h2 style="color:#4d5650;font-size:19px;letter-spacing:.1em;margin:6px 0 4px">ERCP・EUS・胆道鏡 新着</h2>'
         '<div style="color:#8a948d;font-size:12px;margin-bottom:20px">抄録は冒頭の抜粋(原文)です</div>'
         + "".join(rows) + f'<div style="font-size:13px">{foot_html}</div></div>',
