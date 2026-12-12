@@ -63,6 +63,7 @@
   svg#svg.panning { cursor: grabbing; }
   .legend { position: absolute; left: 10px; bottom: 8px; background: color-mix(in srgb, var(--card) 88%, transparent); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; font-size: 11.5px; line-height: 1.7; color: var(--sub); max-width: 330px; }
   .legend i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+  .legend { max-height: 52%; overflow: auto; }
   .legend .ln { width: 26px; height: 0; border-top: 2.5px solid var(--accent); }
   .legend .ln.dash { border-top: 2px dashed var(--news); }
   .legend .ln.dot { border-top: 1.5px dotted var(--sub); }
@@ -81,6 +82,13 @@
   .ln-top { stroke: var(--vermilion); stroke-dasharray: 1.5 4; stroke-linecap: round; opacity: .55; }
   .hit { stroke: transparent; stroke-width: 11px; cursor: pointer; fill: none; }
   .nd circle, .nd rect, .nd path { cursor: pointer; stroke-linejoin: round; }
+  .trend { width: 100%; height: auto; display: block; margin: 4px 0 2px; }
+  .trend .bar { fill: var(--paper); } .trend .bar.tr { fill: var(--vermilion); }
+  .trend text { font-size: 9.5px; fill: var(--sub); }
+  .tbar { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 1px 0; }
+  .tbar i { display: block; height: 7px; background: var(--paper); border-radius: 1px; min-width: 2px; }
+  .tbar span:first-child { width: 6.5em; flex: none; }
+  .legend .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
   .nd text { font-size: 11px; fill: var(--title); paint-order: stroke; stroke: var(--card); stroke-width: 3px; pointer-events: none; display: none; letter-spacing: .02em; }
   .nd.lab text, .nd.sel text, .nd.nb text { display: block; }
   .dim { opacity: .13; }
@@ -123,11 +131,11 @@
   <details class="scope" open>
     <summary>この図について(必ずお読みください)</summary>
     <ul>
-      <li><b>出典と範囲</b>: PubMedに掲載された論文の、著者・所属・ORCID(いずれも公開情報)だけから作っています。人物どうしの関係は、公開された学術活動(共著など)の範囲に限っています。</li>
-      <li><b>確認済みと推定</b>: 実線は<b>確認済み</b>(共著論文が公開記録で確認でき、両端の研究者の同定も確実なもの)。破線・点線は<b>推定</b>(同定の信頼度が「中」の研究者を含む共著、および所属・技術テーマによる関係)です。</li>
+      <li><b>出典と範囲</b>: PubMedに掲載された論文の著者・所属・ORCIDと、ClinicalTrials.govに登録された臨床試験の研究責任者・担当医師(いずれも公開情報)だけから作っています。人物どうしの関係は、公開された学術活動(共著・同じ試験への参加)の範囲に限っています。</li>
+      <li><b>確認済みと推定</b>: 実線は<b>確認済み</b>(共著論文や同じ臨床試験が公開記録で確認でき、両端の研究者の同定も確実なもの)。破線・点線は<b>推定</b>(同定の信頼度が「中」の研究者を含む共著、および所属・技術テーマによる関係)です。</li>
       <li><b>同姓同名について</b>: 別人を同一人物にしてしまわないよう、根拠が足りないものは<b>別の研究者として分けて</b>表示します。そのため、同じ人が複数のノードに分かれ、論文数が実際より少なく見えることがあります。</li>
       <li><b>研究者の信頼度</b>: 確認済み(ORCID)=ORCIDが一致 / 高=名・所属・共著者の3種類の根拠が重なる / 中=2種類の根拠で統合(別人が混ざる可能性あり)。</li>
-      <li><b>数値の意味</b>: 論文数・共著者数・媒介中心性は、取得できたPubMed収載論文の範囲での量的な指標です。研究の質や影響力の評価ではありません。期間内の論文が少ない研究者は図の対象外です。</li>
+      <li><b>数値の意味</b>: 論文数・共著者数・媒介中心性は、取得できたPubMed収載論文・登録試験の範囲での量的な指標です。研究の質や影響力の評価ではありません。期間内の論文が少ない研究者は図の対象外です。</li>
       <li>すべての研究者・関係は、クリックすると根拠となる論文(PubMed)を確認できます。組織内で利用する場合は、所属先の個人情報・コンプライアンスの規程を確認してください。</li>
     </ul>
   </details>
@@ -154,6 +162,8 @@
       <span class="rng">線の最小共著数 <input type="range" id="minw" min="1" max="6" step="1" value="1"><output id="minwout">1</output></span>
     </div>
     <div class="row">
+      <label class="lbl">色分け</label>
+      <span class="seg" id="colorBy"><button data-c="none" class="on">なし</button><button data-c="inst">主な所属施設</button></span>
       <label class="chk"><input type="checkbox" id="showInst">施設ノードを表示(所属・推定)</label>
       <label class="chk"><input type="checkbox" id="showTopic">技術テーマノードを表示(推定)</label>
       <label class="chk"><input type="checkbox" id="incMid" checked>同定の信頼度が「中」の研究者を含める</label>
@@ -183,7 +193,7 @@ const W = 1000, H = 640;
 const CAND_MAX = 600;
 
 let NET = null, NP = 0, NT = 0, NAMES = [];
-const state = { months: 36, topics: new Set(), metric: "papers", n: 100, minW: 1, showInst: false, showTopic: false, incMid: true, focus: null, sel: null };
+const state = { months: 36, topics: new Set(), metric: "papers", n: 100, minW: 1, showInst: false, showTopic: false, incMid: true, colorBy: "none", focus: null, sel: null };
 let model = null, scanned = null, view = { k: 1, x: 0, y: 0 };
 
 // ---------- 信頼度 ----------
@@ -338,6 +348,7 @@ function buildModel() {
       }
     });
   }
+  assignColors(nodes);
   layout(nodes, links);
   const byRank = nodes.filter((n) => n.kind === "p").sort((a, b) => b.r - a.r);
   byRank.slice(0, 28).forEach((n) => { n.lab = true; });
@@ -345,6 +356,27 @@ function buildModel() {
   return { nodes, links, ranked: byRank, nrec: sc.nrec };
 }
 
+const PALETTE = ["#5f7a8c", "#c2593f", "#8d7a58", "#6b8f71", "#8e6c8a", "#b0873f", "#4f8a8b", "#a05a6d"];
+function assignColors(nodes) {
+  model_legend = [];
+  if (state.colorBy !== "inst") return;
+  const P = NET.people, cnt = new Map();
+  nodes.filter((n) => n.kind === "p").forEach((n) => { const i = P[n.id].i[0]; if (i) cnt.set(i[0], (cnt.get(i[0]) || 0) + 1); });
+  const top = [...cnt].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, PALETTE.length);
+  const col = new Map(top.map(([ii], k) => [ii, PALETTE[k]]));
+  top.forEach(([ii, c], k) => model_legend.push({ name: NET.insts[ii], col: PALETTE[k], count: c }));
+  nodes.forEach((n) => { if (n.kind === "p") { const i = P[n.id].i[0]; n.col = i && col.get(i[0]) || "#9aa39d"; } });
+  model_legend.push({ name: "その他・所属不明", col: "#9aa39d", count: nodes.filter((n) => n.kind === "p" && n.col === "#9aa39d").length });
+}
+let model_legend = [];
+function renderLegend() {
+  const base = `<div><i class="ln"></i>共著(確認済み) <i class="ln dash" style="margin-left:6px"></i>共著(推定)</div>
+    <div><i class="ln dot"></i>所属・テーマ(推定) <i class="sq" style="margin-left:6px"></i>施設 <i class="dm" style="margin-left:6px"></i>テーマ</div>
+    <div><i class="cir"></i>研究者(太い輪=ORCID確認 / 細い輪=高) <i class="cir d" style="margin-left:6px"></i>中(破線の輪)</div>`;
+  const col = state.colorBy === "inst" && model_legend.length
+    ? `<div style="margin-top:3px;border-top:1px solid var(--line);padding-top:3px">色=主な所属(推定)</div>` + model_legend.map((l) => `<div><span class="sw" style="background:${l.col}"></span>${esc(l.name)} <span style="opacity:.7">${l.count}人</span></div>`).join("") : "";
+  $("legend").innerHTML = base + col;
+}
 function mulberry32(a) { return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
 function layout(nodes, links) {
@@ -409,7 +441,7 @@ function draw() {
     let shape;
     if (n.kind === "p") {
       const rs = ringStyle(n.lv);
-      shape = S("circle", { r: n.r, fill: n.lv === "medium" ? "color-mix(in srgb, var(--paper) 55%, var(--card))" : "var(--paper)", stroke: "var(--title)", "stroke-width": rs.sw, "stroke-dasharray": rs.da }, grp);
+      shape = S("circle", { r: n.r, fill: n.col ? (n.lv === "medium" ? `color-mix(in srgb, ${n.col} 60%, var(--card))` : n.col) : n.lv === "medium" ? "color-mix(in srgb, var(--paper) 55%, var(--card))" : "var(--paper)", stroke: "var(--title)", "stroke-width": rs.sw, "stroke-dasharray": rs.da }, grp);
     } else if (n.kind === "i") shape = S("rect", { x: -n.r, y: -n.r, width: 2 * n.r, height: 2 * n.r, fill: "var(--news)", stroke: "var(--card)", "stroke-width": 1.5 }, grp);
     else shape = S("path", { d: `M0,${-n.r - 3} L${n.r + 3},0 L0,${n.r + 3} L${-n.r - 3},0 Z`, fill: "var(--vermilion)", stroke: "var(--card)", "stroke-width": 1.5 }, grp);
     const t = S("text", { x: n.r + 4, y: 4 }, grp); t.textContent = n.name;
@@ -420,6 +452,7 @@ function draw() {
   });
   applyView();
   markSelection();
+  renderLegend();
   const np = nodes.filter((n) => n.kind === "p").length, nc = links.filter((l) => l.kind === "co").length;
   $("stats").textContent = `表示 ${np} 人 / 共著の線 ${nc} 本 / 期間・領域に該当する論文 ${model.nrec.toLocaleString()} 件` + (state.focus != null ? " / 中心の研究者と共著関係にある人を表示" : ` / 論文数の上位${CAND_MAX}人から、指標の上位を表示`);
 }
@@ -530,6 +563,29 @@ function recordsFor(pids, limit) {
 }
 function peopleBtn(p, w) { return `<li><button class="link-btn" data-pick="${p}">${esc(NET.people[p].n)}</button> <span class="j">共著${w}件 / ${lvInfo(NET.people[p]).label}</span></li>`; }
 
+function trendHtml(pid) {
+  const byYear = new Map(), byTopic = new Array(NT).fill(0), trialYear = new Map();
+  let n = 0, nt = 0;
+  for (const r of NET.records) {
+    if (!r[3].includes(pid)) continue;
+    n++; const y = Math.floor(r[1] / 100);
+    byYear.set(y, (byYear.get(y) || 0) + 1);
+    if (r[4] === 1) { nt++; trialYear.set(y, (trialYear.get(y) || 0) + 1); }
+    for (let b = 0; b < NT; b++) if (r[2] & (1 << b)) byTopic[b]++;
+  }
+  if (!n) return '<div class="note">該当なし</div>';
+  const y1 = new Date().getFullYear(), ys = []; for (let y = y1 - 7; y <= y1; y++) ys.push(y);
+  const mx = Math.max(1, ...ys.map((y) => byYear.get(y) || 0)), bw = 30;
+  const bars = ys.map((y, i) => { const v = byYear.get(y) || 0, t = trialYear.get(y) || 0, h = (v / mx) * 56;
+    return `<rect class="bar" x="${i * bw + 4}" y="${66 - h}" width="${bw - 8}" height="${h}"><title>${y}年 ${v}件</title></rect>`
+      + (t ? `<rect class="bar tr" x="${i * bw + 4}" y="${66 - (t / mx) * 56}" width="${bw - 8}" height="${(t / mx) * 56}"><title>${y}年 臨床試験 ${t}件</title></rect>` : "")
+      + `<text x="${i * bw + bw / 2}" y="78" text-anchor="middle">${String(y).slice(2)}</text>` + (v ? `<text x="${i * bw + bw / 2}" y="${62 - h}" text-anchor="middle">${v}</text>` : ""); }).join("");
+  const tm = Math.max(1, ...byTopic);
+  const tb = NET.meta.topics.map((t, b) => byTopic[b] ? `<div class="tbar"><span>${esc(t)}</span><i style="width:${Math.round(110 * byTopic[b] / tm)}px"></i><span>${byTopic[b]}</span></div>` : "").join("");
+  return `<svg class="trend" viewBox="0 0 ${ys.length * bw + 8} 84" role="img" aria-label="年ごとの論文数">${bars}</svg>`
+    + `<div class="note">直近${ys.length}年。青=論文など${nt ? "、赤=臨床試験(ClinicalTrials.gov)" : ""}。</div>`
+    + `<div class="note" style="margin-top:6px">技術領域の内訳(重複あり)</div>${tb || '<div class="note">分類なし</div>'}`;
+}
 function renderPanel() {
   const el = $("panel"), s = state.sel, P = NET.people;
   if (!s || !model) {
@@ -553,6 +609,7 @@ function renderPanel() {
       <h3>数値(現在の期間・領域)</h3>
       <div class="kv">論文 ${scanned.cnt[s.id]} 本 / 共著者 ${neighborsOf(s.id).size} 人 / 取得期間全体で ${p.np} 本</div>
       <button class="btn" data-ego="${s.id}">この研究者を中心に表示</button>
+      <h3>論文数の推移(全期間・年ごと)</h3>${trendHtml(s.id)}
       <h3>主な共著者</h3><ul>${nbs.map(([q, w]) => peopleBtn(q, w)).join("") || "<li>なし</li>"}</ul>
       <h3>根拠となる論文(新しい順)</h3><ol class="papers">${paperItems(recIdx) || "<li>該当なし</li>"}</ol>
       <div class="note">タイトルは、取得済みの月別データから読み込んでいます。</div>`;
@@ -641,6 +698,7 @@ function initControls() {
   $("n").addEventListener("change", () => { view = { k: 1, x: 0, y: 0 }; refresh(false); });
   $("minw").addEventListener("input", (e) => { state.minW = +e.target.value; $("minwout").textContent = state.minW; });
   $("minw").addEventListener("change", () => { view = { k: 1, x: 0, y: 0 }; refresh(false); });
+  $("colorBy").addEventListener("click", (e) => { const c = e.target.dataset.c; if (!c) return; state.colorBy = c; [...$("colorBy").children].forEach((b) => b.classList.toggle("on", b === e.target)); refresh(false); });
   $("showInst").addEventListener("change", (e) => { state.showInst = e.target.checked; refresh(false); });
   $("showTopic").addEventListener("change", (e) => { state.showTopic = e.target.checked; refresh(false); });
   $("incMid").addEventListener("change", (e) => { state.incMid = e.target.checked; view = { k: 1, x: 0, y: 0 }; refresh(false); });
@@ -652,9 +710,6 @@ function initControls() {
     [...tb.children].forEach((b) => b.classList.toggle("on", b.dataset.t === "all" ? state.topics.size === 0 : state.topics.has(+b.dataset.t)));
     view = { k: 1, x: 0, y: 0 }; refresh(true);
   });
-  $("legend").innerHTML = `<div><i class="ln"></i>共著(確認済み) <i class="ln dash" style="margin-left:6px"></i>共著(推定)</div>
-    <div><i class="ln dot"></i>所属・テーマ(推定) <i class="sq" style="margin-left:6px"></i>施設 <i class="dm" style="margin-left:6px"></i>テーマ</div>
-    <div><i class="cir"></i>研究者(太い輪=ORCID確認 / 細い輪=高) <i class="cir d" style="margin-left:6px"></i>中(破線の輪)</div>`;
   initPan();
 }
 

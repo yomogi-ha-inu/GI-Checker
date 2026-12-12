@@ -110,6 +110,8 @@ STAGE3_MAX_CLUSTERS = 60    # 同じ名前(姓+名の頭文字)の候補がこ�
 SOURCE_INFO = {
     "pubmed": {"label": "PubMed", "url": "https://pubmed.ncbi.nlm.nih.gov/{id}/",
                "shard": "network_data/pubmed/{ym}.json"},
+    "clinicaltrials": {"label": "ClinicalTrials.gov", "url": "https://clinicaltrials.gov/study/{id}",
+                       "shard": "network_data/clinicaltrials/{ym}.json"},
 }
 RECORD_TYPES = ["paper", "trial", "session"]   # 論文(共著) / 臨床試験(同一研究) / 学会セッション(同一セッション)
 JST = timezone(timedelta(hours=9))
@@ -482,18 +484,174 @@ class PubMedSource(Source):
 
 
 # ---- 追加予定のデータソース(ひな形) -----------------------------
-class ClinicalTrialsSource(Source):
-    """ClinicalTrials.gov(研究責任者・共同研究者・研究施設)。まだ実装していません。
+# ---- ClinicalTrials.gov ------------------------------------
+# 取得の設定(検索語は、誤って拾いやすい短い語を避けています。増減はここで)
+CT_TERMS = ['"endoscopic ultrasound"', '"endoscopic ultrasonography"', "EUS", "ERCP", '"endoscopic retrograde"',
+            "cholangioscopy", '"endoscopic submucosal dissection"', '"endoscopic mucosal resection"', "polypectomy",
+            '"peroral endoscopic myotomy"', "colonoscopy AND (\"artificial intelligence\" OR \"deep learning\" OR \"computer-aided\")",
+            "endoscopy AND (\"artificial intelligence\" OR \"deep learning\")"]
+CT_START_FROM = "2016-01-01"   # この日以降に開始した試験だけ取る
+CT_PAGE = 200                  # 1回の通信で取る件数
+CT_MAX_STUDIES = 6000          # 取りすぎ防止の上限
+CT_REFRESH_DAYS = 7            # 全件を取り直す間隔(試験の情報は日々は変わらないため)
+CT_ROLES = {"PRINCIPAL_INVESTIGATOR", "STUDY_DIRECTOR", "STUDY_CHAIR", "SUB_INVESTIGATOR"}
 
-    実装するときの目安:
-      ・ClinicalTrials.gov API v2 (https://clinicaltrials.gov/api/v2/studies) で、内視鏡関連の試験を検索
-      ・update(): 試験ごとに store.put("clinicaltrials", nct_id, "YYYY-MM", {...}) で保存
-      ・records(): {"src": "clinicaltrials", "type": "trial", "id": "NCT...", "ym": 開始年月, "topics": [...],
-                   "people": [{"last","fore","ini","orcid":"", "insts":[施設名], "role":"investigator"}]}
-      ・SOURCE_INFO に {"clinicaltrials": {"label": "ClinicalTrials.gov", "url": "https://clinicaltrials.gov/study/{id}", ...}} を足す
-      ・type が "trial" のレコードは、画面で「同一研究」の線(共同研究者)として描かれます
+_CRED = {"md", "phd", "dr", "prof", "professor", "msc", "mph", "ms", "mba", "do", "mbbs", "mrcp", "frcp", "frcs", "bsc",
+         "mmed", "dm", "jd", "rn", "facg", "fasge", "facp", "mhs", "ma", "mbchb", "mrcs", "dsc", "mpharm", "pharmd", "ph.d.",
+         "m.d.", "ph.d", "m.d", "prof.", "dr.", "mr", "mr.", "mrs", "ms.", "mrs.", "cms", "ccrp", "dmd", "dds"}
+_PARTICLES = {"van", "von", "de", "der", "den", "di", "da", "del", "della", "la", "le", "bin", "al", "el", "dos", "du", "ter", "ten"}
+
+
+def _is_cred(tok: str) -> bool:
+    return re.sub(r"[.\s]", "", tok).lower() in {re.sub(r"\.", "", c) for c in _CRED}
+
+
+def parse_person_name(raw: str) -> tuple[str, str, str] | None:
+    """"Masayuki Kitano, MD, PhD" / "Kitano, Masayuki" / "Prof. Dr. Jan van der Berg" → (姓, 名, 頭文字)。
+    姓と名を確実に分けられない(1語だけなど)場合は None を返し、人物として扱いません。"""
+    parts = [p.strip() for p in (raw or "").split(",") if p.strip()]
+    parts = [p for p in parts if not _is_cred(p)] or []
+    if not parts:
+        return None
+    if len(parts) >= 2 and len(parts[0].split()) == 1:          # "Kitano, Masayuki"
+        last_s, fore_s = parts[0], parts[1]
+    else:
+        toks = [t for t in re.split(r"\s+", parts[0]) if t and not _is_cred(t)]
+        if len(toks) < 2:
+            return None
+        k = len(toks) - 1
+        while k - 1 >= 1 and toks[k - 1].lower() in _PARTICLES:
+            k -= 1
+        last_s, fore_s = " ".join(toks[k:]), " ".join(toks[:k])
+    last_s = last_s.strip(" .")
+    fore_toks = [t for t in re.split(r"[\s]+", fore_s) if t and not _is_cred(t)]
+    if not last_s or not fore_toks or not re.search(r"[A-Za-z]", last_s):
+        return None
+    ini = "".join(re.sub(r"[^A-Za-z]", "", fold(t))[:1].upper() for t in fore_toks)
+    return last_s, " ".join(fore_toks), ini
+
+
+def _ct_ym(date_s: str | None) -> str | None:
+    m = re.fullmatch(r"(\d{4})-(\d{2})(?:-\d{2})?", (date_s or "").strip())
+    return f"{m.group(1)}-{m.group(2)}" if m else None
+
+
+def parse_ct_study(st: dict) -> dict | None:
+    """ClinicalTrials.gov API v2 の1件 → 保存用の記録。研究者の連絡先(メール・電話)は保存しません。"""
+    ps = st.get("protocolSection", {})
+    ident = ps.get("identificationModule", {})
+    nct = (ident.get("nctId") or "").strip()
+    title = (ident.get("briefTitle") or ident.get("officialTitle") or "").strip()
+    ym = _ct_ym((ps.get("statusModule", {}).get("startDateStruct") or {}).get("date"))
+    if not nct or not ym:
+        return None
+    cl = ps.get("contactsLocationsModule", {})
+    conds = ps.get("conditionsModule", {})
+    text_extra = " ".join([ps.get("descriptionModule", {}).get("briefSummary", "")] + conds.get("conditions", []) + conds.get("keywords", []))
+    topics = classify_topics(title, text_extra)
+    if not topics:
+        return None
+    inst_names: list[str] = []
+    people: list[list] = []
+    seen: set = set()
+
+    def add(name: str, affil: str) -> None:
+        nm = parse_person_name(name)
+        if not nm:
+            return
+        idx = []
+        for n in institutions(affil or ""):
+            if n not in inst_names:
+                inst_names.append(n)
+            idx.append(inst_names.index(n))
+        key = (last_key(nm[0]), nm[1].lower())
+        if key in seen:
+            return
+        seen.add(key)
+        people.append([nm[0], nm[1], nm[2], "", idx])
+
+    for o in cl.get("overallOfficials", []) or []:
+        if (o.get("role") or "PRINCIPAL_INVESTIGATOR") in CT_ROLES:
+            add(o.get("name", ""), o.get("affiliation", ""))
+    for loc in cl.get("locations", []) or []:
+        for c in loc.get("contacts", []) or []:
+            if c.get("role") in ("PRINCIPAL_INVESTIGATOR", "SUB_INVESTIGATOR"):
+                add(c.get("name", ""), loc.get("facility", ""))
+    if not people:
+        return None
+    return {"id": nct, "ym": ym, "rec": {"t": title, "j": "ClinicalTrials.gov", "d": "", "tp": topics, "in": inst_names, "au": people}}
+
+
+class ClinicalTrialsSource(Source):
+    """ClinicalTrials.gov(研究責任者・施設ごとの担当医師)。同じ試験に載っている人どうしを「同一研究」の線で結びます。
+
+    ・試験情報は日々は変わらないため、CT_REFRESH_DAYS(7日)に1回、全件を取り直します。
+    ・登録のない人・姓名を確実に分けられない人は、人物として扱いません。ORCIDはありません。
+    ・同じ人がPubMedにも出ている場合は、姓+名+所属が一致するときだけ同一人物としてまとめます(共通の同定処理)。
     """
     name = "clinicaltrials"
+    API = "https://clinicaltrials.gov/api/v2/studies"
+
+    def _page(self, params: dict) -> dict:
+        tries = [params, {k: v for k, v in params.items() if k not in ("fields", "filter.advanced")}]
+        err = None
+        for p in tries:
+            try:
+                return json.loads(F.http_get(self.API + "?" + urllib.parse.urlencode(p)))
+            except Exception as e:  # noqa: BLE001
+                err = e
+        raise RuntimeError(err)
+
+    def update(self, store: Store, ctx: dict) -> None:
+        today = ctx["today"]
+        st = store.state.setdefault("clinicaltrials", {"last_full": None})
+        if st.get("last_full"):
+            try:
+                if (today - datetime.strptime(st["last_full"], "%Y-%m-%d").date()).days < CT_REFRESH_DAYS:
+                    print("ClinicalTrials.gov: 前回の取得から日が浅いため、今回はスキップ")
+                    return
+            except ValueError:
+                pass
+        params = {"query.term": "(" + ") OR (".join(CT_TERMS) + ")", "pageSize": CT_PAGE, "format": "json",
+                  "countTotal": "true", "filter.advanced": f"AREA[StartDate]RANGE[{CT_START_FROM},MAX]",
+                  "fields": "IdentificationModule|StatusModule|ContactsLocationsModule|DescriptionModule|ConditionsModule"}
+        got = seen = 0
+        token, total = None, 0
+        while seen < CT_MAX_STUDIES:
+            p = dict(params, **({"pageToken": token} if token else {}))
+            try:
+                data = self._page(p)
+            except Exception as e:  # noqa: BLE001
+                F.warn(f"ClinicalTrials.gov の取得に失敗(次回やり直します): {e}", failed=True)
+                store.flush()
+                return
+            total = data.get("totalCount", total)
+            for study in data.get("studies", []):
+                seen += 1
+                item = parse_ct_study(study)
+                if item:
+                    store.put(self.name, item["id"], item["ym"], item["rec"])
+                    got += 1
+            token = data.get("nextPageToken")
+            if not token:
+                break
+            time.sleep(0.5)
+        else:
+            F.warn(f"ClinicalTrials.gov が{CT_MAX_STUDIES}件を超えたため、途中で打ち切りました")
+        st["last_full"] = today.strftime("%Y-%m-%d")
+        store.flush()
+        print(f"ClinicalTrials.gov: 該当 {total}件 / 確認 {seen}件 / 研究者つきで保存 {got}件")
+
+    def records(self, store: Store):
+        for (src, ym), recs in sorted(store.shards.items()):
+            if src != self.name:
+                continue
+            for rid, r in recs.items():
+                inst = r.get("in", [])
+                people = [{"last": last, "fore": fore, "ini": ini, "orcid": "",
+                           "insts": [inst[i] for i in idx if i < len(inst)], "role": "investigator"}
+                          for last, fore, ini, _o, idx in r.get("au", [])]
+                yield {"src": self.name, "id": rid, "type": "trial", "ym": ym, "topics": r.get("tp", []), "people": people}
 
 
 class ConferenceSource(Source):
@@ -512,7 +670,7 @@ class ConferenceSource(Source):
 # ORCIDの公開API(業績・所属の補強)は、ここに enrich_with_orcid() を足す想定です。
 # いまは、PubMedの著者欄に載っているORCID iDだけを同定に使っています(通信なし)。
 
-SOURCES: list[Source] = [PubMedSource()]   # 新しいソースを作ったら、ここに足す
+SOURCES: list[Source] = [PubMedSource(), ClinicalTrialsSource()]   # 新しいソースを作ったら、ここに足す
 
 
 # ------------------------------------------------------------
