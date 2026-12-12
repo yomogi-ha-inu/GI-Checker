@@ -494,6 +494,7 @@ CT_START_FROM = "2016-01-01"   # この日以降に開始した試験だけ取�
 CT_PAGE = 200                  # 1回の通信で取る件数
 CT_MAX_STUDIES = 6000          # 取りすぎ防止の上限
 CT_REFRESH_DAYS = 7            # 全件を取り直す間隔(試験の情報は日々は変わらないため)
+CT_SCHEMA = 2                  # 保存する項目の版(増やしたら上げる)
 CT_ROLES = {"PRINCIPAL_INVESTIGATOR", "STUDY_DIRECTOR", "STUDY_CHAIR", "SUB_INVESTIGATOR"}
 
 _CRED = {"md", "phd", "dr", "prof", "professor", "msc", "mph", "ms", "mba", "do", "mbbs", "mrcp", "frcp", "frcs", "bsc",
@@ -551,6 +552,12 @@ def parse_ct_study(st: dict) -> dict | None:
     topics = classify_topics(title, text_extra)
     if not topics:
         return None
+    sp = ps.get("sponsorCollaboratorsModule", {})
+    lead = sp.get("leadSponsor", {}) or {}
+    collabs = [[(c.get("name") or "").strip(), c.get("class") or ""] for c in (sp.get("collaborators") or []) if c.get("name")]
+    locs = cl.get("locations", []) or []
+    sites = {(l.get("facility") or "").strip().lower() or f"{l.get('city', '')}|{l.get('country', '')}" for l in locs}
+    countries = {l.get("country") for l in locs if l.get("country")}
     inst_names: list[str] = []
     people: list[list] = []
     seen: set = set()
@@ -577,9 +584,11 @@ def parse_ct_study(st: dict) -> dict | None:
         for c in loc.get("contacts", []) or []:
             if c.get("role") in ("PRINCIPAL_INVESTIGATOR", "SUB_INVESTIGATOR"):
                 add(c.get("name", ""), loc.get("facility", ""))
-    if not people:
-        return None
-    return {"id": nct, "ym": ym, "rec": {"t": title, "j": "ClinicalTrials.gov", "d": "", "tp": topics, "in": inst_names, "au": people}}
+    return {"id": nct, "ym": ym, "rec": {
+        "t": title, "j": "ClinicalTrials.gov", "d": "", "tp": topics, "in": inst_names, "au": people,
+        "sp": [(lead.get("name") or "").strip(), lead.get("class") or ""], "co": collabs[:8],
+        "ns": len(sites) if locs else 0, "nc": len(countries),
+        "st": ps.get("statusModule", {}).get("overallStatus") or ""}}
 
 
 class ClinicalTrialsSource(Source):
@@ -605,6 +614,8 @@ class ClinicalTrialsSource(Source):
     def update(self, store: Store, ctx: dict) -> None:
         today = ctx["today"]
         st = store.state.setdefault("clinicaltrials", {"last_full": None})
+        if st.get("schema") != CT_SCHEMA:        # 保存する項目を増やしたときは、日数に関係なく取り直す
+            st["last_full"] = None
         if st.get("last_full"):
             try:
                 if (today - datetime.strptime(st["last_full"], "%Y-%m-%d").date()).days < CT_REFRESH_DAYS:
@@ -614,7 +625,7 @@ class ClinicalTrialsSource(Source):
                 pass
         params = {"query.term": "(" + ") OR (".join(CT_TERMS) + ")", "pageSize": CT_PAGE, "format": "json",
                   "countTotal": "true", "filter.advanced": f"AREA[StartDate]RANGE[{CT_START_FROM},MAX]",
-                  "fields": "IdentificationModule|StatusModule|ContactsLocationsModule|DescriptionModule|ConditionsModule"}
+                  "fields": "IdentificationModule|StatusModule|ContactsLocationsModule|DescriptionModule|ConditionsModule|SponsorCollaboratorsModule"}
         got = seen = 0
         token, total = None, 0
         while seen < CT_MAX_STUDIES:
@@ -639,8 +650,24 @@ class ClinicalTrialsSource(Source):
         else:
             F.warn(f"ClinicalTrials.gov が{CT_MAX_STUDIES}件を超えたため、途中で打ち切りました")
         st["last_full"] = today.strftime("%Y-%m-%d")
+        st["schema"] = CT_SCHEMA
         store.flush()
         print(f"ClinicalTrials.gov: 該当 {total}件 / 確認 {seen}件 / 研究者つきで保存 {got}件")
+
+    def trials_summary(self, store: Store) -> list[list]:
+        """画面の「多施設・企業関与の臨床研究」用の一覧。
+        [NCT, 年月(整数), テーマのビット, タイトル, [主導スポンサー名, 区分], [[共同機関名, 区分],...], 施設数, 国数, 状態]"""
+        out = []
+        for (src, ym), recs in sorted(store.shards.items(), reverse=True):
+            if src != self.name:
+                continue
+            for rid, r in sorted(recs.items()):
+                if "sp" not in r:
+                    continue          # 古い形式(次の取り直しで新しくなる)
+                mask = sum(1 << TOPIC_NAMES.index(t) for t in r.get("tp", []) if t in TOPIC_NAMES)
+                out.append([rid, int(ym.replace("-", "")), mask, r.get("t", ""), r["sp"], r.get("co", []),
+                            r.get("ns", 0), r.get("nc", 0), r.get("st", "")])
+        return out
 
     def records(self, store: Store):
         for (src, ym), recs in sorted(store.shards.items()):
@@ -648,6 +675,8 @@ class ClinicalTrialsSource(Source):
                 continue
             for rid, r in recs.items():
                 inst = r.get("in", [])
+                if not r.get("au"):
+                    continue
                 people = [{"last": last, "fore": fore, "ini": ini, "orcid": "",
                            "insts": [inst[i] for i in idx if i < len(inst)], "role": "investigator"}
                           for last, fore, ini, _o, idx in r.get("au", [])]
@@ -885,7 +914,7 @@ def person_level(mem: list[int], apps, parts, rec_apps, recs, nkey) -> tuple[str
 # ------------------------------------------------------------
 # network.json の作成
 # ------------------------------------------------------------
-def build_network(recs: list[dict], store_info: dict) -> dict:
+def build_network(recs: list[dict], store_info: dict, trials: list | None = None) -> dict:
     apps, parts, nkey, rec_apps, final, group_roots, inst_display, skipped = resolve_people(recs)
     kept = []
     for root, mem in final.items():
@@ -952,6 +981,7 @@ def build_network(recs: list[dict], store_info: dict) -> dict:
                        "skipped_common_name_groups": skipped},
             "coverage": store_info,
         },
+        "trials": trials or [],
         "insts": inst_names,
         "people": people,
         "records": out_recs,
@@ -989,7 +1019,8 @@ def main(argv: list[str]) -> None:
     if not recs:
         print("保存済みの論文がまだありません(network.json は作りません)")
         return
-    net = build_network(recs, coverage_info(store))
+    trials = [t for src in SOURCES if hasattr(src, "trials_summary") for t in src.trials_summary(store)]
+    net = build_network(recs, coverage_info(store), trials)
     OUTPUT.write_text(json.dumps(net, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     c = net["meta"]["counts"]
     print(f"完了: 論文 {c['records']}件 / 著者の出現 {c['appearances']} / 研究者(まとめ後) {c['people_total']}人 "

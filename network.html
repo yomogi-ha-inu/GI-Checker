@@ -89,6 +89,13 @@
   .tbar i { display: block; height: 7px; background: var(--paper); border-radius: 1px; min-width: 2px; }
   .tbar span:first-child { width: 6.5em; flex: none; }
   .legend .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .trials { margin-top: 26px; }
+  .trials h2 { font-size: 17px; color: var(--title); letter-spacing: .08em; margin: 0 0 4px; }
+  .trial { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--news); border-radius: 4px; padding: 9px 14px; margin-bottom: 8px; font-size: 13px; line-height: 1.7; }
+  .trial a.t1 { color: var(--title); font-weight: 700; text-decoration: none; }
+  .trial a.t1:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .trial .m { color: var(--sub); font-size: 12px; display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 2px; }
+  .badge.co { color: var(--vermilion); }
   .nd text { font-size: 11px; fill: var(--title); paint-order: stroke; stroke: var(--card); stroke-width: 3px; pointer-events: none; display: none; letter-spacing: .02em; }
   .nd.lab text, .nd.sel text, .nd.nb text { display: block; }
   .dim { opacity: .13; }
@@ -181,6 +188,21 @@
     </div>
     <aside class="panel" id="panel" aria-live="polite"></aside>
   </div>
+
+  <section class="trials" id="trials" hidden>
+    <h2>多施設・企業関与の臨床研究(ClinicalTrials.gov)</h2>
+    <div class="note">上の「期間」「技術領域」と連動します。登録情報にもとづく一覧で、企業名はスポンサー・共同機関として登録されたものです(資金提供の中身や、研究者個人との関係を示すものではありません)。</div>
+    <div class="row" style="margin-top:8px">
+      <label class="lbl">実施施設数</label>
+      <span class="seg" id="tsites"><button data-v="1">すべて</button><button data-v="2" class="on">2施設以上</button><button data-v="5">5以上</button><button data-v="10">10以上</button></span>
+      <label class="lbl">企業</label>
+      <span class="seg" id="tco"><button data-v="all" class="on">すべて</button><button data-v="any">企業が関与</button><button data-v="lead">企業が主導</button></span>
+    </div>
+    <div id="tcomp" class="row"></div>
+    <div id="tstat" class="stats"></div>
+    <div id="tlist"></div>
+    <button class="btn" id="tmore" hidden>もっと見る</button>
+  </section>
 </div>
 
 <script>
@@ -356,6 +378,45 @@ function buildModel() {
   return { nodes, links, ranked: byRank, nrec: sc.nrec };
 }
 
+const STATUS_JA = { RECRUITING: "募集中", NOT_YET_RECRUITING: "募集前", ACTIVE_NOT_RECRUITING: "実施中(募集終了)", ENROLLING_BY_INVITATION: "招待により登録中",
+  COMPLETED: "完了", TERMINATED: "中止", WITHDRAWN: "取下げ", SUSPENDED: "中断", UNKNOWN: "状況不明" };
+const tstate = { sites: 2, co: "all", company: null, shown: 30 };
+const isInd = (c) => c === "INDUSTRY";
+function renderTrials() {
+  const sec = $("trials"), all = NET.trials || [];
+  if (!all.length) { sec.hidden = true; return; }
+  sec.hidden = false;
+  const cutoff = cutoffYm(state.months), mask = maskOf();
+  let base = all.filter((t) => t[1] >= cutoff && (!mask || (t[2] & mask)) && t[6] >= tstate.sites);
+  // 企業別の件数(いまの施設数・期間・領域の範囲で)
+  const comp = new Map();
+  base.forEach((t) => {
+    const names = new Set();
+    if (isInd(t[4][1]) && t[4][0]) names.add(t[4][0]);
+    t[5].forEach(([n, c]) => { if (isInd(c) && n) names.add(n); });
+    names.forEach((n) => comp.set(n, (comp.get(n) || 0) + 1));
+  });
+  const topc = [...comp].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 14);
+  $("tcomp").innerHTML = topc.length ? '<label class="lbl">企業名</label>' + topc.map(([n, c]) => `<button class="chip ${tstate.company === n ? "on" : ""}" data-co="${esc(n)}">${esc(n)} ${c}</button>`).join("") : "";
+  let list = base.filter((t) => {
+    const ind = isInd(t[4][1]), any = ind || t[5].some(([, c]) => isInd(c));
+    if (tstate.co === "lead" && !ind) return false;
+    if (tstate.co === "any" && !any) return false;
+    if (tstate.company && !((t[4][0] === tstate.company) || t[5].some(([n]) => n === tstate.company))) return false;
+    return true;
+  });
+  list.sort((a, b) => b[6] - a[6] || b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+  $("tstat").textContent = `${list.length} 件(施設数の多い順)` + (tstate.company ? ` / 企業: ${tstate.company}` : "");
+  const src = NET.meta.sources.find((x) => x.key === "clinicaltrials") || {};
+  $("tlist").innerHTML = list.slice(0, tstate.shown).map((t) => {
+    const url = (src.url || "https://clinicaltrials.gov/study/{id}").replace("{id}", t[0]);
+    const lead = t[4][0] ? `<span>主導: ${esc(t[4][0])}${isInd(t[4][1]) ? ' <span class="badge co">企業</span>' : ""}</span>` : "";
+    const cs = t[5].filter(([n]) => n).slice(0, 5).map(([n, c]) => `${esc(n)}${isInd(c) ? ' <span class="badge co">企業</span>' : ""}`).join("、");
+    return `<div class="trial"><a class="t1" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(t[3])}</a>
+      <div class="m"><span>${esc(t[0])}</span><span>${ymStr(t[1])} 開始</span><span>${t[6]}施設${t[7] ? " / " + t[7] + "か国" : ""}</span><span>${esc(STATUS_JA[t[8]] || t[8] || "")}</span>${lead}${cs ? `<span>共同: ${cs}</span>` : ""}</div></div>`;
+  }).join("") || '<div class="note">この条件に該当する臨床研究がありません。</div>';
+  $("tmore").hidden = list.length <= tstate.shown;
+}
 const PALETTE = ["#5f7a8c", "#c2593f", "#8d7a58", "#6b8f71", "#8e6c8a", "#b0873f", "#4f8a8b", "#a05a6d"];
 function assignColors(nodes) {
   model_legend = [];
@@ -688,7 +749,7 @@ function refresh(rescan) {
   const ego = $("egobar");
   if (state.focus != null) { ego.hidden = false; ego.innerHTML = `<span><b>${esc(NET.people[state.focus].n)}</b> を中心に表示中</span><button class="btn" id="egoclear" style="margin:0">解除して全体に戻る</button>`; $("egoclear").onclick = () => setFocus(null); }
   else ego.hidden = true;
-  draw(); renderPanel();
+  draw(); renderPanel(); renderTrials();
   if (!model.nodes.length) $("svg").innerHTML = `<foreignObject x="0" y="0" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml" class="empty">この条件に該当する研究者がいません。期間を広げるか、領域・線の最小共著数を見直してください。</div></foreignObject>`;
 }
 function initControls() {
@@ -699,6 +760,10 @@ function initControls() {
   $("minw").addEventListener("input", (e) => { state.minW = +e.target.value; $("minwout").textContent = state.minW; });
   $("minw").addEventListener("change", () => { view = { k: 1, x: 0, y: 0 }; refresh(false); });
   $("colorBy").addEventListener("click", (e) => { const c = e.target.dataset.c; if (!c) return; state.colorBy = c; [...$("colorBy").children].forEach((b) => b.classList.toggle("on", b === e.target)); refresh(false); });
+  $("tsites").addEventListener("click", (e) => { const v = e.target.dataset.v; if (!v) return; tstate.sites = +v; tstate.shown = 30; [...$("tsites").children].forEach((b) => b.classList.toggle("on", b === e.target)); renderTrials(); });
+  $("tco").addEventListener("click", (e) => { const v = e.target.dataset.v; if (!v) return; tstate.co = v; tstate.shown = 30; [...$("tco").children].forEach((b) => b.classList.toggle("on", b === e.target)); renderTrials(); });
+  $("tcomp").addEventListener("click", (e) => { const c = e.target.dataset.co; if (c == null) return; tstate.company = tstate.company === c ? null : c; tstate.shown = 30; renderTrials(); });
+  $("tmore").addEventListener("click", () => { tstate.shown += 30; renderTrials(); });
   $("showInst").addEventListener("change", (e) => { state.showInst = e.target.checked; refresh(false); });
   $("showTopic").addEventListener("change", (e) => { state.showTopic = e.target.checked; refresh(false); });
   $("incMid").addEventListener("change", (e) => { state.incMid = e.target.checked; view = { k: 1, x: 0, y: 0 }; refresh(false); });
