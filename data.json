@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 20:46",
+ "updated": "2026-12-12 22:45",
  "meta": {
   "schema": 2,
   "last_success": "2026-12-12",
@@ -27,13 +27,13 @@
    "PubMed/雑誌: Lancet Gastroenterol Hepatol": 0,
    "消化器内視鏡[ja]": 1,
    "内視鏡AI[ja]": 17,
-   "内視鏡 機器・承認[ja]": 42,
+   "内視鏡 機器・承認[ja]": 43,
    "ERCP・EUS[ja]": 2,
    "Interventional EUS[ja]": 1,
    "胆道鏡[ja]": 0,
    "GI endoscopy[en]": 20,
    "Endoscopy AI[en]": 10,
-   "ERCP/EUS[en]": 14,
+   "ERCP/EUS[en]": 16,
    "Interventional EUS[en]": 0,
    "Cholangioscopy[en]": 2,
    "日本消化器内視鏡学会[ja]": 3,
@@ -46,7 +46,7 @@
    "富士フイルム[ja]": 7,
    "PENTAX Medical[en]": 0,
    "Boston Scientific[en]": 15,
-   "Cook Medical[en]": 23,
+   "Cook Medical[en]": 24,
    "Medtronic[en]": 0
   },
   "undated_items": 0
@@ -1271,6 +1271,27 @@
     "gastroenterologist",
     "medicine"
    ],
+   "dev_cands": [],
+   "date": "2026-12-11"
+  },
+  {
+   "id": "url:https://news.google.com/rss/articles/CBMinwFBVV95cUxQd2hWVXdoUXRmYTJQS2w5Ni1taktLMjlXUkJBZkFjZnhrMjdwR24wbXg1TDkyZ3d4S044YXpwQnhkMUFUQk1mQUFTa0ZuSGVoSTJuUk52c0x4TmNHVmlHWFdMQ0Y3YW85bEtXTUViVExHSkRON3ZsZXY2YmMwRGhyalFWZV8wai1WSEptOGNXN3BEWHc3dDlnWkZhdlg2Ylk?oc=5",
+   "kind": "news",
+   "category": "news",
+   "title": "100名以上の医療専門家や医師が、医療科学技術会議に出席した。",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQd2hWVXdoUXRmYTJQS2w5Ni1taktLMjlXUkJBZkFjZnhrMjdwR24wbXg1TDkyZ3d4S044YXpwQnhkMUFUQk1mQUFTa0ZuSGVoSTJuUk52c0x4TmNHVmlHWFdMQ0Y3YW85bEtXTUViVExHSkRON3ZsZXY2YmMwRGhyalFWZV8wai1WSEptOGNXN3BEWHc3dDlnWkZhdlg2Ylk?oc=5",
+   "source": "Vietnam.vn",
+   "authors": "",
+   "pub_date": "2026-12-11",
+   "pub_date_precision": "day",
+   "abstract": "",
+   "region": "domestic",
+   "first_seen": "2026-12-12",
+   "topics": [],
+   "focus": false,
+   "focus_reason": "",
+   "devices": [],
+   "terms": [],
    "dev_cands": [],
    "date": "2026-12-11"
   },
@@ -20848,6 +20869,32 @@
    "date": "2026-12-12"
   },
   {
+   "id": "url:https://news.google.com/rss/articles/CBMiX0FVX3lxTE4xXzdKcUdHYnFQU0FIRUFKYmlhaTJQZ0lsT2I4LXlNQUxYVFpuTTRkQXgzOGlRUktjZkFkSWF4MkRTS0dmUWFCdk9zRVNzREtBbFBiRUE5ZlNaZExUb2tr?oc=5",
+   "kind": "news",
+   "category": "press",
+   "title": "Sales - P2 Hong Kong, HK, HK",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4xXzdKcUdHYnFQU0FIRUFKYmlhaTJQZ0lsT2I4LXlNQUxYVFpuTTRkQXgzOGlRUktjZkFkSWF4MkRTS0dmUWFCdk9zRVNzREtBbFBiRUE5ZlNaZExUb2tr?oc=5",
+   "source": "Boston Scientific",
+   "authors": "",
+   "pub_date": "2026-12-10",
+   "pub_date_precision": "day",
+   "abstract": "",
+   "region": "overseas",
+   "first_seen": "2026-12-08",
+   "topics": [],
+   "focus": false,
+   "focus_reason": "",
+   "devices": [],
+   "terms": [
+    "sale",
+    "hong",
+    "hong kong",
+    "kong"
+   ],
+   "dev_cands": [],
+   "date": "2026-12-10"
+  },
+  {
    "id": "url:https://news.google.com/rss/articles/CBMikwFBVV95cUxOTkFualdEd25HcjJBRUhoeDg2N2hSellkeDNGWDlFeHZyMWFfY3JkeVY3eTFCWVRKTV9xRjI2eGZqempqQUY3LUxYUkR1c2NHS1Z1ajRIdkkwX3JQaHBqTzRUZXFYc0xHYUs2UFlRR08zeTNhakRVdmhkTjFBbzRHSFotY0s2MVZ1aFIxNGx5dzU2anM?oc=5",
    "kind": "news",
    "category": "press",
@@ -20941,31 +20988,6 @@
    "terms": [
     "カメラ",
     "FUJIFILM"
-   ],
-   "dev_cands": [],
-   "date": "2026-12-08"
-  },
-  {
-   "id": "url:https://news.google.com/rss/articles/CBMiX0FVX3lxTE4xXzdKcUdHYnFQU0FIRUFKYmlhaTJQZ0lsT2I4LXlNQUxYVFpuTTRkQXgzOGlRUktjZkFkSWF4MkRTS0dmUWFCdk9zRVNzREtBbFBiRUE5ZlNaZExUb2tr?oc=5",
-   "kind": "news",
-   "category": "press",
-   "title": "Sales Jobs",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4xXzdKcUdHYnFQU0FIRUFKYmlhaTJQZ0lsT2I4LXlNQUxYVFpuTTRkQXgzOGlRUktjZkFkSWF4MkRTS0dmUWFCdk9zRVNzREtBbFBiRUE5ZlNaZExUb2tr?oc=5",
-   "source": "Boston Scientific",
-   "authors": "",
-   "pub_date": "2026-12-08",
-   "pub_date_precision": "day",
-   "abstract": "",
-   "region": "overseas",
-   "first_seen": "2026-12-08",
-   "topics": [],
-   "focus": false,
-   "focus_reason": "",
-   "devices": [],
-   "terms": [
-    "job",
-    "sale",
-    "sale job"
    ],
    "dev_cands": [],
    "date": "2026-12-08"
