@@ -88,6 +88,8 @@
   .tbar i { display: block; height: 7px; background: var(--paper); border-radius: 1px; min-width: 2px; }
   .tbar span:first-child { width: 6.5em; flex: none; }
   .legend .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .foot { margin-top: 34px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--sub); font-size: 11.5px; line-height: 1.8; }
+  .foot a { color: var(--sub); }
   .trials { margin-top: 26px; }
   .trials h2 { font-size: 17px; color: var(--title); letter-spacing: .08em; margin: 0 0 4px; }
   .trial { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--news); border-radius: 4px; padding: 9px 14px; margin-bottom: 8px; font-size: 13px; line-height: 1.7; }
@@ -127,6 +129,7 @@
     <nav class="nav" aria-label="ページ切り替え">
       <a href="index.html">論文・ニュース</a>
       <a href="network.html" class="on">GI Research Network / KOL Mapping</a>
+      <a href="ndb.html">手技・材料の算定回数</a>
       <a href="https://yomogi-ha-inu.github.io/GI-Insurance-Database/">GI Insurance Database ↗</a>
       <a href="https://jrct.mhlw.go.jp/search" target="_blank" rel="noopener noreferrer" title="臨床研究等提出・公開システム(厚生労働省)を開きます">jRCT ↗</a>
     </nav>
@@ -203,6 +206,11 @@
     <div id="tlist"></div>
     <button class="btn" id="tmore" hidden>もっと見る</button>
   </section>
+  <footer class="foot">
+    出典: <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">PubMed</a>(米国国立医学図書館 NLM)、<a href="https://clinicaltrials.gov/" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov</a>(NLM)。
+    データは自動処理で抽出・整理しており、この画面の内容はNLMが作成・保証したものではありません。正確性は保証されず、診療の判断には使えません。抄録・論文の著作権は、出版社や著者にある場合があります。
+    データの処理日は、上の「最終更新」のとおりです。
+  </footer>
 </div>
 
 <script>
