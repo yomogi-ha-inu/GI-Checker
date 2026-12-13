@@ -1,0 +1,39 @@
+name: build-ndb
+
+# 厚労省のNDBオープンデータ(Excel)から、画面用の ndb.json を作ります。
+# 毎年の更新のしかた: 新しいExcelを ndb_source/ フォルダにアップロードして Commit するだけ(自動で動きます)。
+on:
+  push:
+    paths:
+      - "ndb_source/**"
+      - "ndb_build.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl
+      - run: python ndb_build.py
+      - name: ndb.json を保存
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ndb.json
+          git diff --cached --quiet || git commit -m "update ndb.json"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1

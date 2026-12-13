@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GI-Checker | 手技・材料の算定回数</title>
+<style>
+  :root {
+    --bg: #f5f3ec; --card: #fbfaf5; --text: #707c74; --title: #4d5650; --sub: #7d8880; --line: #e2ded2;
+    --accent: #5b685f; --on-accent: #fbfaf5; --paper: #5f7a8c; --news: #8d7a58; --vermilion: #c2593f;
+    --shadow: 0 1px 0 rgba(80,90,80,.04), 0 6px 18px -12px rgba(80,90,80,.25);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1f1d; --card:#212624; --text:#aab5ae; --title:#d4dbd6; --sub:#8a958e; --line:#2f3633;
+            --accent:#aebcb2; --on-accent:#1b1f1d; --paper:#8fadc0; --news:#c4ad84; --vermilion:#e0826a; --shadow:none; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Yu Gothic Medium","游ゴシック Medium","Yu Gothic","YuGothic","游ゴシック体","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
+    font-weight: 500; font-size: 15px; line-height: 1.8; letter-spacing: .04em; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 36px 18px 80px; }
+  header { padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .nav a { font-size: 12.5px; letter-spacing: .1em; text-decoration: none; color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 3px 14px; }
+  .nav a.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .nav a:hover:not(.on) { background: var(--card); }
+  h1 { font-size: 24px; font-weight: 700; color: var(--title); margin: 6px 0 4px; letter-spacing: .1em; }
+  .updated { color: var(--sub); font-size: 12.5px; }
+  details.scope { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--vermilion); border-radius: 4px; padding: 8px 16px; margin: 10px 0 14px; }
+  details.scope summary { cursor: pointer; color: var(--title); font-weight: 700; font-size: 13.5px; letter-spacing: .1em; }
+  details.scope ul { margin: 8px 0 4px; padding-left: 1.2em; font-size: 13px; line-height: 1.85; }
+  .row { display: flex; gap: 8px 14px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+  .row > .lbl { font-size: 12px; color: var(--sub); letter-spacing: .1em; margin-right: -4px; }
+  input[type=search] { flex: 1; min-width: 200px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 4px; font-family: inherit; background: var(--card); color: var(--title); font-size: 14px; }
+  input:focus, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .seg button, .chip { border: 1px solid var(--line); background: transparent; color: var(--text); padding: 4px 13px; border-radius: 999px; cursor: pointer; font-size: 13px; font-family: inherit; font-weight: 500; letter-spacing: .06em; }
+  .seg button:hover, .chip:hover { background: var(--card); }
+  .seg button.on, .chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 14px; align-items: start; }
+  @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
+  .list, .panel { background: var(--card); border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); }
+  .item { display: block; width: 100%; text-align: left; background: none; border: none; border-bottom: 1px solid var(--line); padding: 8px 14px; cursor: pointer; font: inherit; color: var(--text); }
+  .item:last-child { border-bottom: none; }
+  .item:hover, .item.sel { background: rgba(120,135,125,.1); }
+  .item .nm { color: var(--title); font-size: 14px; line-height: 1.5; }
+  .item .cd { color: var(--sub); font-size: 11.5px; margin-right: 8px; }
+  .bar { height: 8px; background: color-mix(in srgb, var(--line) 60%, transparent); border-radius: 1px; margin-top: 4px; }
+  .bar i { display: block; height: 100%; background: var(--paper); border-radius: 1px; min-width: 2px; }
+  .bar i.m { background: var(--news); }
+  .num { display: flex; gap: 14px; font-size: 12px; color: var(--sub); margin-top: 1px; }
+  .num b { color: var(--title); font-size: 13.5px; }
+  .panel { padding: 14px 16px 16px; font-size: 13px; line-height: 1.8; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+  .panel h2 { font-size: 16px; color: var(--title); margin: 0 0 2px; line-height: 1.5; }
+  .panel h3 { font-size: 12px; letter-spacing: .16em; color: var(--sub); margin: 14px 0 4px; border-bottom: 1px solid var(--line); padding-bottom: 2px; font-weight: 700; }
+  .note { font-size: 12px; color: var(--sub); line-height: 1.75; margin: 3px 0; }
+  .sub { font-size: 12.5px; }
+  .rows td, .rows th { padding: 2px 6px 2px 0; font-size: 12.5px; vertical-align: top; text-align: left; font-weight: 500; }
+  .rows td.n { text-align: right; white-space: nowrap; color: var(--title); }
+  .rows { width: 100%; border-collapse: collapse; }
+  .pb { display: grid; grid-template-columns: 4.6em 1fr 5.2em; gap: 6px; align-items: center; font-size: 12px; margin: 1px 0; }
+  .pb .bar { margin: 0; height: 7px; }
+  .pb .v { text-align: right; color: var(--title); }
+  .empty { padding: 40px 16px; text-align: center; color: var(--sub); }
+  .foot { margin-top: 34px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--sub); font-size: 11.5px; line-height: 1.8; }
+  .foot a { color: var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <nav class="nav" aria-label="ページ切り替え">
+      <a href="index.html">論文・ニュース</a>
+      <a href="network.html">GI Research Network / KOL Mapping</a>
+      <a href="ndb.html" class="on">手技・材料の算定回数</a>
+      <a href="https://yomogi-ha-inu.github.io/GI-Insurance-Database/">GI Insurance Database ↗</a>
+      <a href="https://jrct.mhlw.go.jp/search" target="_blank" rel="noopener noreferrer" title="臨床研究等提出・公開システム(厚生労働省)を開きます">jRCT ↗</a>
+    </nav>
+    <h1>手技・材料の算定回数</h1>
+    <span class="updated" id="updated"></span>
+  </header>
+
+  <details class="scope" open>
+    <summary>この表について(必ずお読みください)</summary>
+    <ul>
+      <li><b>出典</b>: 厚生労働省「NDBオープンデータ」(レセプトにもとづく集計)の、医科診療行為のうち手術(K)と、特定保険医療材料を、消化器内視鏡に関係するものだけ選んで<b>加工して</b>作っています。国(厚生労働省)が作成したものではありません。</li>
+      <li><b>数え方</b>: 点数表の1行為を1回と数えた<b>算定回数</b>です。実際に行った件数・患者数とは一致しないことがあります。公費の分を含みます。</li>
+      <li><b>対象の範囲</b>: 手術(K)の手技だけです。検査(D)に分類されるもの(例: 超音波内視鏡下穿刺吸引生検、内視鏡検査そのもの)や、ERCPの造影、内視鏡の機器・器具の購入は含みません。腹腔鏡下の手術も含みません。</li>
+      <li><b>伏せ字</b>: 10未満の箇所は公表されていません(「-」)。このページでは0として合算するため、少なめに出ることがあります(※印)。</li>
+      <li><b>古さ</b>: 公表は年1回で、1年以上前の実績です。人口あたりの補正はしていません(都道府県ごとの人口差を考慮していません)。</li>
+      <li><b>材料の数量</b>: 材料ごとに単位(個・本・組など)が違います。手技の回数とそのまま比べないでください。企業名・製品名は、この統計には含まれません。</li>
+    </ul>
+  </details>
+
+  <div class="row">
+    <span class="seg" id="tab"><button data-t="proc" class="on">診療行為(手術K)</button><button data-t="mat">特定保険医療材料</button></span>
+    <input type="search" id="q" placeholder="名前で検索(例: ステント、ESD、K688)">
+  </div>
+  <div class="row">
+    <label class="lbl">分類</label><span id="groups" class="seg"></span>
+    <label class="lbl">入院・外来</label>
+    <span class="seg" id="io"><button data-k="all" class="on">合計</button><button data-k="ip">入院</button><button data-k="op">外来</button></span>
+  </div>
+
+  <div class="stage">
+    <div class="list" id="list"></div>
+    <aside class="panel" id="panel"><div class="empty">左の一覧から選ぶと、内訳と都道府県別が出ます。</div></aside>
+  </div>
+
+  <footer class="foot">
+    出典: 厚生労働省ホームページ「NDBオープンデータ」(<a href="https://www.mhlw.go.jp/content/12400000/001742571.pdf" target="_blank" rel="noopener noreferrer">解説編</a>)。対象期間は上の「診療年月」のとおり。
+    この画面は、上記のデータを消化器内視鏡に関係する項目に絞り、合計や並べ替えを行うなど<b>編集・加工</b>したものです。内容は国が作成・保証したものではありません。
+  </footer>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (n) => (n == null ? "-" : Math.round(n).toLocaleString());
+const st = { tab: "proc", group: "all", io: "all", q: "", sel: null, prefSort: "count" };
+let D = null, procs = [], mats = [];
+
+function val(o, io) { return io === "op" ? o.op : io === "ip" ? o.ip : null; }
+function totals(rows, io) {
+  let sum = 0, hidden = false;
+  rows.forEach((r) => {
+    const parts = io === "all" ? [r.op, r.ip] : [io === "op" ? r.op : r.ip];
+    parts.forEach((p) => { if (p == null) hidden = true; else sum += p; });
+  });
+  return { sum, hidden };
+}
+function prefArr(rows, io) {
+  const a = new Array(47).fill(0);
+  rows.forEach((r) => {
+    // 都道府県別は外来+入院を合算した値(入院・外来の切り替えは一覧の数字のみ)
+    r.pref.forEach((v, i) => { a[i] += v || 0; });
+  });
+  return a;
+}
+function prep(d) {
+  procs = d.procedures.map((p) => ({ kind: "proc", key: p.code, code: p.code, name: p.name, group: p.group, rows: p.rows, op: totals(p.rows, "op"), ip: totals(p.rows, "ip") }));
+  const by = new Map();
+  d.materials.forEach((m) => { const k = m.group + "|" + m.category; if (!by.has(k)) by.set(k, { kind: "mat", key: k, code: "", name: m.category, group: m.group, rows: [] }); by.get(k).rows.push(m); });
+  mats = [...by.values()].map((p) => ({ ...p, op: totals(p.rows, "op"), ip: totals(p.rows, "ip") }));
+}
+const items = () => (st.tab === "proc" ? procs : mats);
+const total = (p) => (st.io === "op" ? p.op.sum : st.io === "ip" ? p.ip.sum : p.op.sum + p.ip.sum);
+const isHidden = (p) => (st.io === "op" ? p.op.hidden : st.io === "ip" ? p.ip.hidden : p.op.hidden || p.ip.hidden);
+
+function renderList() {
+  const q = st.q.normalize("NFKC").toLowerCase();
+  let list = items().filter((p) => (st.group === "all" || p.group === st.group) && (!q || (p.code + p.name + p.rows.map((r) => r.name).join("")).normalize("NFKC").toLowerCase().includes(q)));
+  list = [...list].sort((a, b) => total(b) - total(a) || (a.name < b.name ? -1 : 1));
+  const mx = Math.max(1, ...list.map(total));
+  $("list").innerHTML = list.length ? list.map((p) => `<button class="item ${st.sel === p.key ? "sel" : ""}" data-k="${esc(p.key)}">
+      <div class="nm">${p.code ? `<span class="cd">${esc(p.code)}</span>` : ""}${esc(p.name)}</div>
+      <div class="bar"><i class="${p.kind === "mat" ? "m" : ""}" style="width:${(100 * total(p) / mx).toFixed(1)}%"></i></div>
+      <div class="num"><span><b>${fmt(total(p))}</b>${isHidden(p) ? "※" : ""} ${p.kind === "mat" ? "(数量)" : "回"}</span><span>入院 ${fmt(p.ip.sum)}</span><span>外来 ${fmt(p.op.sum)}</span></div></button>`).join("")
+    : '<div class="empty">該当する項目がありません。</div>';
+}
+function renderPanel() {
+  const p = items().find((x) => x.key === st.sel);
+  if (!p) { $("panel").innerHTML = '<div class="empty">左の一覧から選ぶと、内訳と都道府県別が出ます。</div>'; return; }
+  const unit = p.kind === "mat" ? "(数量)" : "回";
+  const rows = p.rows.map((r) => `<tr><td>${esc(r.name)}${r.points ? ` <span class="sub">${r.points.toLocaleString()}点</span>` : ""}</td><td class="n">${fmt((r.op || 0) + (r.ip || 0))}</td></tr>`).join("");
+  const arr = prefArr(p.rows, st.io), prefs = D.meta.prefs;
+  let order = arr.map((v, i) => i);
+  if (st.prefSort === "count") order.sort((a, b) => arr[b] - arr[a] || a - b);
+  const mx = Math.max(1, ...arr);
+  const pb = order.map((i) => `<div class="pb"><span>${esc(prefs[i].replace(/[都府県]$/, ""))}</span><div class="bar"><i style="width:${(100 * arr[i] / mx).toFixed(1)}%"></i></div><span class="v">${fmt(arr[i])}</span></div>`).join("");
+  let reg = "";
+  const rv = D.regions[p.code];
+  if (p.kind === "proc" && rv) {
+    const rs = D.meta.regions.map((r, i) => ({ ...r, v: rv[i] || 0 })).filter((r) => r.name).sort((a, b) => b.v - a.v).slice(0, 15);
+    const rm = Math.max(1, ...rs.map((r) => r.v));
+    reg = `<h3>二次医療圏の上位15(外来+入院)</h3>` + rs.map((r) => `<div class="pb" style="grid-template-columns:8.6em 1fr 5.2em"><span title="${esc(r.pref)}">${esc(r.name)}</span><div class="bar"><i style="width:${(100 * r.v / rm).toFixed(1)}%"></i></div><span class="v">${fmt(r.v)}</span></div>`).join("")
+      + `<div class="note">医療圏の合計は、都道府県別の合計と一致しないことがあります(医療圏を判別できないレセプトがあるため)。</div>`;
+  }
+  $("panel").innerHTML = `<h2>${p.code ? esc(p.code) + " " : ""}${esc(p.name)}</h2>
+    <div class="sub">${esc(p.group)} / 入院 ${fmt(p.ip.sum)} ・ 外来 ${fmt(p.op.sum)} ${unit}${p.op.hidden || p.ip.hidden ? "(※10未満で伏せられた項目あり)" : ""}</div>
+    <h3>内訳(外来+入院)</h3><table class="rows">${rows}</table>
+    <h3>都道府県別(外来+入院)</h3>
+    <div class="seg" style="margin:2px 0 6px"><button data-ps="count" class="${st.prefSort === "count" ? "on" : ""}">多い順</button><button data-ps="code" class="${st.prefSort === "code" ? "on" : ""}">北から順</button></div>
+    ${pb}<div class="note">人口あたりに補正していないため、人口の多い都道府県ほど大きく出ます。</div>${reg}`;
+}
+function init() {
+  $("updated").textContent = `診療年月: ${D.meta.period} / データ作成日: ${D.meta.built}`;
+  const gs = [...new Set(items().map((p) => p.group))];
+  $("groups").innerHTML = `<button data-g="all" class="${st.group === "all" ? "on" : ""}">すべて</button>` + gs.map((g) => `<button data-g="${esc(g)}" class="${st.group === g ? "on" : ""}">${esc(g)}</button>`).join("");
+  renderList(); renderPanel();
+}
+$("tab").addEventListener("click", (e) => { const t = e.target.dataset.t; if (!t) return; st.tab = t; st.group = "all"; st.sel = null; [...$("tab").children].forEach((b) => b.classList.toggle("on", b === e.target)); init(); });
+$("groups").addEventListener("click", (e) => { const g = e.target.dataset.g; if (g == null) return; st.group = g; [...$("groups").children].forEach((b) => b.classList.toggle("on", b.dataset.g === g)); renderList(); });
+$("io").addEventListener("click", (e) => { const k = e.target.dataset.k; if (!k) return; st.io = k; [...$("io").children].forEach((b) => b.classList.toggle("on", b === e.target)); renderList(); });
+$("q").addEventListener("input", (e) => { st.q = e.target.value; renderList(); });
+$("list").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (!b) return; st.sel = b.dataset.k; renderList(); renderPanel(); });
+$("panel").addEventListener("click", (e) => { const b = e.target.closest("[data-ps]"); if (!b) return; st.prefSort = b.dataset.ps; renderPanel(); });
+
+fetch("ndb.json?" + Date.now()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then((d) => { D = d; prep(d); init(); })
+  .catch(() => { $("list").innerHTML = '<div class="empty">ndb.json がまだありません。</div>'; });
+</script>
+</body>
+</html>
