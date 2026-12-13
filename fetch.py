@@ -76,45 +76,9 @@ PUBMED_MAX_PER_GROUP = 1000 # 1つの検索式で取る件数の安全上限(超
 NEWS_DAYS = 7               # 通常、直近何日分のニュースを取るか
 NEWS_MAX_DAYS = 30
 
-# (a) キーワード検索(Googleニュース)。言語が "ja" なら「国内」、"en" なら「海外」。
-NEWS_QUERIES = [
-    ("消化器内視鏡", "消化器内視鏡 OR 内視鏡治療 OR 内視鏡 ESD", "ja"),
-    ("内視鏡AI", "内視鏡 AI 診断支援", "ja"),
-    ("内視鏡 機器・承認", "内視鏡 承認 OR 保険適用 OR 新製品", "ja"),
-    ("ERCP・EUS", "ERCP OR 超音波内視鏡 OR 膵胆道 内視鏡", "ja"),
-    ("Interventional EUS", "超音波内視鏡 EUS-BD OR EUS-HGS OR 胆道ドレナージ OR 胃空腸吻合", "ja"),
-    ("胆道鏡", "胆道鏡 OR cholangioscopy", "ja"),
-    ("GI endoscopy", "gastrointestinal endoscopy", "en"),
-    ("Endoscopy AI", "endoscopy artificial intelligence", "en"),
-    ("ERCP/EUS", "ERCP OR endoscopic ultrasound", "en"),
-    ("Interventional EUS", "EUS-guided biliary drainage OR gastroenterostomy OR lumen-apposing metal stent", "en"),
-    ("Cholangioscopy", "cholangioscopy", "en"),
-]
-
-# (b) 主要学会のニュース / (c) GI関連メーカーのプレスリリース
-#     サイトのドメインを書くだけで、「そのサイトの記事だけをGoogleニュースで検索」します。
-#     RSSのURLを調べなくてよい代わりに、Googleニュースに載っていない記事は拾えません。
-#     (追加・削除は自由。lang は "ja" か "en"、region は "domestic" か "overseas")
-SOCIETIES = [
-    {"name": "日本消化器内視鏡学会", "site": "jges.net", "lang": "ja", "region": "domestic"},
-    {"name": "日本消化器病学会", "site": "jsge.or.jp", "lang": "ja", "region": "domestic"},
-    {"name": "ASGE", "site": "asge.org", "lang": "en", "region": "overseas"},
-    {"name": "ESGE", "site": "esge.com", "lang": "en", "region": "overseas"},
-    {"name": "AGA", "site": "gastro.org", "lang": "en", "region": "overseas"},
-]
-COMPANIES = [
-    {"name": "オリンパス", "site": "olympus.co.jp", "lang": "ja", "region": "domestic"},
-    {"name": "Olympus (Global)", "site": "olympus-global.com", "lang": "en", "region": "overseas"},
-    {"name": "富士フイルム", "site": "fujifilm.com", "lang": "ja", "region": "domestic"},
-    {"name": "PENTAX Medical", "site": "pentaxmedical.com", "lang": "en", "region": "overseas"},
-    {"name": "Boston Scientific", "site": "bostonscientific.com", "lang": "en", "region": "overseas"},
-    {"name": "Cook Medical", "site": "cookmedical.com", "lang": "en", "region": "overseas"},
-    {"name": "Medtronic", "site": "news.medtronic.com", "lang": "en", "region": "overseas"},
-]
-SITE_KEYWORDS = {  # サイト検索に添えるキーワード(そのサイトの内視鏡関連だけに絞る)
-    "ja": "内視鏡 OR 消化器",
-    "en": "endoscopy OR endoscopic OR ERCP OR EUS",
-}
+# ニュースは、公式のRSS(下の RSS_SOURCES)だけから取ります。
+# Googleニュースの検索は、規約(自動の複製・再掲の禁止)に合わないため使いません。
+# 公式RSSがない学会・メーカーは、取れません(サイトを巡回して取ることもしません)。
 
 # (d) 主要GI雑誌 — PubMedを「雑誌名」で検索します(RSSのURLより確実です)。
 #     journal は PubMed(NLM)の略称。all_articles が True なら、その雑誌の新着は全部取り込み、
@@ -137,14 +101,18 @@ JOURNALS = [
     {"journal": "Lancet Gastroenterol Hepatol", "all_articles": False},
 ]
 
-# (e) RSSのURLを直接指定したいとき(雑誌・学会・企業・どれでも)。最初は空です。
-#     例:
-#     {"name": "○○学会ニュース", "url": "https://example.com/feed.xml",
+# (e) 公式RSSのURL。学会・メーカー・雑誌など、RSSを公開しているところだけを書きます。
+#     書き方:
+#     {"name": "名前", "url": "RSSのURL",
 #      "category": "society",   # "journal"(雑誌) / "society"(学会) / "press"(プレス) / "news"
 #      "kind": "news",          # 雑誌の論文RSSなら "paper"
 #      "region": "domestic",    # "domestic"(国内) / "overseas"(海外)
 #      "filter": True},         # True なら、内視鏡に関係ない記事は捨てる(下のRELEVANCE_TERMS)
+#     ※各サイトの利用条件を確認してから足してください。確認できていないURLは入れていません。
 RSS_SOURCES = [
+    # Boston Scientific のプレスリリース(同社サイトの「News Alerts」ページに、RSSとして案内されています)
+    {"name": "Boston Scientific", "url": "https://news.bostonscientific.com/index.php?s=24918",
+     "category": "press", "kind": "news", "region": "overseas", "filter": True},
 ]
 RELEVANCE_TERMS = [  # RSS_SOURCES で filter=True のとき、どれか1つ含む記事だけ残す
     "endoscop*", "endosonography", "ERCP", "EUS", "colonoscop*", "gastroscop*",
@@ -424,7 +392,7 @@ def warn(msg: str, failed: bool = False) -> None:
 
 def _safe_url(url: str) -> str:
     """ログにAPIキーが出ないよう伏せる(公開リポジトリのログは誰でも読めるため)"""
-    return re.sub(r"(api_key=)[^&]+", r"\1***", url)
+    return re.sub(r"((?:api_key|email)=)[^&\s)]+", r"\1***", url)
 
 
 def http_get(url: str, retries: int = 3) -> bytes:
@@ -565,6 +533,10 @@ def _pubmed_sleep() -> None:
 
 def eutils(endpoint: str, params: dict) -> bytes:
     params = dict(params)
+    params["tool"] = "GI-Checker"          # NCBIが利用元を把握するための名前(NCBIの利用案内に沿う)
+    mail = os.environ.get("NCBI_EMAIL", "").strip()   # 任意。問題があったときにNCBIから連絡が来る宛先(Secretsから読む)
+    if mail:
+        params["email"] = mail
     key = os.environ.get("NCBI_API_KEY", "").strip()   # 公開コードには書かず、環境変数(Secrets)から読む
     if key:
         params["api_key"] = key
@@ -729,7 +701,7 @@ def parse_rss(xml_bytes: bytes, label: str, kind: str, region: str = "overseas",
         title = (it.findtext("title") or "").strip()
         src = it.find("source")
         source = (src.text.strip() if src is not None and src.text else label)
-        # Googleニュースは「タイトル - 媒体名」形式なので媒体名を外す
+        # 「タイトル - 媒体名」形式のRSSでは、媒体名を外す
         if src is not None and title.endswith(" - " + source):
             title = title[: -len(" - " + source)]
         summary = ""
@@ -747,34 +719,9 @@ def parse_rss(xml_bytes: bytes, label: str, kind: str, region: str = "overseas",
     return items
 
 
-def google_news_url(query: str, lang: str, days: int) -> str:
-    q = urllib.parse.quote(f"{query} when:{days}d")
-    if lang == "ja":
-        return f"https://news.google.com/rss/search?q={q}&hl=ja&gl=JP&ceid=JP:ja"
-    return f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
-
-
-def fetch_google(label: str, query: str, lang: str, region: str, category: str, days: int, stats: dict) -> list[dict]:
-    key = f"{label}[{lang}]"
-    try:
-        items = parse_rss(http_get(google_news_url(query, lang, days)), label, "news", region, category)
-    except Exception as e:  # noqa: BLE001
-        warn(f"ニュース取得に失敗: {key}: {e}", failed=True)
-        stats[key] = -1
-        return []
-    stats[key] = len(items)
-    time.sleep(1)
-    return items
-
-
 def fetch_news(days: int, stats: dict) -> list[dict]:
+    """公式RSS(RSS_SOURCES)だけを取る。days は互換のために残しています。"""
     items: list[dict] = []
-    for label, query, lang in NEWS_QUERIES:
-        items += fetch_google(label, query, lang, "domestic" if lang == "ja" else "overseas", "news", days, stats)
-    for group, category in ((SOCIETIES, "society"), (COMPANIES, "press")):
-        for s in group:
-            query = f'site:{s["site"]} {SITE_KEYWORDS.get(s["lang"], "")}'.strip()
-            items += fetch_google(s["name"], query, s["lang"], s["region"], category, days, stats)
     for s in RSS_SOURCES:
         try:
             got = parse_rss(http_get(s["url"]), s["name"], s.get("kind", "news"), s.get("region", "overseas"),
@@ -784,6 +731,7 @@ def fetch_news(days: int, stats: dict) -> list[dict]:
         except Exception as e:  # noqa: BLE001
             warn(f"RSS取得に失敗: {s.get('name')}: {e}", failed=True)
             stats[s.get("name", "rss")] = -1
+        time.sleep(1)
     return items
 
 
@@ -998,6 +946,7 @@ def main() -> None:
     meta_old: dict = {}
     old: dict[str, dict] = {}
     data_updated = ""
+    purged = 0
     if OUTPUT.exists():
         try:
             data = json.loads(OUTPUT.read_text(encoding="utf-8"))
@@ -1005,9 +954,15 @@ def main() -> None:
             data_updated = (data.get("updated") or "")[:10]
             for it in data.get("items", []):
                 if it.get("id") and it.get("title"):
+                    if "news.google.com" in (it.get("url") or ""):
+                        purged += 1          # 以前のGoogleニュース経由の記事は、取り除く(規約に合わないため)
+                        continue
                     old[it["id"]] = migrate(it, today)
         except Exception as e:  # noqa: BLE001
             warn(f"既存のdata.jsonが読めませんでした(新規作成として続行します): {e}")
+
+    if purged:
+        print(f"Googleニュース経由の過去の記事 {purged}件を取り除きました")
 
     # 前回うまく取れた日からの空き日数ぶん、取得期間を延ばす(workflowが止まっていても取りこぼさない)
     last_ok = meta_old.get("last_success") or data_updated or None
